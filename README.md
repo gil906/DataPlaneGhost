@@ -1,6 +1,6 @@
 <div align="center">
 
-# 👻 DataPlaneGhost
+# DataPlaneGhost
 
 ### Runtime Control-to-FIB Divergence Verification for Multi-Tenant EVPN/VXLAN Fabrics
 
