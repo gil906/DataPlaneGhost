@@ -1,0 +1,207 @@
+{
+  "generated_at_utc": "2026-12-17T03:56:23.666353+00:00",
+  "host": {
+    "hostname": "lenovothinkcentre",
+    "kernel": "7.0.0-48-generic",
+    "arch": "x86_64",
+    "btf_vmlinux_exists": true,
+    "docker_version": "29.10.0",
+    "cpu_count": 8
+  },
+  "cli_tools": {
+    "containerlab": {
+      "path": "/usr/bin/containerlab",
+      "version_output": "\u28f4\u287e\u281b\u281b\u2816 \u28a0\u28f6\u281f\u281b\u28b7\u28e6 \u28b8\u28ff\u28e7  \u28ff \u2818\u281b\u28bb\u285f\u281b\u281b  \u28fe\u28ff\u2840  \u28ff\u2847 \u28ff\u28ff\u2844 \u28b8\u2847 \u28ff\u285f\u281b\u281b\u2803\u28b8\u28ff\u281b\u281b\u28f7\u2844 \u001b[38;2;0;201;255m\u28ff\u2847\u001b[0m      \u001b[38;2;0;201;255m\u28ff\u2847\u001b[0m    \n\u28b8\u28ff     \u28ff\u2847   \u28ff\u2847\u28b8\u28ff\u2839\u28e7\u2840\u28ff   \u28b8\u2847   \u28f8\u284f\u28b9\u28e7  \u28ff\u2847 \u28ff\u284f\u28bf\u28c4\u28b8\u2847 \u28ff\u28e7\u28e4\u28e4 \u28b8\u28ff\u28c0\u28c0\u28fe\u2807 \u001b[38;2;0;201;255m\u28ff\u2847\u2810\u281f\u281b\u28bf\u2846\u001b[0m \u001b[38;2;0;201;255m\u28ff\u2877\u281b\u28bf\u28c6\u001b[0m \n\u2818\u28ff\u28c4  \u2840 \u28bb\u28e7\u2840 \u28e0\u28ff\u2803\u28b8\u28ff \u2818\u28f7\u28ff   \u28b8\u2847  \u28a0\u28ff\u2837\u2836\u28bf\u2846 \u28ff\u2847 \u28ff\u2847 \u28bb\u28fe\u2847 \u28ff\u2847   \u28b8\u28ff\u2809\u28bb\u28e7\u2840 \u001b[38;2;0;201;255m\u28ff\u2847\u28b0\u285f\u281b\u28fb\u2847\u001b[0m \u001b[38;2;0;201;255m\u28ff\u2847\u001b[0m \u001b[38;2;0;201;255m\u28f8\u287f\u001b[0m \n \u2808\u2819\u281b\u281b\u2809  \u2809\u281b\u281b\u280b\u2801 \u2818\u281b  \u2808\u281b   \u2818\u2803  \u281a\u2803  \u2818\u281b \u281b\u2803 \u281b\u2803  \u2819\u2803 \u281b\u281b\u281b\u281b\u2803\u2818\u281b  \u2819\u2813 \u001b[38;2;0;201;255m\u281b\u2803\u2808\u281b\u281b\u2819\u2803\u001b[0m \u001b[38;2;0;201;255m\u281b\u281b\u281b\u281b\u2801\u001b[0m \n\n    version: 0.83.0\n     commit: fb20edd45\n       date: 2026-11-07T10:37:39Z\n     source: https://github.com/srl-labs/containerlab\n rel. notes: https://containerlab.dev/rn/0.83/",
+      "binary_sha256": "780bf9fb99197a2f37f636777232e2a72ad386b0430dac1c26d253cbd844fd49",
+      "deb_sha256": "679bce04e29f9f96784b6415d04675bb57ab52ffac3a63277f6157ee3635b998",
+      "source_url": "https://github.com/srl-labs/containerlab/releases/download/v0.83.0/containerlab_0.83.0_linux_amd64.deb"
+    },
+    "gnmic": {
+      "path": "/usr/local/bin/gnmic",
+      "version_output": "version : 0.50.0\n commit : 674204e7\n   date : 2026-11-21T22:07:46Z\n gitURL : https://github.com/openconfig/gnmic\n   docs : https://gnmic.openconfig.net",
+      "binary_sha256": "df31f20cefc8594a8d51365feb5c95aebf93a4b2725b7dcb3acddfc5f599507d",
+      "deb_sha256": "88634953f4ccb4d1abe1d7a9c1c1cae814a79ca6d76d8583f2800ad309e7d9b5",
+      "source_url": "https://github.com/openconfig/gnmic/releases/download/v0.50.0/gnmic_0.50.0_Linux_x86_64.deb"
+    },
+    "bpftool": "bpftool v7.7.0",
+    "clang": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+    "llc": "Ubuntu LLVM version 21.1.8",
+    "libbpf_pkgconfig": "1.6.3",
+    "pdflatex": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+    "bibtex": "BibTeX 0.99d (TeX Live 2025/Debian)",
+    "redis_cli": "redis-cli 8.0.5"
+  },
+  "nos_and_host_images": {
+    "frr": {
+      "image": "quay.io/frrouting/frr:10.7.1",
+      "id": "sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2",
+      "repo_tags": [
+        "quay.io/frrouting/frr:10.7.1"
+      ],
+      "repo_digests": [
+        "quay.io/frrouting/frr@sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2"
+      ],
+      "size_bytes": 296392767,
+      "created": "2026-08-26T06:47:11.358786702Z"
+    },
+    "sonic_vs": {
+      "image": "docker-sonic-vs:pinned",
+      "id": "sha256:24e89b8796be3d3c3bb98418b235081ee19408e43bca0414c4968a00d1f6adc3",
+      "repo_tags": [
+        "docker-sonic-vs:latest",
+        "docker-sonic-vs:pinned"
+      ],
+      "repo_digests": [
+        "docker-sonic-vs@sha256:24e89b8796be3d3c3bb98418b235081ee19408e43bca0414c4968a00d1f6adc3"
+      ],
+      "size_bytes": 1937823854,
+      "created": "2026-11-29T18:40:50Z",
+      "source_api_url": "https://sonic-build.azurewebsites.net/api/sonic/artifacts?branchName=202611&platform=vs&target=target/docker-sonic-vs.gz",
+      "azure_pipelines_build_id": 1291244,
+      "azure_pipelines_build_number": "20261129.5",
+      "azure_pipelines_branch": "refs/heads/202611",
+      "azure_pipelines_source_commit": "b2fe5c83d632f02046e64e63ac24d885d763bae9",
+      "azure_pipelines_finish_time": "2026-11-29T20:39:38.4260499Z",
+      "azure_pipelines_url": "https://dev.azure.com/mssonic/be1b070f-be15-4154-aade-b1d3bfb17054/_build/results?buildId=1291244",
+      "tarball_path": "/mnt/media/ieee/lab/downloads/docker-sonic-vs-202611.gz",
+      "tarball_bytes": 234518475,
+      "tarball_sha256": "37f8099524bf62f0b7d77e08f8470cdd52e51da08bf3c0e5d3001f231d567826",
+      "sonic_version_yml": "---\nbuild_version: '202611.1291244-b2fe5c83d'\ndebian_version: '12.15'\nasic_type: vs\ncommit_id: 'b2fe5c83d'\nbranch: '202611'\nrelease: 'none'\nbuild_date: Sun Nov 29 18:41:13 UTC 2026\nbuild_number: 1291244\nbuilt_by: azureuser@dd6bc99fc000000\nsonic_os_version: 13\nsecure_boot_image: 'no'"
+    },
+    "alpine_base": {
+      "image": "alpine:3.21",
+      "id": "sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab",
+      "repo_tags": [
+        "alpine:3.21"
+      ],
+      "repo_digests": [
+        "alpine@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab"
+      ],
+      "size_bytes": 12089373,
+      "created": "2026-11-05T18:00:43.181675658Z"
+    },
+    "dpg_host": {
+      "image": "dpg-host:local",
+      "id": "sha256:6e7f9bf9f1295f6a0c43f9622d01e9284f4e081a24841fed884085da1ab77ee0",
+      "repo_tags": [
+        "dpg-host:local"
+      ],
+      "repo_digests": [
+        "dpg-host@sha256:6e7f9bf9f1295f6a0c43f9622d01e9284f4e081a24841fed884085da1ab77ee0"
+      ],
+      "size_bytes": 85423358,
+      "created": "2026-12-17T03:43:05.441422221Z"
+    }
+  },
+  "python_venv": {
+    "path": "/mnt/media/ieee/lab/.venv",
+    "python_version": "Python 3.14.4",
+    "key_packages": {
+      "exabgp": "5.0.15",
+      "redis": "8.2.1",
+      "pyroute2": "0.9.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "psutil": "7.2.2",
+      "pytest": "9.2.0"
+    },
+    "requirements_frozen_file": "/mnt/media/ieee/lab/results/requirements_frozen.txt"
+  },
+  "apt_packages": {
+    "libbpf-dev": "1:1.6.3-1ubuntu1",
+    "llvm": "1:21.1.6-71",
+    "pkg-config": "2.5.1-4",
+    "libelf-dev": "0.194-4",
+    "zlib1g-dev": "1:1.3.dfsg+really1.3.1-1ubuntu3.2",
+    "redis-tools": "5:8.0.5-1ubuntu0.1",
+    "poppler-utils": "26.01.0-2ubuntu0.3",
+    "iproute2": "6.19.0-1ubuntu1.1",
+    "jq": "1.8.1-4ubuntu2.2",
+    "bridge-utils": "1.7.1-4ubuntu3",
+    "python3-venv": "3.14.3-0ubuntu2",
+    "python3-pip": "25.1.1+dfsg-1ubuntu2",
+    "curl": "8.18.0-1ubuntu2.8",
+    "ca-certificates": "20261130ubuntu0.26.04.1",
+    "tcpdump": "4.99.6-1",
+    "iperf3": "3.20-2",
+    "texlive-latex-base": "2025.20260124-1",
+    "texlive-latex-extra": "2025.20260124-1",
+    "texlive-publishers": "2025.20260124-1",
+    "texlive-fonts-recommended": "2025.20260124-1",
+    "texlive-science": "2025.20260124-1"
+  },
+  "topologies": {
+    "het_clos": "/mnt/media/ieee/lab/topologies/het_clos.clab.yml",
+    "stress_clos": "/mnt/media/ieee/lab/topologies/stress_clos.clab.yml",
+    "scale_clos": "/mnt/media/ieee/lab/topologies/scale_clos.clab.yml"
+  },
+  "benchmark_images": {
+    "frr_b1_prefix": {
+      "image": "quay.io/frrouting/frr:10.3.0",
+      "pinned_ref": "quay.io/frrouting/frr@sha256:c26f183a7ac0ece17565bc147d2e7126d6f24a55b178c6a5275b4902b921692b",
+      "id": "sha256:c26f183a7ac0ece17565bc147d2e7126d6f24a55b178c6a5275b4902b921692b",
+      "repo_tags": [
+        "quay.io/frrouting/frr:10.3.0"
+      ],
+      "repo_digests": [
+        "quay.io/frrouting/frr@sha256:c26f183a7ac0ece17565bc147d2e7126d6f24a55b178c6a5275b4902b921692b"
+      ],
+      "size_bytes": 288544081,
+      "created": "2025-03-12T20:35:09.662157131Z"
+    },
+    "frr_b2_prefix": {
+      "image": "quay.io/frrouting/frr:8.1.0",
+      "pinned_ref": "quay.io/frrouting/frr@sha256:55e1b974cae32df5b35c2288defc479ee2f76b8bf810a14572464798ebb8c3cd",
+      "id": "sha256:55e1b974cae32df5b35c2288defc479ee2f76b8bf810a14572464798ebb8c3cd",
+      "repo_tags": [
+        "quay.io/frrouting/frr:8.1.0"
+      ],
+      "repo_digests": [
+        "quay.io/frrouting/frr@sha256:55e1b974cae32df5b35c2288defc479ee2f76b8bf810a14572464798ebb8c3cd"
+      ],
+      "size_bytes": 231580090,
+      "created": "2023-01-12T20:54:02.392329863Z"
+    },
+    "sonic_vs_b4_prefix": {
+      "image": "netreplica/docker-sonic-vs:20220111",
+      "pinned_ref": "netreplica/docker-sonic-vs@sha256:1142d9e4f763cfb0341f0a324f00bc4fad9cf3b40cc130accdc11c40967d0e85",
+      "id": "sha256:1142d9e4f763cfb0341f0a324f00bc4fad9cf3b40cc130accdc11c40967d0e85",
+      "repo_tags": [
+        "netreplica/docker-sonic-vs:20220111"
+      ],
+      "repo_digests": [
+        "netreplica/docker-sonic-vs@sha256:1142d9e4f763cfb0341f0a324f00bc4fad9cf3b40cc130accdc11c40967d0e85"
+      ],
+      "size_bytes": 1140867387,
+      "created": "2022-01-12T10:59:41.59110226Z"
+    },
+    "sonic_vs_b5_prefix": {
+      "image": "docker-sonic-vs:202511",
+      "pinned_ref": "docker-sonic-vs@sha256:b5f198574f050ac4b87cbcfa4151c01543232b722b729c4506215b5f119d45e6",
+      "id": "sha256:b5f198574f050ac4b87cbcfa4151c01543232b722b729c4506215b5f119d45e6",
+      "repo_tags": [
+        "docker-sonic-vs:202511"
+      ],
+      "repo_digests": [
+        "docker-sonic-vs@sha256:b5f198574f050ac4b87cbcfa4151c01543232b722b729c4506215b5f119d45e6"
+      ],
+      "size_bytes": 1778614755,
+      "created": "2026-12-15T15:20:08.896612501Z"
+    },
+    "batfish_allinone": {
+      "image": "batfish/allinone:latest",
+      "pinned_ref": "batfish/allinone@sha256:54cb0ed94fd9a3c1ca0985f73e5be479e955cee9b9f6a6799b66be3364fd8e5c",
+      "id": "sha256:54cb0ed94fd9a3c1ca0985f73e5be479e955cee9b9f6a6799b66be3364fd8e5c",
+      "repo_tags": [
+        "batfish/allinone:latest"
+      ],
+      "repo_digests": [
+        "batfish/allinone@sha256:54cb0ed94fd9a3c1ca0985f73e5be479e955cee9b9f6a6799b66be3364fd8e5c"
+      ],
+      "size_bytes": 2235913726,
+      "created": "2026-08-27T20:11:31.959309191Z"
+    }
+  }
+}

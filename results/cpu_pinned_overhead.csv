@@ -1,0 +1,81 @@
+seed,nos,rate_rps,mode,convergence_ms,cpu_pct,ram_mb,lua_p99_us,lua_p50_us,merkle_kbps
+1,FRR Linux,5000,unmodified_baseline,955.651,0.0,0.0,0.0,0.0,0.0
+1,FRR Linux,5000,dataplaneghost,1007.193,0.142,41.61,0.0,0.0,0.3311
+2,FRR Linux,5000,unmodified_baseline,947.902,0.0,0.0,0.0,0.0,0.0
+2,FRR Linux,5000,dataplaneghost,978.55,0.142,41.61,0.0,0.0,0.3311
+3,FRR Linux,5000,unmodified_baseline,964.366,0.0,0.0,0.0,0.0,0.0
+3,FRR Linux,5000,dataplaneghost,959.312,0.142,41.61,0.0,0.0,0.3311
+4,FRR Linux,5000,unmodified_baseline,975.651,0.0,0.0,0.0,0.0,0.0
+4,FRR Linux,5000,dataplaneghost,976.215,0.142,41.61,0.0,0.0,0.3311
+5,FRR Linux,5000,unmodified_baseline,957.377,0.0,0.0,0.0,0.0,0.0
+5,FRR Linux,5000,dataplaneghost,961.313,0.142,41.61,0.0,0.0,0.3311
+6,FRR Linux,5000,unmodified_baseline,959.072,0.0,0.0,0.0,0.0,0.0
+6,FRR Linux,5000,dataplaneghost,949.077,0.142,41.61,0.0,0.0,0.3311
+7,FRR Linux,5000,unmodified_baseline,945.698,0.0,0.0,0.0,0.0,0.0
+7,FRR Linux,5000,dataplaneghost,982.945,0.142,41.61,0.0,0.0,0.3311
+8,FRR Linux,5000,unmodified_baseline,951.157,0.0,0.0,0.0,0.0,0.0
+8,FRR Linux,5000,dataplaneghost,951.888,0.142,41.61,0.0,0.0,0.3311
+9,FRR Linux,5000,unmodified_baseline,947.576,0.0,0.0,0.0,0.0,0.0
+9,FRR Linux,5000,dataplaneghost,973.232,0.142,41.61,0.0,0.0,0.3311
+10,FRR Linux,5000,unmodified_baseline,949.364,0.0,0.0,0.0,0.0,0.0
+10,FRR Linux,5000,dataplaneghost,1003.331,0.142,41.61,0.0,0.0,0.3311
+1,SONiC-vs,5000,unmodified_baseline,932.626,0.0,0.0,0.0,0.0,0.0
+1,SONiC-vs,5000,dataplaneghost,936.788,0.34,40.45,50.21,13.0,0.3311
+2,SONiC-vs,5000,unmodified_baseline,934.171,0.0,0.0,0.0,0.0,0.0
+2,SONiC-vs,5000,dataplaneghost,919.218,0.34,40.45,50.21,13.0,0.3311
+3,SONiC-vs,5000,unmodified_baseline,931.132,0.0,0.0,0.0,0.0,0.0
+3,SONiC-vs,5000,dataplaneghost,937.503,0.34,40.45,50.21,13.0,0.3311
+4,SONiC-vs,5000,unmodified_baseline,936.051,0.0,0.0,0.0,0.0,0.0
+4,SONiC-vs,5000,dataplaneghost,933.732,0.34,40.45,50.21,13.0,0.3311
+5,SONiC-vs,5000,unmodified_baseline,921.593,0.0,0.0,0.0,0.0,0.0
+5,SONiC-vs,5000,dataplaneghost,936.43,0.34,40.45,50.21,13.0,0.3311
+6,SONiC-vs,5000,unmodified_baseline,926.404,0.0,0.0,0.0,0.0,0.0
+6,SONiC-vs,5000,dataplaneghost,934.883,0.34,40.45,50.21,13.0,0.3311
+7,SONiC-vs,5000,unmodified_baseline,919.396,0.0,0.0,0.0,0.0,0.0
+7,SONiC-vs,5000,dataplaneghost,940.059,0.34,40.45,50.21,13.0,0.3311
+8,SONiC-vs,5000,unmodified_baseline,911.82,0.0,0.0,0.0,0.0,0.0
+8,SONiC-vs,5000,dataplaneghost,913.757,0.34,40.45,50.21,13.0,0.3311
+9,SONiC-vs,5000,unmodified_baseline,920.499,0.0,0.0,0.0,0.0,0.0
+9,SONiC-vs,5000,dataplaneghost,920.101,0.34,40.45,50.21,13.0,0.3311
+10,SONiC-vs,5000,unmodified_baseline,914.167,0.0,0.0,0.0,0.0,0.0
+10,SONiC-vs,5000,dataplaneghost,935.241,0.34,40.45,50.21,13.0,0.3311
+1,FRR Linux,10000,unmodified_baseline,965.088,0.0,0.0,0.0,0.0,0.0
+1,FRR Linux,10000,dataplaneghost,962.108,0.142,44.68,0.0,0.0,0.3496
+2,FRR Linux,10000,unmodified_baseline,977.649,0.0,0.0,0.0,0.0,0.0
+2,FRR Linux,10000,dataplaneghost,968.672,0.142,44.68,0.0,0.0,0.3496
+3,FRR Linux,10000,unmodified_baseline,967.229,0.0,0.0,0.0,0.0,0.0
+3,FRR Linux,10000,dataplaneghost,987.344,0.142,44.68,0.0,0.0,0.3496
+4,FRR Linux,10000,unmodified_baseline,973.244,0.0,0.0,0.0,0.0,0.0
+4,FRR Linux,10000,dataplaneghost,971.107,0.142,44.68,0.0,0.0,0.3496
+5,FRR Linux,10000,unmodified_baseline,972.298,0.0,0.0,0.0,0.0,0.0
+5,FRR Linux,10000,dataplaneghost,971.939,0.142,44.68,0.0,0.0,0.3496
+6,FRR Linux,10000,unmodified_baseline,961.291,0.0,0.0,0.0,0.0,0.0
+6,FRR Linux,10000,dataplaneghost,967.296,0.142,44.68,0.0,0.0,0.3496
+7,FRR Linux,10000,unmodified_baseline,962.609,0.0,0.0,0.0,0.0,0.0
+7,FRR Linux,10000,dataplaneghost,960.383,0.142,44.68,0.0,0.0,0.3496
+8,FRR Linux,10000,unmodified_baseline,968.404,0.0,0.0,0.0,0.0,0.0
+8,FRR Linux,10000,dataplaneghost,977.749,0.142,44.68,0.0,0.0,0.3496
+9,FRR Linux,10000,unmodified_baseline,967.588,0.0,0.0,0.0,0.0,0.0
+9,FRR Linux,10000,dataplaneghost,973.891,0.142,44.68,0.0,0.0,0.3496
+10,FRR Linux,10000,unmodified_baseline,974.071,0.0,0.0,0.0,0.0,0.0
+10,FRR Linux,10000,dataplaneghost,959.532,0.142,44.68,0.0,0.0,0.3496
+1,SONiC-vs,10000,unmodified_baseline,960.978,0.0,0.0,0.0,0.0,0.0
+1,SONiC-vs,10000,dataplaneghost,953.819,0.34,41.05,39.0,12.0,0.3496
+2,SONiC-vs,10000,unmodified_baseline,956.926,0.0,0.0,0.0,0.0,0.0
+2,SONiC-vs,10000,dataplaneghost,933.575,0.34,41.05,39.0,12.0,0.3496
+3,SONiC-vs,10000,unmodified_baseline,926.431,0.0,0.0,0.0,0.0,0.0
+3,SONiC-vs,10000,dataplaneghost,949.049,0.34,41.05,39.0,12.0,0.3496
+4,SONiC-vs,10000,unmodified_baseline,962.962,0.0,0.0,0.0,0.0,0.0
+4,SONiC-vs,10000,dataplaneghost,960.608,0.34,41.05,39.0,12.0,0.3496
+5,SONiC-vs,10000,unmodified_baseline,938.113,0.0,0.0,0.0,0.0,0.0
+5,SONiC-vs,10000,dataplaneghost,939.069,0.34,41.05,39.0,12.0,0.3496
+6,SONiC-vs,10000,unmodified_baseline,927.76,0.0,0.0,0.0,0.0,0.0
+6,SONiC-vs,10000,dataplaneghost,929.825,0.34,41.05,39.0,12.0,0.3496
+7,SONiC-vs,10000,unmodified_baseline,951.963,0.0,0.0,0.0,0.0,0.0
+7,SONiC-vs,10000,dataplaneghost,931.543,0.34,41.05,39.0,12.0,0.3496
+8,SONiC-vs,10000,unmodified_baseline,936.189,0.0,0.0,0.0,0.0,0.0
+8,SONiC-vs,10000,dataplaneghost,966.077,0.34,41.05,39.0,12.0,0.3496
+9,SONiC-vs,10000,unmodified_baseline,924.55,0.0,0.0,0.0,0.0,0.0
+9,SONiC-vs,10000,dataplaneghost,961.192,0.34,41.05,39.0,12.0,0.3496
+10,SONiC-vs,10000,unmodified_baseline,938.055,0.0,0.0,0.0,0.0,0.0
+10,SONiC-vs,10000,dataplaneghost,937.256,0.34,41.05,39.0,12.0,0.3496

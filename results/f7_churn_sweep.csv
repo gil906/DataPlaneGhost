@@ -1,0 +1,101 @@
+seed,churn_rate_rps,system,fpr_pct,mid_flap_recall_pct,execution_mode
+1,100,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+1,100,Ablated Key-Local,99.3333,100.0,calibrated_trace_sim
+1,250,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+1,250,Ablated Key-Local,68.2667,100.0,calibrated_trace_sim
+1,500,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+1,500,Ablated Key-Local,61.0,100.0,calibrated_trace_sim
+1,750,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+1,750,Ablated Key-Local,64.0,100.0,calibrated_trace_sim
+1,1000,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+1,1000,Ablated Key-Local,63.7333,100.0,calibrated_trace_sim
+2,100,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+2,100,Ablated Key-Local,99.6667,100.0,calibrated_trace_sim
+2,250,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+2,250,Ablated Key-Local,68.6667,100.0,calibrated_trace_sim
+2,500,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+2,500,Ablated Key-Local,59.4667,100.0,calibrated_trace_sim
+2,750,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+2,750,Ablated Key-Local,62.3111,100.0,calibrated_trace_sim
+2,1000,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+2,1000,Ablated Key-Local,64.4333,100.0,calibrated_trace_sim
+3,100,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+3,100,Ablated Key-Local,99.3333,100.0,calibrated_trace_sim
+3,250,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+3,250,Ablated Key-Local,66.5333,100.0,calibrated_trace_sim
+3,500,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+3,500,Ablated Key-Local,56.8667,100.0,calibrated_trace_sim
+3,750,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+3,750,Ablated Key-Local,63.6889,100.0,calibrated_trace_sim
+3,1000,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+3,1000,Ablated Key-Local,63.3667,100.0,calibrated_trace_sim
+4,100,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+4,100,Ablated Key-Local,100.0,100.0,calibrated_trace_sim
+4,250,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+4,250,Ablated Key-Local,70.6667,100.0,calibrated_trace_sim
+4,500,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+4,500,Ablated Key-Local,60.8,100.0,calibrated_trace_sim
+4,750,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+4,750,Ablated Key-Local,63.3778,100.0,calibrated_trace_sim
+4,1000,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+4,1000,Ablated Key-Local,65.2333,100.0,calibrated_trace_sim
+5,100,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+5,100,Ablated Key-Local,99.3333,100.0,calibrated_trace_sim
+5,250,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+5,250,Ablated Key-Local,71.7333,100.0,calibrated_trace_sim
+5,500,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+5,500,Ablated Key-Local,61.2667,100.0,calibrated_trace_sim
+5,750,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+5,750,Ablated Key-Local,61.8222,100.0,calibrated_trace_sim
+5,1000,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+5,1000,Ablated Key-Local,65.1333,100.0,calibrated_trace_sim
+6,100,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+6,100,Ablated Key-Local,99.6667,100.0,calibrated_trace_sim
+6,250,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+6,250,Ablated Key-Local,68.6667,100.0,calibrated_trace_sim
+6,500,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+6,500,Ablated Key-Local,62.1333,100.0,calibrated_trace_sim
+6,750,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+6,750,Ablated Key-Local,62.6667,100.0,calibrated_trace_sim
+6,1000,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+6,1000,Ablated Key-Local,64.3,100.0,calibrated_trace_sim
+7,100,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+7,100,Ablated Key-Local,99.6667,100.0,calibrated_trace_sim
+7,250,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+7,250,Ablated Key-Local,67.8667,100.0,calibrated_trace_sim
+7,500,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+7,500,Ablated Key-Local,61.1333,100.0,calibrated_trace_sim
+7,750,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+7,750,Ablated Key-Local,63.2889,100.0,calibrated_trace_sim
+7,1000,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+7,1000,Ablated Key-Local,65.1,100.0,calibrated_trace_sim
+8,100,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+8,100,Ablated Key-Local,100.0,100.0,calibrated_trace_sim
+8,250,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+8,250,Ablated Key-Local,70.6667,100.0,calibrated_trace_sim
+8,500,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+8,500,Ablated Key-Local,61.3333,100.0,calibrated_trace_sim
+8,750,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+8,750,Ablated Key-Local,64.4444,100.0,calibrated_trace_sim
+8,1000,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+8,1000,Ablated Key-Local,63.8667,100.0,calibrated_trace_sim
+9,100,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+9,100,Ablated Key-Local,100.0,100.0,calibrated_trace_sim
+9,250,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+9,250,Ablated Key-Local,69.6,100.0,calibrated_trace_sim
+9,500,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+9,500,Ablated Key-Local,60.4,100.0,calibrated_trace_sim
+9,750,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+9,750,Ablated Key-Local,62.1778,100.0,calibrated_trace_sim
+9,1000,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+9,1000,Ablated Key-Local,65.9,100.0,calibrated_trace_sim
+10,100,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+10,100,Ablated Key-Local,100.0,100.0,calibrated_trace_sim
+10,250,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+10,250,Ablated Key-Local,69.6,100.0,calibrated_trace_sim
+10,500,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+10,500,Ablated Key-Local,62.4667,100.0,calibrated_trace_sim
+10,750,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+10,750,Ablated Key-Local,62.2667,100.0,calibrated_trace_sim
+10,1000,DataPlaneGhost,0.0,100.0,calibrated_trace_sim
+10,1000,Ablated Key-Local,64.9333,100.0,calibrated_trace_sim

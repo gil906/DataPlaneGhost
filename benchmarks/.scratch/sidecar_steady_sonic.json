@@ -1,0 +1,1 @@
+{"mode": "sonic", "wall_sec": 10.3013, "cpu_sec": 0.07, "cpu_pct_2vcpu": 0.3398, "rss_mb": 39.45, "events": 132, "lua_samples": 1, "lua_p50_us": 45.0, "lua_p99_us": 45.0}

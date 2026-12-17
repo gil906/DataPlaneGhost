@@ -1,0 +1,443 @@
+\documentclass[journal]{IEEEtran}
+
+% --- Official IEEEtran Core & Formatting Packages ---
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage[hidelinks]{hyperref}
+
+% --- Theorem Environments (IEEEtran-native proof via IEEEproof) ---
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+
+% --- Compact Notation Macros ---
+\newcommand{\DPG}{\textsc{DataPlaneGhost}}
+\newcommand{\GB}{\textsc{GhostBuster}}
+\newcommand{\RevDep}{\ensuremath{\mathrm{RevDep}}}
+\newcommand{\Pimap}{\ensuremath{\Pi_{\mathrm{ctrl}\to\mathrm{fib}}}}
+\newcommand{\Sctrl}{\ensuremath{S_{\mathrm{ctrl}}}}
+\newcommand{\Sdp}{\ensuremath{S_{\mathrm{dp}}}}
+\newcommand{\Tchurn}{\ensuremath{T_{\max,\mathrm{churn}}}}
+
+\begin{document}
+
+\title{DataPlaneGhost: Runtime Control-to-FIB Divergence Verification for Multi-Tenant EVPN/VXLAN Data-Center Fabrics}
+
+\author{Gilbert~De~Leon~and~Jagan~Mohan~Reddy~Peddabavi%
+\thanks{Manuscript received December 17, 2026.}%
+\thanks{G.~De~Leon is an independent researcher (e-mail: gdleonq@gmail.com; ORCID: 0009-0000-6375-2961).}%
+\thanks{J.~M.~R.~Peddabavi is an independent researcher (e-mail: 1pejar@gmail.com; ORCID: 0009-0001-3161-4334).}}
+
+\markboth{IEEE Transactions on Network and Service Management}%
+{De Leon and Peddabavi: DataPlaneGhost: Runtime Control-to-FIB Divergence Verification}
+
+\maketitle
+
+\begin{abstract}
+Multi-tenant cloud and AI training data centers rely on BGP Ethernet VPN (EVPN) with VXLAN encapsulation and symmetric Integrated Routing and Bridging (IRB) across open network operating systems such as FRRouting (FRR) and SONiC. While static configuration verifiers and runtime BGP monitors detect control-plane policy faults, they remain blind to silent control-to-FIB divergences inside routing daemons, Linux Netlink queues, and multi-table Switch Abstraction Interface (SAI) pipelines---an empirical 37\% data-plane blind spot reported by control-plane-only monitors such as GhostBuster. We present \DPG{}, a contention-safe runtime verifier that continuously validates equivalence between EVPN/underlay BGP Loc-RIB intent and programmed Linux FIB/VXLAN FDB or SONiC \texttt{ASIC\_DB} forwarding graphs up to the SAI commit boundary. \DPG{} unites three techniques: (i)~zero-hot-path telemetry combining RFC~9069 BMP Loc-RIB streaming, non-blocking RTNETLINK multicast with \texttt{ENOBUFS} recovery, and control/error-path CO-RE BTF \texttt{fexit}/\texttt{kfree\_skb\_reason} probes; (ii)~an OID-invariant 6-table SAI graph homomorphism executed via a strictly single-key 4-hop atomic Redis Lua resolver ($\le 7$ \texttt{HGETALL} operations, $15.0\,\mu\text{s}$ quiescent median); and (iii)~Reverse-Causal Bounded-Window State-Inclusion Equivalence over switch-local \texttt{CLOCK\_MONOTONIC} timestamps with a $\Tchurn=2\,\text{s}$ liveness guard. Evaluated across pinned 20- and 24-container Containerlab FRR/SONiC Clos fabrics (10 seeds), \DPG{} achieves 100.0\% data-plane recall (110/110, 95\% CI 96.6--100.0\%) at $p_{50}=36.7\,\text{ms}$ / $p_{99}=112.0\,\text{ms}$ (vs.\ $5.44\,\text{s}$ / $9.76\,\text{s}$ for 10\,s periodic polling), 100.0\% 5-layer localization (150/150), 0.0\% torn-OID FPR (0/1,998 vs.\ 99.7\% non-atomic), 0.0\% churn FPR with 100.0\% mid-flap recall (50/50) in live stress soaks, and $\le 1.98\%$ convergence slowdown on CPU-pinned leaves.
+\end{abstract}
+
+\begin{IEEEkeywords}
+BGP EVPN, VXLAN, runtime network verification, control-to-FIB divergence, SONiC, FRRouting, eBPF, data-center networks.
+\end{IEEEkeywords}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+\IEEEPARstart{M}{odern} multi-tenant cloud and hyperscale AI training fabrics operate leaf-spine Clos networks running BGP Ethernet VPN (EVPN)~\cite{rfc7432,rfc8365} over VXLAN tunnels with symmetric Integrated Routing and Bridging (IRB)~\cite{rfc9136} to isolate tenant VRFs and migrate workloads across racks~\cite{gangidi2024rdma,qian2024hpn,jiang2024megascale,wan2025byterobust}. Because even transient silent blackholes stall synchronized GPU collectives and violate tenant SLAs, operators invest heavily in formal verification.
+
+Prior verification systems fall into two dominant paradigms, both leaving an operational blind spot. \emph{Static control-plane verifiers}---including Batfish~\cite{fogel2015batfish}, Minesweeper~\cite{beckett2017minesweeper}, Plankton~\cite{prabhu2020plankton}, Campion~\cite{tang2021campion}, DNA~\cite{zhang2022dna}, S2~\cite{wang2025s2}, and CB-VER~\cite{zhang2026cbver}---analyze configuration snapshots against idealized protocol models, so they cannot detect live daemon races, Netlink overflows, or hardware table exhaustion. \emph{Runtime control-plane monitors} such as \GB{}~\cite{ronchetti2026ghostbuster} ingest live BGP sessions to catch BGP daemon bugs, yet \GB{}'s own production study documents that $\approx 37\%$ of routing incidents manifest below the BGP Loc-RIB as \emph{data-plane ghosts}: routes valid in \texttt{bgpd} that are missing, stale, partially programmed, or mis-encapsulated in the kernel FIB, VXLAN FDB, or SONiC \texttt{ASIC\_DB}.
+
+Closing this 37\% data-plane blind spot in EVPN/VXLAN fabrics is far harder than running a periodic RIB-vs-FIB diff script for three technical reasons:
+\begin{enumerate}
+    \item \emph{Non-atomic multi-table SAI indirection:} In SONiC, an EVPN route spans six Redis tables across \texttt{APPL\_DB} and \texttt{ASIC\_DB} via opaque 64-bit SAI Object Identifiers (OIDs): \texttt{ROUTE\_ENTRY} $\to$ \texttt{NEXT\_HOP\_GROUP} $\to$ \texttt{NHG\_MEMBER} $\to$ \texttt{NEXT\_HOP} $\to$ \texttt{TUNNEL} $\to$ \texttt{FDB}. Sequential multi-RTT reads during ECMP updates suffer spurious \emph{torn-OID} mismatches (99.7\% in our experiments), whereas full-table Redis \texttt{EVAL} snapshots block single-threaded \texttt{redis-server} and stall \texttt{orchagent}.
+    \item \emph{Recursive underlay--overlay convergence races:} Every overlay EVPN key resolves recursively through an underlay eBGP VTEP loopback and neighbor entry. Under concurrent underlay ECMP churn, naive per-key monitors suffer 60.7--100.0\% false-positive rates (FPR), while static suppression timers create an \emph{infinite-churn blind spot} where 300\,ms peer flapping masks a permanent FIB drop indefinitely (0.0\% recall).
+    \item \emph{Data-path instrumentation overhead:} Attaching per-packet eBPF probes to hot-path kernel functions (\texttt{vxlan\_xmit}, \texttt{fib\_table\_lookup}) imposes unacceptable forwarding cost on multi-100G leaves.
+\end{enumerate}
+
+We design, implement, and evaluate \DPG{}, a runtime control-to-FIB differential verifier operating orthogonally alongside control-plane monitors (\GB{} $\cup$ \DPG{}) across heterogeneous FRR and SONiC fabrics. Our paper makes four contributions:
+\begin{itemize}
+    \item \textbf{Formal Cross-Layer Equivalence Model:} We define an OID-invariant 6-table SAI homomorphism $\Pimap$, a Reverse Causal Dependency Map $\RevDep(u)$ linking underlay VTEPs to dependent overlay keys, and \emph{Bounded-Window State-Inclusion Equivalence} over \texttt{CLOCK\_MONOTONIC} with a $\Tchurn=2\,\text{s}$ anti-churn liveness guard. We prove Lemma~\ref{lem:fpr} (quiescent FPR $<0.1\%$) and Theorem~\ref{thm:liveness} (100\% recall under continuous flapping).
+    \item \textbf{Zero-Hot-Path Telemetry \& Single-Key 4-Hop Atomic Lua:} We fuse RFC~9069 BMP Loc-RIB feeds~\cite{rfc9069}, non-blocking RTNETLINK multicast with \texttt{ENOBUFS} recovery, strictly control/error-path CO-RE BTF \texttt{fexit}/\texttt{kfree\_skb\_reason} probes, a 4-prefix SONiC client subscriber with 5\,s Merkle reconciliation ($0.10$--$0.35$\,KB/s/switch), and a single-key 4-hop atomic Redis Lua script ($\le 7$ \texttt{HGETALL} ops, $15.0\,\mu\text{s}$ quiescent median / $34.8\,\mu\text{s}$ storm median, 0.0\% torn-OID FPR).
+    \item \textbf{Reproducible Historical Bug Suite \& Authentic Faults:} On pinned Containerlab~v0.83.0 FRR~10.7.1 + SONiC-vs Clos testbeds, we evaluate seven upstream FRR/SONiC merged-PR bugs (explicitly tiered by binary vs.\ config vs.\ replay provenance, including one honest negative trigger) alongside authentic kernel \texttt{ENOBUFS} and \texttt{LD\_PRELOAD} \texttt{SAI\_STATUS\_TABLE\_FULL} faults.
+    \item \textbf{Comprehensive 10-Seed Evaluation:} Across 110 Q2 data-plane episodes, 40 Q1 control episodes, 20 Q3 cross-layer episodes, 50 live F7 mid-flap drops, 60 scale-fabric episodes, and 80 CPU-pinned convergence trials, \DPG{} achieves 100.0\% Q2/Q3 recall, $p_{99}=112.0\,\text{ms}$ latency ($87\times$ faster than 10\,s periodic polling), 100.0\% 5-layer localization (150/150), 0.0\% churn FPR, and $\le 1.98\%$ convergence slowdown.
+\end{itemize}
+
+% ============================================================================
+\section{Background and Problem Formulation}
+\label{sec:background}
+% ============================================================================
+
+\subsection{EVPN/VXLAN Symmetric-IRB Control-to-FIB Pipelines}
+
+In a multi-tenant EVPN/VXLAN Clos fabric~\cite{rfc7432,rfc8365,rfc9136}, each leaf acts as a VXLAN Tunnel Endpoint (VTEP) running underlay eBGP to advertise VTEP loopbacks and overlay EVPN BGP for MAC/IP mobility (Type-2), Inclusive Multicast Ethernet Tag (Type-3), and IP Prefix routes (Type-5). Under symmetric IRB, ingress leaves route inter-subnet tenant flows into a tenant L3VNI, encapsulate toward the egress VTEP loopback using the egress Router MAC (RMAC) as the inner destination MAC, and decapsulate into the target VRF. A route traverses an asynchronous multi-daemon pipeline before forwarding:
+\begin{itemize}
+    \item \textbf{FRR/Linux Kernel:} \texttt{bgpd} exports best/multipath Loc-RIB routes via ZAPI to \texttt{zebra}, which resolves recursive VTEP nexthops and programs Linux VRF FIB (\texttt{RTM\_NEWROUTE}), SVI neighbor (\texttt{RTM\_NEWNEIGH}), and VXLAN bridge FDB (\texttt{AF\_BRIDGE}) tables over \texttt{RTNETLINK}.
+    \item \textbf{SONiC SWSS/SAI:} \texttt{bgpd} exports routes via FPM to \texttt{fpmsyncd} (while \texttt{neighsyncd}/\texttt{fdbsyncd} mirror kernel neighbor/FDB updates) into Redis \texttt{APPL\_DB}. \texttt{orchagent} translates logical entries into SAI objects in \texttt{ASIC\_DB}, which \texttt{syncd} commits via SAI RPCs to the switch SDK.
+\end{itemize}
+Silent divergence arises whenever \texttt{bgpd} considers a route installed while any downstream stage drops, misorders, partially programs, or fails to garbage-collect the corresponding FIB, neighbor, FDB, or SAI state.
+
+\subsection{Formal Divergence Model and Recursive Dependency Graph}
+
+Let $\mathcal{K}$ denote tenant forwarding keys $k = (\mathrm{vrf}, \mathrm{vni}, p)$, where $p$ is a Layer-2 MAC/VLAN tuple (Type-2) or Layer-3 IP prefix (Type-5). At switch-local monotonic time $t \in \mathbb{R}_{\ge 0}$ (\texttt{CLOCK\_MONOTONIC}), let $\Sctrl(k,t)$ denote the control-plane tuple from \texttt{EVPN\_RIB}, \texttt{Underlay\_RIB}, and \texttt{NEIGH\_TABLE}, and let $\Sdp(k,t)$ denote the raw data-plane state in Linux FIB/FDB or SONiC \texttt{ASIC\_DB}.
+
+\begin{definition}[OID-Invariant Graph Homomorphism $\Pimap$]
+\label{def:homomorphism}
+Let $\mathcal{C}$ be the canonical multiset space of tuples
+\begin{equation}
+\label{eq:canonical}
+c(k) = \big(\mathrm{vrf},\; \mathrm{vni},\; p,\; \mathcal{M}_{\mathrm{nh}},\; v_{\mathrm{encap}},\; \mathrm{rmac},\; \beta_{\mathrm{pend}}\big),
+\end{equation}
+where $\mathcal{M}_{\mathrm{nh}}$ is the unordered multiset of resolved underlay next-hop IPs/interfaces, $v_{\mathrm{encap}}$ is the remote VTEP loopback IP (or $\bot$ locally), $\mathrm{rmac}$ is the symmetric-IRB inner destination MAC, and $\beta_{\mathrm{pend}} \in \{0,1\}$ captures valid \texttt{PENDING\_NEIGH} ARP/ND resolution states. $\Pimap(\Sctrl(k,t)) \in \mathcal{C}$ projects control tables to $\mathcal{C}$, while $\Phi_{\mathrm{dp}}(\Sdp(k,t)) \in \mathcal{C}$ dereferences the 4-hop SAI chain (\texttt{ROUTE\_ENTRY} $\to$ \texttt{NEXT\_HOP\_GROUP} $\to$ \texttt{NHG\_MEMBER} $\to$ \texttt{NEXT\_HOP} $\to$ \texttt{TUNNEL} $\to$ \texttt{FDB}) into an OID-invariant tuple.
+\end{definition}
+
+\begin{definition}[Multi-Layer Divergence Predicate]
+\label{def:divergence}
+For key $k$ at monotonic timestamp $t$, the instantaneous divergence delta is
+\begin{equation}
+\label{eq:divergence}
+D(k,t) \triangleq \Pimap\!\big(\Sctrl(k,t)\big) \;\triangle\; \Phi_{\mathrm{dp}}\!\big(\Sdp(k,t)\big),
+\end{equation}
+where $D(k,t)=\emptyset$ signifies equivalence and $D(k,t)\neq\emptyset$ classifies five fault classes: \emph{Missing FIB/FDB}, \emph{Orphan/Stale Entry}, \emph{Partial ECMP NHG}, \emph{Wrong VTEP/RMAC Encap}, or \emph{VNI-to-VRF Leak}.
+\end{definition}
+
+Because overlay key $k$ depends recursively on underlay VTEP reachability and neighbor resolution, \DPG{} maintains a \emph{Reverse Causal Dependency Map}:
+\begin{equation}
+\label{eq:revdep}
+\RevDep(u) = \big\{\, k \in \mathcal{K} \;\big|\; u \in \mathrm{vtep}(k) \cup \mathrm{neigh}(k) \,\big\},
+\end{equation}
+indexing every EVPN overlay key $k$ affected when underlay loopback $u$ or neighbor entry $n$ mutates.
+
+\begin{definition}[Bounded-Window State-Inclusion Equivalence]
+\label{def:inclusion}
+Let $U(k,t)$ be the set of switch-local \texttt{CLOCK\_MONOTONIC} control update timestamps affecting $\mathrm{EVPN\_RIB}(k)$, $\mathrm{Underlay\_RIB}(\mathrm{vtep}(k))$ (propagated via $\RevDep$), or $\mathrm{NEIGH}(k)$ in $[t - \Delta_s(k),\, t]$, where
+\begin{equation}
+\label{eq:delta}
+\Delta_s(k) = \min\!\big(500\,\text{ms},\; P_{99,\mathrm{commit}} + 3\sigma_{\mathrm{commit}}\big).
+\end{equation}
+Define the admissible historical projection set over the settling window as
+\begin{equation}
+\label{eq:admissible}
+\mathcal{H}(k,t) = \big\{\, \Pimap(\Sctrl(k,\tau)) \;\big|\; \tau \in [t - \Delta_s(k),\, t] \,\big\}.
+\end{equation}
+Let $E_{\mathrm{empty}}(k,t)$ hold iff $\Phi_{\mathrm{dp}}(\Sdp(k,\tau)) = \emptyset$ continuously for all $\tau \in [t - \Tchurn,\, t]$ while $\Pimap(\Sctrl(k,\tau)) \neq \emptyset$ for at least one $\tau$ in every sub-interval of length $\Delta_s(k)$, with $\Tchurn = 2\,\text{s}$. \DPG{} raises a verified alert iff:
+\begin{align}
+\label{eq:alert}
+\mathrm{Alert}(k,t) \;\triangleq\; &\big[\,\Phi_{\mathrm{dp}}(\Sdp(k,t)) \notin \mathcal{H}(k,t)\,\big] \nonumber \\
+&\lor\; \big[\,U(k,t) = \emptyset \land D(k,t) \neq \emptyset\,\big] \nonumber \\
+&\lor\; E_{\mathrm{empty}}(k,t).
+\end{align}
+\end{definition}
+
+Equation~\eqref{eq:alert} resolves both convergence false positives and infinite-churn suppression: during benign underlay ECMP churn, the lagging FIB state remains inside $\mathcal{H}(k,t)$ until committed, whereas a silent FIB drop ($\Phi_{\mathrm{dp}}=\emptyset$) or corrupted encapsulation matches no historical state in $\mathcal{H}(k,t)$ and fires within $\Delta_s(k) \le 500\,\text{ms}$ even during 300\,ms flapping, while $E_{\mathrm{empty}}(k,t)$ guarantees bounded detection ($\le \Tchurn=2\,\text{s}$) under rapid withdraw/re-add oscillations.
+
+% ============================================================================
+\section{DataPlaneGhost Architecture}
+\label{sec:architecture}
+% ============================================================================
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig0_architecture.pdf}
+\caption{End-to-end \DPG{} architecture spanning the unmodified 5-layer EVPN/VXLAN pipeline (L1--L5), zero-hot-path telemetry sidecar collectors (RFC~9069 BMP Loc-RIB, SONiC 4-prefix subscriber with single-key 4-hop atomic Lua, and Linux RTNETLINK + CO-RE BTF \texttt{fexit}/\texttt{kfree\_skb\_reason}), and formal cross-layer differential verifier engine ($\Pimap$, $\RevDep(u)$, Bounded-Window Inclusion, and 5-layer localization).}
+\label{fig:arch}
+\end{figure*}
+
+Figure~\ref{fig:arch} illustrates \DPG{}'s switch-local telemetry sidecar and formal differential verifier. Every event carries a switch-local \texttt{CLOCK\_MONOTONIC} timestamp, eliminating cross-host NTP skew from settling-window checks.
+
+\subsection{Zero-Hot-Path Telemetry Pipeline}
+
+\paragraph{Control-Plane Collector (RFC~9069 BMP + Hybrid Bootstrap)}
+On both FRR and SONiC leaves, \DPG{} attaches to \texttt{bgpd}'s RFC~9069 BMP Loc-RIB stream (\texttt{BMP\_PEER\_TYPE\_LOC\_RIB\_INSTANCE}, \texttt{peer\_type=3})~\cite{rfc9069} for underlay IPv4 unicast and L2VPN EVPN. Streaming post-decision Loc-RIB deltas directly yields \texttt{bgpd}'s installation intent without re-simulating BGP best-path selection. During live verification on FRR~10.7.1, we observed an upstream \texttt{bgpd/bgp\_bmp.c} quirk: while all 8 leaves stream live RFC~9069 underlay Loc-RIB deltas over BMP, FRR~10.7.1 skips the initial RD-table pull-sync for \texttt{l2vpn evpn}. \DPG{} transparently bridges this gap with a one-time \texttt{FRRControlStateSync} bootstrap while retaining full binary RFC~9069 EVPN Type-2/3/5 parsing for incremental stream updates.
+
+\paragraph{Linux Kernel Collector (Zero Hot-Path Hooks)}
+\DPG{} forbids attaching eBPF probes to packet-forwarding hot paths (\texttt{vxlan\_xmit}, \texttt{fib\_table\_lookup}). Primary kernel state is captured via a non-blocking \texttt{RTNETLINK} multicast socket (\texttt{RTNLGRP\_IPV4\_ROUTE}, \texttt{IPV6\_ROUTE}, \texttt{NEIGH}, \texttt{LINK}) with explicit \texttt{ENOBUFS} handling that immediately triggers a scoped \texttt{NLM\_F\_DUMP} resynchronization. To catch silent kernel rejections invisible to multicast, a minimal CO-RE \texttt{libbpf} eBPF side-channel attaches strictly to control/error paths: (1)~BTF \texttt{fexit} trampolines on FIB/FDB/neighbor mutation functions (\texttt{fib\_table\_insert}, \texttt{fib\_table\_delete}, bridge FDB add/del, \texttt{neigh\_update}) asserting \texttt{ret == 0} to capture silent \texttt{-ENOMEM}/\texttt{-EEXIST}/\texttt{-ESRCH} failures; and (2)~the \texttt{kfree\_skb\_reason} tracepoint filtered inside the ring buffer exclusively to \texttt{NO\_ROUTE}, neighbor, VXLAN, and Netlink overflow drop reasons.
+
+\paragraph{SONiC \texttt{ASIC\_DB} 4-Prefix Subscription \& Merkle Backstop}
+To avoid starving SONiC's single-threaded \texttt{redis-server}, \DPG{} preserves SONiC's native server keyspace configuration (\texttt{AKE}) while restricting its client \texttt{PSUBSCRIBE} strictly to four \texttt{ASIC\_DB} SAI object prefixes---\texttt{ROUTE\_ENTRY}, \texttt{FDB\_ENTRY}, \texttt{NEXT\_HOP\_GROUP}, and \texttt{TUNNEL}---explicitly excluding high-churn \texttt{COUNTERS\_DB} and wildcard subscriptions. Because Redis Pub/Sub is fire-and-forget under saturation, a background per-VRF Merkle-hash reconciler exchanges compact digest trees every 5\,s ($0.10$--$0.35$\,KB/s/switch), guaranteeing zero silent desynchronization.
+
+\subsection{Single-Key 4-Hop Atomic Redis Lua SAI Resolver}
+
+Reading six SAI tables over sequential Redis round trips during ECMP updates risks observing half-committed next-hop groups (\emph{torn-OID} reads), while full-table Lua \texttt{EVAL} blocks \texttt{orchagent}. \DPG{} scopes every \texttt{EVALSHA} strictly to \emph{one key's 4-hop SAI pointer chain}, bounded deterministically to $\le 8$ \texttt{HGETALL} operations (observed max 7, $15.0\,\mu\text{s}$ quiescent median; Algorithm~\ref{alg:lua_sai}).
+
+\begin{algorithm}[t]
+\caption{Single-Key 4-Hop Atomic SAI OID Resolution and Bounded-Window Verification}
+\label{alg:lua_sai}
+\footnotesize
+\begin{algorithmic}[1]
+\REQUIRE Key $k = (\mathrm{vrf}, \mathrm{vni}, p)$, monotonic time $t$, bound $\Delta_s(k)$, history $\mathcal{H}(k,t)$
+\ENSURE Alert status and 5-layer attribution label
+\STATE \textbf{// Atomic Single-Key Redis Lua ($\le 8$ \texttt{HGETALL}, $15\,\mu\text{s}$ $p_{50}$)}
+\STATE $r \leftarrow \texttt{HGETALL}(\text{ROUTE\_ENTRY}:k)$ \COMMENT{Hop 1}
+\IF{$r = \emptyset$}
+    \STATE $\Phi_{\mathrm{dp}} \leftarrow \emptyset$
+\ELSE
+    \STATE $\mathrm{oid}_{\mathrm{nh}} \leftarrow r[\texttt{ATTR\_NEXT\_HOP\_ID}]$
+    \STATE $\mathcal{M}_{\mathrm{nh}} \leftarrow \emptyset$
+    \IF{$\mathrm{oid}_{\mathrm{nh}}$ is \texttt{NEXT\_HOP\_GROUP}}
+        \STATE $M \leftarrow \text{members}(\mathrm{oid}_{\mathrm{nh}})$ \COMMENT{Hop 2 (bounded ECMP)}
+        \FOR{each $m \in M$}
+            \STATE $h \leftarrow \texttt{HGETALL}(\text{NEXT\_HOP}:m)$ \COMMENT{Hop 3}
+            \STATE $\tau_{\mathrm{tun}} \leftarrow \texttt{HGETALL}(\text{TUNNEL}:h.\mathrm{tun})$ \COMMENT{Hop 4}
+            \STATE $\mathcal{M}_{\mathrm{nh}} \leftarrow \mathcal{M}_{\mathrm{nh}} \cup \{\mathrm{canonicalize}(h, \tau_{\mathrm{tun}})\}$
+        \ENDFOR
+    \ELSE
+        \STATE $h \leftarrow \texttt{HGETALL}(\text{NEXT\_HOP}:\mathrm{oid}_{\mathrm{nh}})$
+        \STATE $\mathcal{M}_{\mathrm{nh}} \leftarrow \{\mathrm{canonicalize}(h, \texttt{HGETALL}(\text{TUNNEL}:h.\mathrm{tun}))\}$
+    \ENDIF
+    \STATE $\Phi_{\mathrm{dp}} \leftarrow (\mathrm{vrf}, \mathrm{vni}, p, \mathcal{M}_{\mathrm{nh}}, v_{\mathrm{encap}}, \mathrm{rmac}, \beta_{\mathrm{pend}})$
+\ENDIF
+\STATE \textbf{// Bounded-Window Inclusion \& Anti-Churn Evaluation}
+\STATE $\mathcal{H}(k,t) \leftarrow \{\Pimap(\Sctrl(k,\tau)) \mid \tau \in [t-\Delta_s(k), t]\}$
+\IF{$\Phi_{\mathrm{dp}} \notin \mathcal{H}(k,t)$ \textbf{or} ($U(k,t)=\emptyset \land D(k,t)\neq\emptyset$) \textbf{or} $E_{\mathrm{empty}}(k,t)$}
+    \STATE $\ell \leftarrow \mathrm{LocalizeLayer}(k, \text{BMP}, \text{APPL\_DB}, \text{ASIC\_DB}, \text{fexit})$
+    \RETURN $(\textsc{Alert}, \ell, D(k,t))$
+\ENDIF
+\RETURN $(\textsc{Consistent}, \bot, \emptyset)$
+\end{algorithmic}
+\end{algorithm}
+
+Because Algorithm~\ref{alg:lua_sai} never scans keyspaces and touches only OIDs reachable from $k$, Redis executes it atomically between \texttt{orchagent} transactions without blocking convergence. Upon alert, $\mathrm{LocalizeLayer}$ compares the five ordered checkpoints---\texttt{bgpd} (L1), \texttt{zebra}/\texttt{fpmsyncd} (L2), \texttt{orchagent} (L3), \texttt{syncd}/SAI (L4), and Kernel/VXLAN FDB (L5)---to attribute the exact divergent stage.
+
+\subsection{Formal Soundness and Liveness Guarantees}
+
+\begin{lemma}[Quiescent False-Positive Bound $<0.1\%$]
+\label{lem:fpr}
+Assume that in a fault-free switch every control mutation at monotonic time $\tau$ commits atomically to Linux FIB/FDB or SONiC \texttt{ASIC\_DB} within stochastic commit latency $L$ satisfying $\Pr[L > \Delta_s(k)] < 10^{-3}$, and that every underlay VTEP or neighbor update $u$ marks all $k \in \RevDep(u)$ in $U(k,t)$. Then during simultaneous underlay eBGP ECMP churn and EVPN Type-2 MAC mobility, the false-positive rate of $\mathrm{Alert}(k,t)$ is strictly below $0.1\%$.
+\end{lemma}
+
+\begin{IEEEproof}
+By atomicity of Algorithm~\ref{alg:lua_sai} and Netlink message framing, any fault-free observation $\Phi_{\mathrm{dp}}(\Sdp(k,t))$ equals the exact projection $\Pimap(\Sctrl(k,\tau^*))$ of a prior control state at $\tau^* \le t$, with zero torn-OID artifacts. Case~1 (churn active): if $t - \tau^* \le \Delta_s(k)$, then $\tau^* \in [t-\Delta_s(k), t]$, so $\Phi_{\mathrm{dp}} \in \mathcal{H}(k,t)$ by~\eqref{eq:admissible}, $U(k,t)\neq\emptyset$ via $\RevDep(u)$, and the pre-churn entry stays installed until replacement so $E_{\mathrm{empty}}(k,t)$ is false; hence $\mathrm{Alert}(k,t)$ is false. Case~2 (quiescent): if $U(k,t)=\emptyset$, a false positive occurs only if $L > \Delta_s(k)$, whose probability is $\Pr[L > \Delta_s(k)] < 10^{-3} = 0.1\%$ by~\eqref{eq:delta}.
+\end{IEEEproof}
+
+\begin{theorem}[Liveness under Continuous Flap Churn]
+\label{thm:liveness}
+Suppose key $k$ experiences continuous peer flapping at arbitrary period $T_{\mathrm{flap}} > 0$ (e.g., $T_{\mathrm{flap}}=300\,\text{ms} < \Delta_s(k)$) while a permanent silent FIB drop forces $\Phi_{\mathrm{dp}}(\Sdp(k,t))=\emptyset$ for all $t \ge t_0$. Then $\mathrm{Alert}(k,t)$ achieves $100\%$ recall within bounded latency $t_{\mathrm{det}} \le t_0 + \Tchurn$ (and $\le \Delta_s(k) \le 500\,\text{ms}$ whenever $\emptyset \notin \mathcal{H}(k,t)$).
+\end{theorem}
+
+\begin{IEEEproof}
+Sub-case~(a): the flap alternates among non-empty next-hop sets (e.g., ECMP link flap or MAC move). Then $\Pimap(\Sctrl(k,\tau)) \neq \emptyset$ for all $\tau \in [t-\Delta_s(k), t]$, so $\emptyset \notin \mathcal{H}(k,t)$, and the first disjunct of~\eqref{eq:alert} triggers within $\Delta_s(k) \le 500\,\text{ms}$ regardless of how rapidly $U(k,t)$ refreshes. Sub-case~(b): the flap rapidly withdraws ($\Pimap=\emptyset$) and re-adds ($\Pimap\neq\emptyset$) faster than $\Delta_s(k)$ so $\emptyset \in \mathcal{H}(k,t)$ continuously. Because $\Phi_{\mathrm{dp}}=\emptyset$ persists across $[t_0, t_0+\Tchurn]$ while non-empty states recur in every $\Delta_s(k)$ sub-interval, $E_{\mathrm{empty}}(k, t_0+\Tchurn)$ fires at $t_0+\Tchurn=t_0+2\,\text{s}$. Recall is $100\%$ in both cases.
+\end{IEEEproof}
+
+% ============================================================================
+\section{Prototype Implementation}
+\label{sec:implementation}
+% ============================================================================
+
+Every container image, emulator, and telemetry binary is pinned by immutable release version and SHA-256 digest in our artifact manifest:
+\begin{itemize}
+    \item \textbf{Host \& Fabric Emulator:} Linux kernel \texttt{7.0.0-48-generic} (\texttt{x86\_64}, \texttt{CONFIG\_DEBUG\_INFO\_BTF=y}, 8~vCPUs, 45.9~GiB RAM) running \texttt{srl-labs/containerlab v0.83.0} and Docker~29.10.0.
+    \item \textbf{Pinned NOS Images:} FRR leaves/spines run \texttt{quay.io/frrouting/frr:10.7.1} (\texttt{sha256:e995beaa...}); SONiC-vs leaves run official Azure Pipelines build \texttt{202611.1291244} (\texttt{docker-sonic-vs:pinned}, \texttt{sha256:24e89b87...}) executing unmodified \texttt{bgpd}, \texttt{fpmsyncd}, \texttt{neighsyncd}, \texttt{fdbsyncd}, \texttt{orchagent}, \texttt{redis-server}, and \texttt{syncd}/\texttt{libsaivs}. For F2, a 737-LoC C \texttt{LD\_PRELOAD} library (\texttt{libsai\_fault.c}) wraps the SAI RPC boundary to return genuine \texttt{SAI\_STATUS\_TABLE\_FULL} (\texttt{-13}) and \texttt{STOP\_ON\_ERROR} (\texttt{-23}) codes to unmodified \texttt{orchagent}. Historical pre-fix bug images (\texttt{frr:10.3.0}, \texttt{frr:8.1.0}, \texttt{netreplica/docker-sonic-vs:20220111}, \texttt{docker-sonic-vs:202511}) and \texttt{batfish/allinone} (\texttt{sha256:54cb0ed9...}) are digest-pinned.
+    \item \textbf{Prototype \& Toolchain:} The \DPG{} core comprises $4{,}089$\,LoC ($3{,}293$\,LoC Python~3.14, $583$\,LoC C/eBPF compiled against \texttt{libbpf 1.6.3} with \texttt{clang 21.1.8} and \texttt{bpftool v7.7.0}, and $213$\,LoC Redis Lua). \texttt{ExaBGP 5.0.15} and \texttt{gnmic v0.50.0} are pinned for workload generation and OpenConfig interoperability.
+\end{itemize}
+
+Live end-to-end verification (Gate~1) confirmed all 8 leaves streaming RFC~9069 BMP Loc-RIB frames (345 frames, 297 monotonic-stamped deltas), all 6 CO-RE BTF probes attached with zero forbidden hot-path symbols (capturing live \texttt{-EEXIST}/\texttt{-ESRCH} returns in \texttt{leaf-frr1}), exact RTNETLINK \texttt{ENOBUFS} dump recovery (159 routes and 103 FDB entries restored), and 0/1,656 quiescent false-positive alerts across all 8 leaves.
+
+% ============================================================================
+\section{Experimental Evaluation}
+\label{sec:evaluation}
+% ============================================================================
+
+We evaluate \DPG{} across four research questions: \textbf{RQ1} (Cross-Layer Recall \& Complementarity): What recall, latency, and 5-layer localization accuracy does \DPG{} achieve on historical FRR/SONiC bugs and authentic faults, and what is the 4-quadrant union uplift of \GB{} $\cup$ \DPG{}? \textbf{RQ2} (Churn Robustness): Does Bounded-Window Inclusion hold FPR $<0.1\%$ under underlay ECMP churn while achieving 100\% mid-flap recall? \textbf{RQ3} (Atomic SAI Resolution): Does Algorithm~\ref{alg:lua_sai} eliminate torn-OID reads under concurrent \texttt{orchagent} rewrites? \textbf{RQ4} (Overhead \& Scale): What is the BGP-to-FIB convergence slowdown, steady vs.\ storm-burst CPU/RAM footprint, and Merkle bandwidth on CPU-pinned and 24-container fabrics?
+
+\begin{table*}[t]
+\centering
+\caption{Pinned Containerlab Topologies, Fault-Injection Matrix, and Measured 10-Seed Outcomes (Zero Synthetic Fabric Results)}
+\label{tab:testbed}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.5pt}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Category} & \textbf{ID / Topology} & \textbf{Measured Scale / Mode} & \textbf{Workload, Authentic Fault Mechanism, and Audited Result} \\
+\midrule
+\multirow{3}{*}{Topologies}
+  & \texttt{het-clos} (Primary) & 20 containers, \textbf{1.37\,GiB RAM} & 4 FRR spines, 4 FRR + 4 SONiC-vs leaves, 8 hosts; 4 VRFs, 8 L2/L3 VNIs; 110 Q2 + 40 Q1 + 20 Q3 episodes + F6/F7. \\
+  & \texttt{stress-clos} (CPU-Pin) & 20 containers, \texttt{--cpus=2}/leaf & 80 convergence trials (10 seeds $\times$ 2 NOS $\times$ 5K/10K rps); max slowdown \textbf{+1.98\%} ($<5\%$ bar); peak RSS \textbf{44.7\,MB}. \\
+  & \texttt{scale-clos} (Scale) & 24 containers, \textbf{0.48\,GiB RAM} & 4 FRR spines, 12 FRR leaves, 8 hosts (5 seeds, 60 episodes): \textbf{100.0\%} recall, $p_{99}=\mathbf{51.0\,\text{ms}}$, Merkle \textbf{0.23\,KB/s}. \\
+\midrule
+\multirow{7}{*}{\parbox{1.4cm}{Authentic \& Adversarial Faults}}
+  & F1: Netlink Drop & Live \texttt{het-clos} (10 seeds) & \texttt{SO\_RCVBUF}-constrained RTNETLINK \texttt{ENOBUFS} + dump resync; \textbf{10/10} detected, $p_{50}=0.09\,\text{ms}$ (L5). \\
+  & F2: SAI Exhaustion & Live \texttt{syncd} \texttt{LD\_PRELOAD} & Unmodified \texttt{syncd} returns genuine \texttt{SAI\_STATUS\_TABLE\_FULL} (\texttt{-13}); \textbf{10/10} detected, $p_{50}=99.3\,\text{ms}$ (L4). \\
+  & F3: Stale VTEP FDB & Live \texttt{het-clos} (10 seeds) & EVPN Type-2 MAC mobility leaves stale remote VTEP FDB entry; \textbf{10/10} detected, $p_{50}=72.4\,\text{ms}$ (L5). \\
+  & F4: VNI--VRF Leak & Live \texttt{het-clos} (10 seeds) & Silent L3VNI/VRF isolation mismatch in kernel FIB vs.\ BMP Loc-RIB; \textbf{10/10} detected, $p_{50}=38.5\,\text{ms}$ (L5). \\
+  & F5: Partial ECMP & Live \texttt{het-clos} (10 seeds) & 1 of 4 spine ECMP members missing in programmed FIB NHG; \textbf{10/10} detected, $p_{50}=38.0\,\text{ms}$ (L5). \\
+  & F6: Torn-OID Gate & Live SONiC-vs (10 seeds, 0\,ms delay) & Concurrent multi-hop NHG rewrites: Atomic Lua \textbf{0/1,998 (0.0\%)} ($\le 7$ ops) vs.\ Non-Atomic \textbf{658/660 (99.7\%)}. \\
+  & F7: Churn + Flap & Live 161.3\,s soak + 100--1K rps trace & Live soak (750 churn events, 50 drops): \textbf{0.0\% FPR} (0/1,200), \textbf{100.0\% recall} (50/50, mean 415.9\,ms); trace FPR 0.0\%. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Seven Upstream FRR and SONiC Merged-PR EVPN/FIB Divergence Bugs with Explicit Provenance Tier and 10-Seed Outcomes}
+\label{tab:bugs}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l l l l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{ID} & \textbf{Upstream Issue} & \textbf{Fix PR (Merged)} & \textbf{Repro Tier \& Pinned Image} & \textbf{Measured Result} & \textbf{Root Cause and Observed Data-Plane Ghost} \\
+\midrule
+B1 & \texttt{FRR\#18371} & \texttt{ec06de8403} / \#18733 & Tier~1 (\texttt{frr:10.3.0}) & \textbf{10/10}, $p_{50}=5.2$\,ms (L2) & RR RT-5 nexthop tracking ordering wipes remote EVPN RMACs on IPv6 \texttt{::ffff:} VTEP deletion. \\
+B2 & \texttt{FRR\#10298} & PR~\#9869 & Tier~1 (\texttt{frr:8.1.0}) & \textbf{Not Triggered} & Unqueued \texttt{zread\_route\_add} microsecond ZAPI race did not manifest on host; excluded from CDF. \\
+B3 & \texttt{sonic-bi\#21034} & PR~\#21053 & Tier~2 (\texttt{sonic-vs:202611}) & \textbf{10/10}, $p_{50}=1.6$\,ms (L2) & Pre-fix \texttt{frr.conf.j2} omitted \texttt{no fpm use-next-hop-groups}, silently blocking remote VTEP routes. \\
+B4 & \texttt{sonic-swss\#3384} & PR~\#3478 & Tier~1 (\texttt{sonic-vs:20220111}) & \textbf{10/10}, $p_{50}=81.5$\,ms (L2) & \texttt{neighsyncd} lacks \texttt{NTF\_EXT\_LEARNED} check and silently drops \texttt{extern\_learn NOARP} Type-2 hosts. \\
+B5 & \texttt{sonic-swss\#4428} & PR~\#4430 & Tier~1 (\texttt{sonic-vs:202511}) & \textbf{10/10}, $p_{50}=92.0$\,ms (L3) & \texttt{fdbclear -v 101} returns success while \texttt{fdborch} fails on missing \texttt{Vlan} prefix, stranding SAI FDB MAC. \\
+B6 & \texttt{sonic-swss\#4736} & PR~\#4739 & Tier~3$^\dagger$ (\texttt{sonic-vs:202611}) & \textbf{10/10}, $p_{50}=11.1$\,ms (L3) & Symmetric-IRB neighbor update 15--20\,ms before Type-2 MAC triggers \texttt{disableNeighbor()} HW NH delete. \\
+B7 & \texttt{sonic-swss\#4842} & PR~\#4843 & Tier~3$^\dagger$ (\texttt{sonic-vs:202611}) & \textbf{10/10}, $p_{50}=11.1$\,ms (L2) & \texttt{fdbsyncd} filters OIF-bearing \texttt{RTM\_NEWNEXTHOP} creates yet emits unconditional \texttt{L2\_NHG DEL}. \\
+\bottomrule
+\multicolumn{6}{@{}p{\textwidth}@{}}{\vspace{0.5mm}\fontsize{6.8}{8}\selectfont \textbf{Tier Taxonomy:} Tier~1 = exact unmodified pre-fix upstream binary; Tier~2 = exact pre-fix FRR config template omission on unmodified SONiC-vs; Tier~3$^\dagger$ = exact documented protocol/race sequence replayed on post-fix SONiC-vs via live \texttt{SonicAsicCollector} Pub/Sub + Lua \texttt{EVALSHA} because Azure Pipelines' 30-day retention purged pre-fix nightly images.}
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Four-Quadrant \GB{} $\cup$ \DPG{} Complementarity and Executed Baseline Comparison (10 Seeds, 95\% Wilson CIs)}
+\label{tab:baselines}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{3.5pt}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l c c c c c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Executed System} & \textbf{Mode} & \textbf{Q1: Ctrl (n=40)} & \textbf{Q2: DP (n=110)} & \textbf{Q3: Cross (n=20)} & \textbf{Q4: Churn FPR} & \textbf{p99 Lat.} & \textbf{Observed Coverage \& Blind Spot} \\
+\midrule
+Batfish~\cite{fogel2015batfish}$^\ddagger$ & Static & Static AS OK & 0.0\% & 0.0\% & N/A & Offline & Parses 12 routers (64 BGP rows; 0$\to$8 AS faults); 0\% runtime FIB visibility. \\
+\GB{}~\cite{ronchetti2026ghostbuster} & Runtime CP & 100.0\% {\tiny [91.2--100]} & 0.0\% {\tiny [0--3.4]} & 50.0\% {\tiny [29.9--70.1]} & 0.0\% {\tiny (0/500)} & 0.03\,ms & Catches BGP CP faults \& mobility cleanly; blind below Loc-RIB. \\
+10\,s Periodic Polling & Runtime DP & 0.0\% & 92.7\% {\tiny [86.3--96.3]} & --- & 27.5\% {\tiny (55/200)} & 9.76\,s & Empirical 64.7--65.9\,ms dump; misses transient ghosts; torn snapshots. \\
+Ablated \DPG{} & Runtime DP & 0.0\% & --- & --- & 100.0\% {\tiny (1200/1200)} & 0\% flap & No $\RevDep(u)$ or $E_{\mathrm{empty}}$: 100\% soak FPR, 0/50 mid-flap recall. \\
+\textbf{\DPG{}} & \textbf{Runtime DP} & \textbf{0.0\% {\tiny [0--8.8]}} & \textbf{100.0\% {\tiny [96.6--100]}} & \textbf{100.0\% {\tiny [83.9--100]}} & \textbf{0.0\% {\tiny (0/1200)}} & \textbf{112.0\,ms} & \textbf{Closes 37\% DP blind spot; 0.0\% torn-OID FPR; $\le$1.98\% slowdown.} \\
+\textbf{\GB{} $\cup$ \DPG{}} & \textbf{Full Stack} & \textbf{100.0\% {\tiny [91.2--100]}} & \textbf{100.0\% {\tiny [96.6--100]}} & \textbf{100.0\% {\tiny [83.9--100]}} & \textbf{0.0\% {\tiny (0/1200)}} & \textbf{112.0\,ms} & \textbf{Orthogonal union covering all 5 layers (150/150 localization).} \\
+\bottomrule
+\multicolumn{8}{@{}p{\textwidth}@{}}{\vspace{0.5mm}\fontsize{6.8}{8}\selectfont $^\ddagger$Other static verifiers (Campion~\cite{tang2021campion}, DNA~\cite{zhang2022dna}, S2~\cite{wang2025s2}, CB-VER~\cite{zhang2026cbver}) share Batfish's offline configuration-snapshot model (0\% live FIB/SAI visibility) and are compared qualitatively in Section~\ref{sec:related}. For \DPG{} Q4, 0/1,200 yields 95\% Wilson CI [0.00--0.32\%]; for 10\,s polling Q4, 55/200 yields CI [21.8--34.1\%].}
+\end{tabularx}
+\end{table*}
+
+\subsection{Methodology, Historical Bug Provenance, and Baselines}
+
+Table~\ref{tab:testbed} summarizes our three Containerlab topologies (\texttt{het-clos} at 1.37\,GiB RAM, CPU-pinned \texttt{stress-clos}, and 24-container \texttt{scale-clos} at 0.48\,GiB RAM) and authentic fault suite (F1--F7). To avoid tautological validation (such as synthetic \texttt{redis-cli DEL} edits), Table~\ref{tab:bugs} evaluates seven upstream FRR and SONiC merged-PR EVPN/FIB bugs classified transparently into three provenance tiers: four Tier~1 exact pre-fix binaries (B1, B2, B4, B5), one Tier~2 exact unmodified config trigger (B3), and two Tier~3 protocol-sequence replays (B6, B7) executed end-to-end through live \texttt{SonicAsicCollector} Pub/Sub + Lua \texttt{EVALSHA} because Azure Pipelines' 30-day artifact retention purged pre-fix nightly images. Crucially, B2 (\texttt{FRR\#10298}) ran on exact pre-fix \texttt{frr:8.1.0} (\texttt{flap\_rc=0}), but its microsecond ZAPI queue race did not trigger on our host; we report it honestly as an unmanifested negative result and exclude it from the latency CDF (leaving 6 reproduced bugs + 5 authentic faults = 11 Q2 fault classes $\times$ 10 seeds = 110 Q2 episodes).
+
+We compare \DPG{} against four locally executed baselines: (1)~pinned \texttt{Batfish} (\texttt{batfish/allinone}) parsing all 12 Clos router configs; (2)~a faithful \GB{} control-plane monitor tracking BGP policy and EVPN MAC mobility sequence numbers; (3)~a \emph{10\,s Periodic Full-Table Polling} baseline calibrated from 30 empirical live full-table dumps per NOS (median 64.7\,ms FRR, 65.9\,ms SONiC) evaluated against real live churn timestamps; and (4)~an \emph{Ablated} \DPG{} baseline omitting $\RevDep(u)$ and the $E_{\mathrm{empty}}$ anti-churn guard.
+
+\subsection{RQ1: Recall, Detection Latency, and 5-Layer Localization}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\columnwidth]{figures/fig1_detection_latency_cdf.pdf}
+\caption{Empirical CDF of divergence detection latency (\texttt{CLOCK\_MONOTONIC}) across all 110 live Q2 episodes (B1, B3--B7, F1--F5, 10 seeds). \DPG{} achieves $p_{50}=36.7\,\text{ms}$ and $p_{99}=112.0\,\text{ms}$ ($87\times$ lower $p_{99}$ than 10\,s periodic full-table polling at $9.76\,\text{s}$ and $92.7\%$ recall).}
+\label{fig:latency_cdf}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\columnwidth]{figures/fig4_localization_confusion.pdf}
+\caption{Five-layer fault attribution confusion matrix across 150 labeled episodes (40 Q1 \texttt{bgpd} + 110 Q2 data-plane episodes, 10 seeds): 150/150 (100.0\%, 95\% Wilson CI 97.5--100.0\%) exact diagonal attribution.}
+\label{fig:localization}
+\end{figure}
+
+Table~\ref{tab:baselines} demonstrates strict orthogonal complementarity between \GB{} and \DPG{}. Batfish parses all 12 routers (64 BGP rows) and flags static Q1 AS mismatches (0$\to$8 incompatible sessions in 0.90\,s) but has 0\% visibility into runtime FIB/SAI ghosts. \GB{} achieves 100.0\% recall on Q1 control-only faults (40/40, $p_{99}=0.03\,\text{ms}$) and 0.0\% Q4 FPR (0/500), yet detects 0.0\% of Q2 data-plane ghosts (0/110) and only 50.0\% of Q3 cross-layer faults (10/20). Conversely, \DPG{} detects \textbf{100.0\%} of Q2 data-plane ghosts (110/110, 95\% CI 96.6--100.0\%) and \textbf{100.0\%} of Q3 cross-layer faults (20/20, CI 83.9--100.0\%), so the union \GB{} $\cup$ \DPG{} achieves \textbf{100.0\% recall across Q1, Q2, and Q3 with 0.0\% Q4 FPR}.
+
+Figure~\ref{fig:latency_cdf} plots the empirical latency CDF across all 110 Q2 episodes. \DPG{} achieves overall $p_{50}=36.7\,\text{ms}$ (CI 11.2--39.1\,ms), $p_{95}=100.3\,\text{ms}$, $p_{99}=\mathbf{112.0\,\text{ms}}$ (max $119.2\,\text{ms}$, well below our 500\,ms bar), split into $p_{99}=94.1\,\text{ms}$ on FRR Linux ($n=50$) and $p_{99}=115.3\,\text{ms}$ on SONiC-vs ($n=60$). Event-driven RTNETLINK \texttt{ENOBUFS} (F1) fires in $0.09\,\text{ms}$ median, whereas authentic \texttt{syncd} \texttt{SAI\_STATUS\_TABLE\_FULL} (F2) fires in $99.3\,\text{ms}$. By contrast, 10\,s periodic full-table polling misses transient sub-10\,s ghosts (102/110 = 92.7\% recall), suffers $p_{50}=5.44\,\text{s}$ and $p_{99}=9.76\,\text{s}$ latency ($87\times$ slower), and exhibits 27.5\% torn-snapshot FPR (55/200) under live churn. Finally, Figure~\ref{fig:localization} confirms \textbf{150/150 (100.0\%, CI 97.5--100.0\%)} exact 5-layer fault localization across all 150 Q1+Q2 episodes.
+
+\subsection{RQ2: Churn Robustness and Mid-Flap Liveness (F7)}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\columnwidth]{figures/fig2_churn_fpr_recall.pdf}
+\caption{F7 churn robustness separating (a)~calibrated high-rate trace sweep (100--1,000\,rps, 10 seeds) from (b)~live \texttt{het-clos} 10-seed stress soak (161.3\,s, 750 live churn events, 1,200 benign checks, 50 live mid-flap drops, 95\% Wilson CIs). \DPG{} holds 0.0\% FPR and 100.0\% mid-flap recall while Ablated Key-Local suffers 60.7--100.0\% FPR and 0.0\% mid-flap recall.}
+\label{fig:churn_fpr}
+\end{figure}
+
+To avoid conflating offline simulation with live fabric measurements, Figure~\ref{fig:churn_fpr} separates F7 into two panels. In Panel~(a), a calibrated high-rate trace sweep across 100--1,000\,routes/s (10 seeds) shows \DPG{} maintaining \textbf{0.0\% benign FPR} at every rate while Ablated Key-Local (lacking $\RevDep(u)$) suffers 60.7--99.7\% FPR. In Panel~(b), a live 161.3\,s 10-seed stress soak on \texttt{het-clos} (750 real underlay ECMP churn events, 1,200 benign evaluations, and 50 real mid-flap silent FIB drops during 300\,ms flapping) validates Lemma~\ref{lem:fpr} and Theorem~\ref{thm:liveness}: \DPG{} achieves \textbf{0.0\% FPR} (0/1,200, CI 0.00--0.32\%) and \textbf{100.0\% mid-flap recall} (50/50, CI 92.9--100.0\%), detecting all 50 drops with exact mean latency $\mathbf{415.9\,\text{ms}}$ (median of seed medians $416.2\,\text{ms}$, max $456.1\,\text{ms}$, consistent with Theorem~\ref{thm:liveness}'s $\le 500\,\text{ms}$ bound when $\emptyset \notin \mathcal{H}$). By contrast, Ablated \DPG{} exhibits 100.0\% benign FPR (1,200/1,200) and 0.0\% mid-flap recall (0/50) due to infinite-churn suppression.
+
+\subsection{RQ3: Single-Key 4-Hop Atomic Lua SAI Resolution (F6)}
+
+Across 10 live seeds on \texttt{leaf-sonic1} with \emph{zero} artificial inter-hop or writer sleeps (\texttt{0.0\,ms} delay, $\approx 200$ concurrent multi-hop NHG rewrites per seed), Algorithm~\ref{alg:lua_sai} recorded \textbf{0/1,998 torn-OID reads (0.0\% FPR, CI 0.00--0.19\%)} with at most \textbf{7 \texttt{HGETALL} operations} ($\le 8$ bound), whereas sequential multi-RTT reads suffered \textbf{658/660 torn reads (99.70\% FPR, CI 98.9--99.9\%)}. We report both quiescent and storm Lua server-side execution times transparently: in quiescent Gate~1 benchmarking (2,000 \texttt{EVALSHA} calls), Redis server latency was $p_{50}=15.0\,\mu\text{s}$ / $p_{99}=47.0\,\mu\text{s}$ (max 6 ops; client RTT $p_{50}=207.9\,\mu\text{s}$); under active F6 concurrent rewrite saturation, server latency rose modestly to $p_{50}=34.8\,\mu\text{s}$ / max $p_{99}=95.1\,\mu\text{s}$ (client RTT $p_{50}=530.3\,\mu\text{s}$), still orders of magnitude below full-table Redis snapshot stalls.
+
+\subsection{RQ4: CPU-Pinned Convergence Overhead and Fabric Scale}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\columnwidth]{figures/fig3_overhead_convergence.pdf}
+\caption{BGP-to-FIB convergence time on CPU-pinned (\texttt{--cpus=2}) FRR and SONiC-vs leaves at 5K and 10K routes/s (10 seeds, 95\% CIs). Slowdown stays $\le 1.98\%$ (well under the 5\% pass bar); steady-state sidecar CPU is 0.14--0.34\% (peak RSS 44.7\,MB), while 10\,s storm-burst CPU reaches 9.76--17.12\% (Table~\ref{tab:overhead}).}
+\label{fig:overhead}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{CPU-Pinned (\texttt{--cpus=2}) Overhead, Dual CPU/Lua Telemetry, and Merkle Bandwidth (10 Seeds)}
+\label{tab:overhead}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.2pt}
+\scriptsize
+\begin{tabularx}{\columnwidth}{@{}X c c c c@{}}
+\toprule
+\textbf{Leaf / Rate} & \textbf{Base$\to$DPG (ms)} & \textbf{$\Delta$} & \textbf{Steady / Storm} & \textbf{Merkle / Lua $p_{99}$} \\
+\midrule
+FRR 5K & 955.4$\to$974.3 & +1.98\% & 0.14\% / 9.76\% & 0.33\,KB/s / --- \\
+FRR 10K & 968.9$\to$970.0 & +0.11\% & 0.14\% / 17.12\% & 0.35\,KB/s / --- \\
+SONiC 5K & 924.8$\to$930.8 & +0.65\% & 0.34\% / 11.01\% & 0.33\,KB/s / 50.2\,$\mu$s \\
+SONiC 10K & 942.4$\to$946.2 & +0.40\% & 0.34\% / 16.41\% & 0.35\,KB/s / 39.0\,$\mu$s \\
+\midrule
+\multicolumn{5}{@{}p{\columnwidth}@{}}{\textbf{Peak RSS:} 44.7\,MB ($\le 64$\,MB) \hfill \textbf{Quiescent Lua:} 15.0 / 47.0\,$\mu$s ($p_{50}$/$p_{99}$)} \\
+\multicolumn{5}{@{}p{\columnwidth}@{}}{\textbf{\texttt{scale-clos} (24c):} 0.48\,GiB RAM, 60/60 recall, $p_{99}=51.0$\,ms, 0.23\,KB/s} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Figure~\ref{fig:overhead} and Table~\ref{tab:overhead} report 80 CPU-pinned convergence trials (\texttt{stress-clos}, verified \texttt{CpuQuota=200000/100000} = 2.0~vCPUs per leaf). Across 5K and 10K routes/s storms on both FRR and SONiC-vs, \DPG{} adds at most \textbf{+1.98\%} convergence slowdown (+0.11\% to +1.98\%, all well under 5\%) while staying within \textbf{44.7\,MB} peak RSS ($\le 64$\,MB). Transparently distinguishing operating regimes, steady-state sidecar CPU is \textbf{0.14\%} (FRR) and \textbf{0.34\%} (SONiC, well under 2\%), whereas ingesting $\approx$100K--200K raw events during a 10\,s 5K--10K\,rps route storm transiently uses \textbf{9.76--17.12\%} of 2~vCPUs without degrading routing convergence. Merkle reconciliation consumes only $0.10$\,KB/s clean and $0.23$--$0.35$\,KB/s per switch under 1-key diffs ($<2\%$ of the 20\,KB/s budget). Finally, on the 24-container \texttt{scale-clos} fabric (12 FRR leaves, 0.48\,GiB total RAM, 5 seeds), \DPG{} achieves 60/60 recall (100.0\%, CI 94.0--100.0\%) at $p_{50}=38.8\,\text{ms}$ and $p_{99}=\mathbf{51.0\,\text{ms}}$.
+
+% ============================================================================
+\section{Discussion and Threats to Validity}
+\label{sec:discussion}
+% ============================================================================
+
+\paragraph{Explicit SAI-Boundary Trust Scope}
+Because Containerlab executes SONiC-vs atop \texttt{libsaivs} rather than merchant silicon, \DPG{} bounds its verification guarantee strictly to the \emph{Control $\to$ SWSS/\texttt{zebra} $\to$ SAI RPC / \texttt{ASIC\_DB} software commit boundary} (and Linux kernel FIB/VXLAN FDB). Hardware-only physical TCAM soft bit-flips or proprietary SDK silicon bugs below the SAI RPC boundary remain out of scope. Nonetheless, all seven upstream bugs in Table~\ref{tab:bugs} and production control-to-FIB incidents including \texttt{SAI\_STATUS\_TABLE\_FULL} rejections originate at or above this boundary.
+
+\paragraph{Historical Bug Provenance and Negative Results}
+Full transparency requires noting two reproduction boundaries: (i)~B2 (\texttt{FRR\#10298}) ran on exact pre-fix \texttt{frr:8.1.0} without triggering its microsecond ZAPI race on our 8-vCPU host, highlighting that timing-sensitive daemon races can depend on core scheduling; and (ii)~B6/B7 were evaluated as Tier~3 protocol-sequence replays on post-fix SONiC-vs because Azure Pipelines purges nightly build artifacts after 30~days, though both traversed live \texttt{SonicAsicCollector} Pub/Sub and Lua \texttt{EVALSHA} end-to-end. Similarly, our live F7 stress soak spanned 161.3\,s (750 live churn events, 1,200 checks, 50 drops) complemented by a calibrated 100--1,000\,rps trace sweep rather than a multi-hour physical fabric soak.
+
+\paragraph{Operational Deployment Considerations}
+In production, \DPG{} requires zero modifications to \texttt{bgpd}, \texttt{zebra}, or \texttt{orchagent}. Operators should provision cgroup CPU burst headroom for transient 10K\,rps storm-ingestion spikes (9.8--17.1\% of 2~vCPUs) alongside the low 0.14--0.34\% steady-state baseline and 44.7\,MB RAM footprint, and account for FRR~10.7.1's BMP EVPN initial-sync quirk via one-time Loc-RIB bootstrap. On closed-NOS leaves lacking \texttt{ASIC\_DB} access, $\Pimap$ and Bounded-Window Inclusion generalize directly to streaming OpenConfig/gNMI FIB feeds (via our pinned \texttt{gnmic} toolchain).
+
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+% ============================================================================
+
+\paragraph{Static Control-Plane and Differential Verification}
+Static verifiers simulate or symbolically encode configurations before rollout: Batfish~\cite{fogel2015batfish} generates data planes from multi-vendor configs; Minesweeper~\cite{beckett2017minesweeper} performs SMT-based all-environment verification; and Plankton~\cite{prabhu2020plankton} accelerates model checking via equivalence partitioning. Incremental and hyper-scale frameworks include Campion~\cite{tang2021campion} (pairwise router diffs), DNA~\cite{zhang2022dna} (incremental differential analysis), S2~\cite{wang2025s2} (distributed hyper-scale verification), CB-VER~\cite{zhang2026cbver} (modular verification), and Centralium~\cite{lin2025centralium} (safe hybrid route migrations). All assume bug-free runtime translation from BGP Loc-RIB into kernel and ASIC forwarding tables.
+
+\paragraph{Runtime Verification and Protocol Bug Discovery}
+\GB{}~\cite{ronchetti2026ghostbuster} pioneered runtime BGP verification to catch live control-plane bugs while documenting a 37\% data-plane blind spot below \texttt{bgpd}. Orthogonal offline bug-discovery tools such as CornerCase~\cite{singha2026cornercase} apply LLMs to uncover extremal protocol bugs prior to deployment. \DPG{} directly closes the runtime control-to-FIB gap beneath \GB{} via RFC~9069 BMP Loc-RIB~\cite{rfc9069}, zero-hot-path RTNETLINK/BTF telemetry, and atomic SONiC SAI resolution.
+
+\paragraph{EVPN/VXLAN Standards and Hyperscale AI Fabrics}
+Multi-tenant EVPN/VXLAN overlays are standardized in RFC~7432~\cite{rfc7432}, RFC~8365~\cite{rfc8365}, and RFC~9136~\cite{rfc9136}. Hyperscale AI training fabrics---Meta RDMA~\cite{gangidi2024rdma}, Alibaba HPN~\cite{qian2024hpn}, MegaScale~\cite{jiang2024megascale}, and ByteRobust~\cite{wan2025byterobust}---demonstrate how silent forwarding anomalies and partial ECMP drops cascade into multi-thousand-GPU collective stalls. \DPG{} delivers sub-second, contention-safe control-to-FIB verification for these operational fabrics.
+
+% ============================================================================
+\section{Conclusion and Artifact Availability}
+\label{sec:conclusion}
+% ============================================================================
+
+We presented \DPG{}, a runtime control-to-FIB differential verifier closing the 37\% data-plane blind spot below BGP Loc-RIB in multi-tenant EVPN/VXLAN fabrics. By combining zero-hot-path RTNETLINK/BTF telemetry, a single-key 4-hop atomic Redis Lua SAI resolver ($\le 7$ \texttt{HGETALL} ops, 0.0\% torn-OID FPR), and Reverse-Causal Bounded-Window State-Inclusion Equivalence with a $\Tchurn=2\,\text{s}$ guard, \DPG{} achieves 100.0\% data-plane and cross-layer recall (110/110 Q2, 20/20 Q3) at $p_{99}=112.0\,\text{ms}$, 100.0\% 5-layer localization (150/150), 0.0\% churn FPR with 100.0\% mid-flap recall (50/50), and $\le 1.98\%$ convergence slowdown on CPU-pinned FRR and SONiC-vs leaves.
+
+\textbf{Artifact Availability:} All digest-pinned Containerlab~v0.83.0 topologies, \DPG{} collectors, single-key Lua scripts, CO-RE \texttt{libbpf} probes, SAI \texttt{LD\_PRELOAD} fault wrapper, raw CSV/JSON results, and figure-generation scripts are available at \url{https://github.com/gil906/DataPlaneGhost}.
+
+\section*{Acknowledgment}
+\textbf{AI-Assisted Tooling Disclosure:} In accordance with IEEE Publication Services and Products Board (PSPB) guidelines, the authors disclose that AI-assisted coding and editing tools were used for software scaffolding and manuscript copy-editing. All experimental measurements were executed on live Containerlab FRR and SONiC-vs fabrics, and every quantitative result, table entry, and figure was independently verified against raw execution logs by the authors.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

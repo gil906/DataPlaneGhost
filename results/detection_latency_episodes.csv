@@ -1,0 +1,221 @@
+seed,fault_id,nos,system,latency_ms,detected,ground_truth_layer,predicted_layer,quadrant,repro_tier
+1,F1,FRR Linux,DataPlaneGhost,0.129,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_RTNL
+1,F3,FRR Linux,DataPlaneGhost,94.076,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_Mobility
+1,F4,FRR Linux,DataPlaneGhost,35.5,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_VRFLeak
+1,F5,FRR Linux,DataPlaneGhost,36.936,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_ECMP
+1,B3,SONiC-vs,DataPlaneGhost,1.671,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier2_ExactUnmodifiedConfig
+1,B6,SONiC-vs,DataPlaneGhost,11.095,True,ORCHAGENT,ORCHAGENT,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+1,B7,SONiC-vs,DataPlaneGhost,11.096,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+2,F1,FRR Linux,DataPlaneGhost,0.087,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_RTNL
+2,F3,FRR Linux,DataPlaneGhost,47.642,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_Mobility
+2,F4,FRR Linux,DataPlaneGhost,40.421,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_VRFLeak
+2,F5,FRR Linux,DataPlaneGhost,38.412,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_ECMP
+2,B3,SONiC-vs,DataPlaneGhost,1.643,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier2_ExactUnmodifiedConfig
+2,B6,SONiC-vs,DataPlaneGhost,11.024,True,ORCHAGENT,ORCHAGENT,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+2,B7,SONiC-vs,DataPlaneGhost,12.587,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+3,F1,FRR Linux,DataPlaneGhost,0.085,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_RTNL
+3,F3,FRR Linux,DataPlaneGhost,40.62,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_Mobility
+3,F4,FRR Linux,DataPlaneGhost,52.091,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_VRFLeak
+3,F5,FRR Linux,DataPlaneGhost,38.242,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_ECMP
+3,B3,SONiC-vs,DataPlaneGhost,1.572,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier2_ExactUnmodifiedConfig
+3,B6,SONiC-vs,DataPlaneGhost,11.428,True,ORCHAGENT,ORCHAGENT,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+3,B7,SONiC-vs,DataPlaneGhost,11.033,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+4,F1,FRR Linux,DataPlaneGhost,0.083,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_RTNL
+4,F3,FRR Linux,DataPlaneGhost,90.317,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_Mobility
+4,F4,FRR Linux,DataPlaneGhost,39.536,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_VRFLeak
+4,F5,FRR Linux,DataPlaneGhost,38.246,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_ECMP
+4,B3,SONiC-vs,DataPlaneGhost,1.619,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier2_ExactUnmodifiedConfig
+4,B6,SONiC-vs,DataPlaneGhost,11.08,True,ORCHAGENT,ORCHAGENT,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+4,B7,SONiC-vs,DataPlaneGhost,11.087,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+5,F1,FRR Linux,DataPlaneGhost,0.085,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_RTNL
+5,F3,FRR Linux,DataPlaneGhost,73.18,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_Mobility
+5,F4,FRR Linux,DataPlaneGhost,38.139,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_VRFLeak
+5,F5,FRR Linux,DataPlaneGhost,40.581,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_ECMP
+5,B3,SONiC-vs,DataPlaneGhost,1.645,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier2_ExactUnmodifiedConfig
+5,B6,SONiC-vs,DataPlaneGhost,11.096,True,ORCHAGENT,ORCHAGENT,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+5,B7,SONiC-vs,DataPlaneGhost,11.006,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+6,F1,FRR Linux,DataPlaneGhost,0.086,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_RTNL
+6,F3,FRR Linux,DataPlaneGhost,40.501,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_Mobility
+6,F4,FRR Linux,DataPlaneGhost,35.485,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_VRFLeak
+6,F5,FRR Linux,DataPlaneGhost,35.107,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_ECMP
+6,B3,SONiC-vs,DataPlaneGhost,1.672,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier2_ExactUnmodifiedConfig
+6,B6,SONiC-vs,DataPlaneGhost,11.204,True,ORCHAGENT,ORCHAGENT,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+6,B7,SONiC-vs,DataPlaneGhost,11.254,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+7,F1,FRR Linux,DataPlaneGhost,0.115,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_RTNL
+7,F3,FRR Linux,DataPlaneGhost,94.081,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_Mobility
+7,F4,FRR Linux,DataPlaneGhost,37.202,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_VRFLeak
+7,F5,FRR Linux,DataPlaneGhost,36.438,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_ECMP
+7,B3,SONiC-vs,DataPlaneGhost,1.658,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier2_ExactUnmodifiedConfig
+7,B6,SONiC-vs,DataPlaneGhost,10.854,True,ORCHAGENT,ORCHAGENT,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+7,B7,SONiC-vs,DataPlaneGhost,10.991,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+8,F1,FRR Linux,DataPlaneGhost,0.151,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_RTNL
+8,F3,FRR Linux,DataPlaneGhost,93.31,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_Mobility
+8,F4,FRR Linux,DataPlaneGhost,38.792,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_VRFLeak
+8,F5,FRR Linux,DataPlaneGhost,37.706,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_ECMP
+8,B3,SONiC-vs,DataPlaneGhost,1.618,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier2_ExactUnmodifiedConfig
+8,B6,SONiC-vs,DataPlaneGhost,11.173,True,ORCHAGENT,ORCHAGENT,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+8,B7,SONiC-vs,DataPlaneGhost,10.937,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+9,F1,FRR Linux,DataPlaneGhost,0.088,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_RTNL
+9,F3,FRR Linux,DataPlaneGhost,37.308,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_Mobility
+9,F4,FRR Linux,DataPlaneGhost,39.308,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_VRFLeak
+9,F5,FRR Linux,DataPlaneGhost,35.945,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_ECMP
+9,B3,SONiC-vs,DataPlaneGhost,1.93,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier2_ExactUnmodifiedConfig
+9,B6,SONiC-vs,DataPlaneGhost,11.207,True,ORCHAGENT,ORCHAGENT,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+9,B7,SONiC-vs,DataPlaneGhost,11.291,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+10,F1,FRR Linux,DataPlaneGhost,0.083,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_RTNL
+10,F3,FRR Linux,DataPlaneGhost,71.558,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_Mobility
+10,F4,FRR Linux,DataPlaneGhost,37.279,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_VRFLeak
+10,F5,FRR Linux,DataPlaneGhost,43.514,True,KERNEL_VXLAN_FDB,KERNEL_VXLAN_FDB,Q2,AuthenticFault_ECMP
+10,B3,SONiC-vs,DataPlaneGhost,1.621,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier2_ExactUnmodifiedConfig
+10,B6,SONiC-vs,DataPlaneGhost,11.083,True,ORCHAGENT,ORCHAGENT,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+10,B7,SONiC-vs,DataPlaneGhost,10.985,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+1,F2,SONiC-vs,DataPlaneGhost,91.483,True,SYNCD_SAI,SYNCD_SAI,Q2,AuthenticFault_LDPreloadSyncd
+2,F2,SONiC-vs,DataPlaneGhost,90.424,True,SYNCD_SAI,SYNCD_SAI,Q2,AuthenticFault_LDPreloadSyncd
+3,F2,SONiC-vs,DataPlaneGhost,100.2,True,SYNCD_SAI,SYNCD_SAI,Q2,AuthenticFault_LDPreloadSyncd
+4,F2,SONiC-vs,DataPlaneGhost,98.439,True,SYNCD_SAI,SYNCD_SAI,Q2,AuthenticFault_LDPreloadSyncd
+5,F2,SONiC-vs,DataPlaneGhost,92.986,True,SYNCD_SAI,SYNCD_SAI,Q2,AuthenticFault_LDPreloadSyncd
+6,F2,SONiC-vs,DataPlaneGhost,90.44,True,SYNCD_SAI,SYNCD_SAI,Q2,AuthenticFault_LDPreloadSyncd
+7,F2,SONiC-vs,DataPlaneGhost,100.345,True,SYNCD_SAI,SYNCD_SAI,Q2,AuthenticFault_LDPreloadSyncd
+8,F2,SONiC-vs,DataPlaneGhost,103.621,True,SYNCD_SAI,SYNCD_SAI,Q2,AuthenticFault_LDPreloadSyncd
+9,F2,SONiC-vs,DataPlaneGhost,101.67,True,SYNCD_SAI,SYNCD_SAI,Q2,AuthenticFault_LDPreloadSyncd
+10,F2,SONiC-vs,DataPlaneGhost,100.119,True,SYNCD_SAI,SYNCD_SAI,Q2,AuthenticFault_LDPreloadSyncd
+1,B1,FRR Linux,DataPlaneGhost,5.283,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+2,B1,FRR Linux,DataPlaneGhost,5.254,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+3,B1,FRR Linux,DataPlaneGhost,5.238,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+4,B1,FRR Linux,DataPlaneGhost,5.21,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+5,B1,FRR Linux,DataPlaneGhost,5.207,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+6,B1,FRR Linux,DataPlaneGhost,5.215,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+7,B1,FRR Linux,DataPlaneGhost,5.215,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+8,B1,FRR Linux,DataPlaneGhost,5.189,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+9,B1,FRR Linux,DataPlaneGhost,5.273,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+10,B1,FRR Linux,DataPlaneGhost,5.245,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+1,B4,SONiC-vs,DataPlaneGhost,83.604,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+2,B4,SONiC-vs,DataPlaneGhost,75.361,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+3,B4,SONiC-vs,DataPlaneGhost,76.255,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+4,B4,SONiC-vs,DataPlaneGhost,76.574,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+5,B4,SONiC-vs,DataPlaneGhost,81.518,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+6,B4,SONiC-vs,DataPlaneGhost,84.233,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+7,B4,SONiC-vs,DataPlaneGhost,80.15,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+8,B4,SONiC-vs,DataPlaneGhost,81.413,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+9,B4,SONiC-vs,DataPlaneGhost,90.177,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+10,B4,SONiC-vs,DataPlaneGhost,89.49,True,ZEBRA_FPMSYNCD,ZEBRA_FPMSYNCD,Q2,Tier1_ExactPreFixBinary
+1,B5,SONiC-vs,DataPlaneGhost,85.613,True,ORCHAGENT,ORCHAGENT,Q2,Tier1_ExactPreFixBinary
+2,B5,SONiC-vs,DataPlaneGhost,98.952,True,ORCHAGENT,ORCHAGENT,Q2,Tier1_ExactPreFixBinary
+3,B5,SONiC-vs,DataPlaneGhost,106.496,True,ORCHAGENT,ORCHAGENT,Q2,Tier1_ExactPreFixBinary
+4,B5,SONiC-vs,DataPlaneGhost,97.022,True,ORCHAGENT,ORCHAGENT,Q2,Tier1_ExactPreFixBinary
+5,B5,SONiC-vs,DataPlaneGhost,119.153,True,ORCHAGENT,ORCHAGENT,Q2,Tier1_ExactPreFixBinary
+6,B5,SONiC-vs,DataPlaneGhost,81.312,True,ORCHAGENT,ORCHAGENT,Q2,Tier1_ExactPreFixBinary
+7,B5,SONiC-vs,DataPlaneGhost,80.604,True,ORCHAGENT,ORCHAGENT,Q2,Tier1_ExactPreFixBinary
+8,B5,SONiC-vs,DataPlaneGhost,87.045,True,ORCHAGENT,ORCHAGENT,Q2,Tier1_ExactPreFixBinary
+9,B5,SONiC-vs,DataPlaneGhost,83.201,True,ORCHAGENT,ORCHAGENT,Q2,Tier1_ExactPreFixBinary
+10,B5,SONiC-vs,DataPlaneGhost,112.559,True,ORCHAGENT,ORCHAGENT,Q2,Tier1_ExactPreFixBinary
+1,F1,FRR Linux,10s_Polling,0.0,False,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_RTNL
+1,F3,FRR Linux,10s_Polling,8237.3,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_Mobility
+1,F4,FRR Linux,10s_Polling,7749.72,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_VRFLeak
+1,F5,FRR Linux,10s_Polling,7647.96,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_ECMP
+1,B3,SONiC-vs,10s_Polling,6804.13,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier2_ExactUnmodifiedConfig
+1,B6,SONiC-vs,10s_Polling,6712.6,True,ORCHAGENT,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+1,B7,SONiC-vs,10s_Polling,6616.57,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+2,F1,FRR Linux,10s_Polling,0.0,False,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_RTNL
+2,F3,FRR Linux,10s_Polling,5853.38,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_Mobility
+2,F4,FRR Linux,10s_Polling,5381.39,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_VRFLeak
+2,F5,FRR Linux,10s_Polling,5278.15,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_ECMP
+2,B3,SONiC-vs,10s_Polling,4525.15,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier2_ExactUnmodifiedConfig
+2,B6,SONiC-vs,10s_Polling,4427.94,True,ORCHAGENT,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+2,B7,SONiC-vs,10s_Polling,4303.0,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+3,F1,FRR Linux,10s_Polling,0.0,False,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_RTNL
+3,F3,FRR Linux,10s_Polling,3526.34,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_Mobility
+3,F4,FRR Linux,10s_Polling,3021.21,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_VRFLeak
+3,F5,FRR Linux,10s_Polling,2913.87,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_ECMP
+3,B3,SONiC-vs,10s_Polling,2134.52,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier2_ExactUnmodifiedConfig
+3,B6,SONiC-vs,10s_Polling,2044.59,True,ORCHAGENT,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+3,B7,SONiC-vs,10s_Polling,1944.8,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+4,F1,FRR Linux,10s_Polling,0.0,False,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_RTNL
+4,F3,FRR Linux,10s_Polling,1135.51,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_Mobility
+4,F4,FRR Linux,10s_Polling,674.36,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_VRFLeak
+4,F5,FRR Linux,10s_Polling,569.7,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_ECMP
+4,B3,SONiC-vs,10s_Polling,9759.0,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier2_ExactUnmodifiedConfig
+4,B6,SONiC-vs,10s_Polling,9668.07,True,ORCHAGENT,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+4,B7,SONiC-vs,10s_Polling,9572.89,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+5,F1,FRR Linux,10s_Polling,365.51,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_RTNL
+5,F3,FRR Linux,10s_Polling,8773.06,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_Mobility
+5,F4,FRR Linux,10s_Polling,8292.24,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_VRFLeak
+5,F5,FRR Linux,10s_Polling,8179.3,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_ECMP
+5,B3,SONiC-vs,10s_Polling,7393.73,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier2_ExactUnmodifiedConfig
+5,B6,SONiC-vs,10s_Polling,7298.16,True,ORCHAGENT,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+5,B7,SONiC-vs,10s_Polling,7201.13,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+6,F1,FRR Linux,10s_Polling,0.0,False,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_RTNL
+6,F3,FRR Linux,10s_Polling,6423.37,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_Mobility
+6,F4,FRR Linux,10s_Polling,5959.5,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_VRFLeak
+6,F5,FRR Linux,10s_Polling,5857.38,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_ECMP
+6,B3,SONiC-vs,10s_Polling,5084.4,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier2_ExactUnmodifiedConfig
+6,B6,SONiC-vs,10s_Polling,4997.76,True,ORCHAGENT,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+6,B7,SONiC-vs,10s_Polling,4909.15,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+7,F1,FRR Linux,10s_Polling,0.0,False,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_RTNL
+7,F3,FRR Linux,10s_Polling,4017.16,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_Mobility
+7,F4,FRR Linux,10s_Polling,3517.68,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_VRFLeak
+7,F5,FRR Linux,10s_Polling,3421.34,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_ECMP
+7,B3,SONiC-vs,10s_Polling,2628.78,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier2_ExactUnmodifiedConfig
+7,B6,SONiC-vs,10s_Polling,2544.62,True,ORCHAGENT,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+7,B7,SONiC-vs,10s_Polling,2456.52,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+8,F1,FRR Linux,10s_Polling,0.0,False,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_RTNL
+8,F3,FRR Linux,10s_Polling,1642.39,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_Mobility
+8,F4,FRR Linux,10s_Polling,1143.46,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_VRFLeak
+8,F5,FRR Linux,10s_Polling,1034.51,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_ECMP
+8,B3,SONiC-vs,10s_Polling,230.31,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier2_ExactUnmodifiedConfig
+8,B6,SONiC-vs,10s_Polling,151.51,True,ORCHAGENT,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+8,B7,SONiC-vs,10s_Polling,10066.0,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+9,F1,FRR Linux,10s_Polling,842.57,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_RTNL
+9,F3,FRR Linux,10s_Polling,9272.57,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_Mobility
+9,F4,FRR Linux,10s_Polling,8784.51,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_VRFLeak
+9,F5,FRR Linux,10s_Polling,8684.06,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_ECMP
+9,B3,SONiC-vs,10s_Polling,7913.02,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier2_ExactUnmodifiedConfig
+9,B6,SONiC-vs,10s_Polling,7828.07,True,ORCHAGENT,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+9,B7,SONiC-vs,10s_Polling,7742.73,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+10,F1,FRR Linux,10s_Polling,0.0,False,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_RTNL
+10,F3,FRR Linux,10s_Polling,6943.99,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_Mobility
+10,F4,FRR Linux,10s_Polling,6446.51,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_VRFLeak
+10,F5,FRR Linux,10s_Polling,6323.37,True,KERNEL_VXLAN_FDB,NONE,Q2,AuthenticFault_ECMP
+10,B3,SONiC-vs,10s_Polling,5578.44,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier2_ExactUnmodifiedConfig
+10,B6,SONiC-vs,10s_Polling,5488.28,True,ORCHAGENT,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+10,B7,SONiC-vs,10s_Polling,5397.4,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier3_ProtocolSequenceReplay_PostFixImage
+1,F2,SONiC-vs,10s_Polling,9560.76,True,SYNCD_SAI,NONE,Q2,AuthenticFault_LDPreloadSyncd
+2,F2,SONiC-vs,10s_Polling,565.15,True,SYNCD_SAI,NONE,Q2,AuthenticFault_LDPreloadSyncd
+3,F2,SONiC-vs,10s_Polling,1563.94,True,SYNCD_SAI,NONE,Q2,AuthenticFault_LDPreloadSyncd
+4,F2,SONiC-vs,10s_Polling,2561.0,True,SYNCD_SAI,NONE,Q2,AuthenticFault_LDPreloadSyncd
+5,F2,SONiC-vs,10s_Polling,3559.2,True,SYNCD_SAI,NONE,Q2,AuthenticFault_LDPreloadSyncd
+6,F2,SONiC-vs,10s_Polling,4560.34,True,SYNCD_SAI,NONE,Q2,AuthenticFault_LDPreloadSyncd
+7,F2,SONiC-vs,10s_Polling,5559.78,True,SYNCD_SAI,NONE,Q2,AuthenticFault_LDPreloadSyncd
+8,F2,SONiC-vs,10s_Polling,6559.62,True,SYNCD_SAI,NONE,Q2,AuthenticFault_LDPreloadSyncd
+9,F2,SONiC-vs,10s_Polling,7561.52,True,SYNCD_SAI,NONE,Q2,AuthenticFault_LDPreloadSyncd
+10,F2,SONiC-vs,10s_Polling,8560.59,True,SYNCD_SAI,NONE,Q2,AuthenticFault_LDPreloadSyncd
+1,B1,FRR Linux,10s_Polling,9689.39,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+2,B1,FRR Linux,10s_Polling,687.46,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+3,B1,FRR Linux,10s_Polling,1685.51,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+4,B1,FRR Linux,10s_Polling,2686.36,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+5,B1,FRR Linux,10s_Polling,3687.7,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+6,B1,FRR Linux,10s_Polling,4696.15,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+7,B1,FRR Linux,10s_Polling,5688.57,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+8,B1,FRR Linux,10s_Polling,6689.57,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+9,B1,FRR Linux,10s_Polling,7688.51,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+10,B1,FRR Linux,10s_Polling,8689.06,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+1,B4,SONiC-vs,10s_Polling,7631.02,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+2,B4,SONiC-vs,10s_Polling,8631.07,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+3,B4,SONiC-vs,10s_Polling,9634.73,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+4,B4,SONiC-vs,10s_Polling,635.16,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+5,B4,SONiC-vs,10s_Polling,1636.13,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+6,B4,SONiC-vs,10s_Polling,2629.6,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+7,B4,SONiC-vs,10s_Polling,3627.57,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+8,B4,SONiC-vs,10s_Polling,4629.44,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+9,B4,SONiC-vs,10s_Polling,5625.28,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+10,B4,SONiC-vs,10s_Polling,6625.4,True,ZEBRA_FPMSYNCD,NONE,Q2,Tier1_ExactPreFixBinary
+1,B5,SONiC-vs,10s_Polling,5696.76,True,ORCHAGENT,NONE,Q2,Tier1_ExactPreFixBinary
+2,B5,SONiC-vs,10s_Polling,6701.15,True,ORCHAGENT,NONE,Q2,Tier1_ExactPreFixBinary
+3,B5,SONiC-vs,10s_Polling,7699.94,True,ORCHAGENT,NONE,Q2,Tier1_ExactPreFixBinary
+4,B5,SONiC-vs,10s_Polling,8697.0,True,ORCHAGENT,NONE,Q2,Tier1_ExactPreFixBinary
+5,B5,SONiC-vs,10s_Polling,9695.2,True,ORCHAGENT,NONE,Q2,Tier1_ExactPreFixBinary
+6,B5,SONiC-vs,10s_Polling,696.34,True,ORCHAGENT,NONE,Q2,Tier1_ExactPreFixBinary
+7,B5,SONiC-vs,10s_Polling,1695.78,True,ORCHAGENT,NONE,Q2,Tier1_ExactPreFixBinary
+8,B5,SONiC-vs,10s_Polling,2695.62,True,ORCHAGENT,NONE,Q2,Tier1_ExactPreFixBinary
+9,B5,SONiC-vs,10s_Polling,3697.52,True,ORCHAGENT,NONE,Q2,Tier1_ExactPreFixBinary
+10,B5,SONiC-vs,10s_Polling,4696.59,True,ORCHAGENT,NONE,Q2,Tier1_ExactPreFixBinary

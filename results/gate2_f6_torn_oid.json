@@ -1,0 +1,51 @@
+{
+  "seed": 0,
+  "results": {
+    "F6": {
+      "fault_id": "F6",
+      "seed": 0,
+      "switch_id": "clab-het-clos-leaf-sonic1",
+      "execution_mode": "live_fabric",
+      "iterations_target": 1000,
+      "inter_hop_delay_sec": 0.0,
+      "writer_sleep_sec": 0.0,
+      "atomic_lua": {
+        "concurrent_writes": 912,
+        "reads": 1000,
+        "torn_reads": 0,
+        "torn_oid_fpr_pct": 0.0,
+        "max_hgetall_ops": 7,
+        "server_latency_us": {
+          "count": 1000,
+          "mean": 36.877,
+          "p50": 30.0,
+          "p95": 58.0,
+          "p99": 72.02,
+          "max": 89.0
+        },
+        "client_rtt_us": {
+          "count": 1000,
+          "mean": 516.7089,
+          "p50": 497.869,
+          "p95": 787.1669,
+          "p99": 1028.8292,
+          "max": 1198.567
+        }
+      },
+      "nonatomic_multi_rtt": {
+        "concurrent_writes": 1000,
+        "reads": 324,
+        "torn_reads": 323,
+        "torn_oid_fpr_pct": 99.6914,
+        "client_rtt_us": {
+          "count": 324,
+          "mean": 1894.9398,
+          "p50": 1730.712,
+          "p95": 3521.4744,
+          "p99": 4121.5466,
+          "max": 4301.697
+        }
+      }
+    }
+  }
+}

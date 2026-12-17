@@ -1,0 +1,1 @@
+{"mode": "frr", "wall_sec": 11.1882, "cpu_sec": 3.83, "cpu_pct_2vcpu": 17.1163, "rss_mb": 44.68, "events": 200048, "lua_samples": 0, "lua_p50_us": 0.0, "lua_p99_us": 0.0}

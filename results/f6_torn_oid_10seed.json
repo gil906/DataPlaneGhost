@@ -1,0 +1,502 @@
+{
+  "generated_at_utc": "2026-12-17T05:35:52.698482+00:00",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "inter_hop_delay_sec": 0.0,
+  "writer_sleep_sec": 0.0,
+  "atomic_lua_aggregate": {
+    "fpr": {
+      "k": 0,
+      "n": 1998,
+      "pct": 0.0,
+      "ci_low_pct": 0.0,
+      "ci_high_pct": 0.1919
+    },
+    "max_hgetall_ops": 7,
+    "server_p50_us_median": 34.75,
+    "server_p99_us_max": 95.05,
+    "client_rtt_p50_us_median": 530.34,
+    "client_rtt_p99_us_max": 1828.91
+  },
+  "nonatomic_aggregate": {
+    "fpr": {
+      "k": 658,
+      "n": 660,
+      "pct": 99.697,
+      "ci_low_pct": 98.9019,
+      "ci_high_pct": 99.9169
+    }
+  },
+  "per_seed": [
+    {
+      "fault_id": "F6",
+      "seed": 1,
+      "switch_id": "clab-het-clos-leaf-sonic1",
+      "execution_mode": "live_fabric",
+      "iterations_target": 200,
+      "inter_hop_delay_sec": 0.0,
+      "writer_sleep_sec": 0.0,
+      "atomic_lua": {
+        "concurrent_writes": 198,
+        "reads": 200,
+        "torn_reads": 0,
+        "torn_oid_fpr_pct": 0.0,
+        "max_hgetall_ops": 7,
+        "server_latency_us": {
+          "count": 200,
+          "mean": 30.275,
+          "p50": 28.0,
+          "p95": 48.1,
+          "p99": 69.09,
+          "max": 98.0
+        },
+        "client_rtt_us": {
+          "count": 200,
+          "mean": 593.8393,
+          "p50": 600.2435,
+          "p95": 788.7906,
+          "p99": 1066.4473,
+          "max": 1160.506
+        }
+      },
+      "nonatomic_multi_rtt": {
+        "concurrent_writes": 200,
+        "reads": 63,
+        "torn_reads": 63,
+        "torn_oid_fpr_pct": 100.0,
+        "client_rtt_us": {
+          "count": 63,
+          "mean": 1745.83,
+          "p50": 1440.547,
+          "p95": 3214.7537,
+          "p99": 3602.7441,
+          "max": 3636.5
+        }
+      }
+    },
+    {
+      "fault_id": "F6",
+      "seed": 2,
+      "switch_id": "clab-het-clos-leaf-sonic1",
+      "execution_mode": "live_fabric",
+      "iterations_target": 200,
+      "inter_hop_delay_sec": 0.0,
+      "writer_sleep_sec": 0.0,
+      "atomic_lua": {
+        "concurrent_writes": 194,
+        "reads": 200,
+        "torn_reads": 0,
+        "torn_oid_fpr_pct": 0.0,
+        "max_hgetall_ops": 7,
+        "server_latency_us": {
+          "count": 200,
+          "mean": 36.375,
+          "p50": 30.5,
+          "p95": 50.0,
+          "p99": 62.0,
+          "max": 64.0
+        },
+        "client_rtt_us": {
+          "count": 200,
+          "mean": 495.7364,
+          "p50": 494.9575,
+          "p95": 718.1366,
+          "p99": 833.5926,
+          "max": 1001.571
+        }
+      },
+      "nonatomic_multi_rtt": {
+        "concurrent_writes": 200,
+        "reads": 70,
+        "torn_reads": 69,
+        "torn_oid_fpr_pct": 98.5714,
+        "client_rtt_us": {
+          "count": 70,
+          "mean": 1748.2894,
+          "p50": 1625.239,
+          "p95": 2781.6109,
+          "p99": 3317.6934,
+          "max": 3636.895
+        }
+      }
+    },
+    {
+      "fault_id": "F6",
+      "seed": 3,
+      "switch_id": "clab-het-clos-leaf-sonic1",
+      "execution_mode": "live_fabric",
+      "iterations_target": 200,
+      "inter_hop_delay_sec": 0.0,
+      "writer_sleep_sec": 0.0,
+      "atomic_lua": {
+        "concurrent_writes": 190,
+        "reads": 200,
+        "torn_reads": 0,
+        "torn_oid_fpr_pct": 0.0,
+        "max_hgetall_ops": 7,
+        "server_latency_us": {
+          "count": 200,
+          "mean": 32.15,
+          "p50": 29.0,
+          "p95": 48.0,
+          "p99": 51.01,
+          "max": 53.0
+        },
+        "client_rtt_us": {
+          "count": 200,
+          "mean": 523.9941,
+          "p50": 503.781,
+          "p95": 754.8735,
+          "p99": 840.1867,
+          "max": 1119.535
+        }
+      },
+      "nonatomic_multi_rtt": {
+        "concurrent_writes": 200,
+        "reads": 59,
+        "torn_reads": 59,
+        "torn_oid_fpr_pct": 100.0,
+        "client_rtt_us": {
+          "count": 59,
+          "mean": 1797.3342,
+          "p50": 1556.669,
+          "p95": 3037.9656,
+          "p99": 3202.4485,
+          "max": 3263.508
+        }
+      }
+    },
+    {
+      "fault_id": "F6",
+      "seed": 4,
+      "switch_id": "clab-het-clos-leaf-sonic1",
+      "execution_mode": "live_fabric",
+      "iterations_target": 200,
+      "inter_hop_delay_sec": 0.0,
+      "writer_sleep_sec": 0.0,
+      "atomic_lua": {
+        "concurrent_writes": 192,
+        "reads": 200,
+        "torn_reads": 0,
+        "torn_oid_fpr_pct": 0.0,
+        "max_hgetall_ops": 7,
+        "server_latency_us": {
+          "count": 200,
+          "mean": 37.81,
+          "p50": 31.0,
+          "p95": 60.0,
+          "p99": 70.17,
+          "max": 96.0
+        },
+        "client_rtt_us": {
+          "count": 200,
+          "mean": 554.7079,
+          "p50": 526.814,
+          "p95": 791.5856,
+          "p99": 994.2082,
+          "max": 1286.38
+        }
+      },
+      "nonatomic_multi_rtt": {
+        "concurrent_writes": 200,
+        "reads": 63,
+        "torn_reads": 63,
+        "torn_oid_fpr_pct": 100.0,
+        "client_rtt_us": {
+          "count": 63,
+          "mean": 1790.9341,
+          "p50": 1691.346,
+          "p95": 3211.9639,
+          "p99": 3521.3329,
+          "max": 3651.009
+        }
+      }
+    },
+    {
+      "fault_id": "F6",
+      "seed": 5,
+      "switch_id": "clab-het-clos-leaf-sonic1",
+      "execution_mode": "live_fabric",
+      "iterations_target": 200,
+      "inter_hop_delay_sec": 0.0,
+      "writer_sleep_sec": 0.0,
+      "atomic_lua": {
+        "concurrent_writes": 191,
+        "reads": 200,
+        "torn_reads": 0,
+        "torn_oid_fpr_pct": 0.0,
+        "max_hgetall_ops": 7,
+        "server_latency_us": {
+          "count": 200,
+          "mean": 39.025,
+          "p50": 38.5,
+          "p95": 60.0,
+          "p99": 75.08,
+          "max": 94.0
+        },
+        "client_rtt_us": {
+          "count": 200,
+          "mean": 553.2764,
+          "p50": 533.857,
+          "p95": 860.5621,
+          "p99": 1060.7192,
+          "max": 1149.648
+        }
+      },
+      "nonatomic_multi_rtt": {
+        "concurrent_writes": 200,
+        "reads": 71,
+        "torn_reads": 71,
+        "torn_oid_fpr_pct": 100.0,
+        "client_rtt_us": {
+          "count": 71,
+          "mean": 1541.4485,
+          "p50": 1461.95,
+          "p95": 3001.1615,
+          "p99": 3179.5289,
+          "max": 3210.667
+        }
+      }
+    },
+    {
+      "fault_id": "F6",
+      "seed": 6,
+      "switch_id": "clab-het-clos-leaf-sonic1",
+      "execution_mode": "live_fabric",
+      "iterations_target": 200,
+      "inter_hop_delay_sec": 0.0,
+      "writer_sleep_sec": 0.0,
+      "atomic_lua": {
+        "concurrent_writes": 189,
+        "reads": 200,
+        "torn_reads": 0,
+        "torn_oid_fpr_pct": 0.0,
+        "max_hgetall_ops": 7,
+        "server_latency_us": {
+          "count": 200,
+          "mean": 39.74,
+          "p50": 40.5,
+          "p95": 60.0,
+          "p99": 89.02,
+          "max": 96.0
+        },
+        "client_rtt_us": {
+          "count": 200,
+          "mean": 514.4865,
+          "p50": 503.2565,
+          "p95": 749.1578,
+          "p99": 960.9057,
+          "max": 1089.137
+        }
+      },
+      "nonatomic_multi_rtt": {
+        "concurrent_writes": 200,
+        "reads": 71,
+        "torn_reads": 71,
+        "torn_oid_fpr_pct": 100.0,
+        "client_rtt_us": {
+          "count": 71,
+          "mean": 1819.5699,
+          "p50": 1613.423,
+          "p95": 3125.973,
+          "p99": 3409.1879,
+          "max": 3809.905
+        }
+      }
+    },
+    {
+      "fault_id": "F6",
+      "seed": 7,
+      "switch_id": "clab-het-clos-leaf-sonic1",
+      "execution_mode": "live_fabric",
+      "iterations_target": 200,
+      "inter_hop_delay_sec": 0.0,
+      "writer_sleep_sec": 0.0,
+      "atomic_lua": {
+        "concurrent_writes": 191,
+        "reads": 200,
+        "torn_reads": 0,
+        "torn_oid_fpr_pct": 0.0,
+        "max_hgetall_ops": 7,
+        "server_latency_us": {
+          "count": 200,
+          "mean": 31.945,
+          "p50": 29.0,
+          "p95": 49.0,
+          "p99": 56.01,
+          "max": 64.0
+        },
+        "client_rtt_us": {
+          "count": 200,
+          "mean": 514.4511,
+          "p50": 498.8145,
+          "p95": 748.0978,
+          "p99": 816.3565,
+          "max": 899.019
+        }
+      },
+      "nonatomic_multi_rtt": {
+        "concurrent_writes": 200,
+        "reads": 66,
+        "torn_reads": 65,
+        "torn_oid_fpr_pct": 98.4848,
+        "client_rtt_us": {
+          "count": 66,
+          "mean": 1687.3181,
+          "p50": 1541.7195,
+          "p95": 2904.3615,
+          "p99": 3166.4671,
+          "max": 3302.945
+        }
+      }
+    },
+    {
+      "fault_id": "F6",
+      "seed": 8,
+      "switch_id": "clab-het-clos-leaf-sonic1",
+      "execution_mode": "live_fabric",
+      "iterations_target": 200,
+      "inter_hop_delay_sec": 0.0,
+      "writer_sleep_sec": 0.0,
+      "atomic_lua": {
+        "concurrent_writes": 200,
+        "reads": 198,
+        "torn_reads": 0,
+        "torn_oid_fpr_pct": 0.0,
+        "max_hgetall_ops": 7,
+        "server_latency_us": {
+          "count": 198,
+          "mean": 46.3384,
+          "p50": 47.0,
+          "p95": 64.3,
+          "p99": 75.03,
+          "max": 86.0
+        },
+        "client_rtt_us": {
+          "count": 198,
+          "mean": 647.3162,
+          "p50": 606.4705,
+          "p95": 934.494,
+          "p99": 1350.1014,
+          "max": 1524.7
+        }
+      },
+      "nonatomic_multi_rtt": {
+        "concurrent_writes": 200,
+        "reads": 67,
+        "torn_reads": 67,
+        "torn_oid_fpr_pct": 100.0,
+        "client_rtt_us": {
+          "count": 67,
+          "mean": 1808.9157,
+          "p50": 1748.015,
+          "p95": 2873.0784,
+          "p99": 3834.6477,
+          "max": 4465.054
+        }
+      }
+    },
+    {
+      "fault_id": "F6",
+      "seed": 9,
+      "switch_id": "clab-het-clos-leaf-sonic1",
+      "execution_mode": "live_fabric",
+      "iterations_target": 200,
+      "inter_hop_delay_sec": 0.0,
+      "writer_sleep_sec": 0.0,
+      "atomic_lua": {
+        "concurrent_writes": 197,
+        "reads": 200,
+        "torn_reads": 0,
+        "torn_oid_fpr_pct": 0.0,
+        "max_hgetall_ops": 7,
+        "server_latency_us": {
+          "count": 200,
+          "mean": 44.495,
+          "p50": 46.0,
+          "p95": 65.05,
+          "p99": 82.0,
+          "max": 89.0
+        },
+        "client_rtt_us": {
+          "count": 200,
+          "mean": 667.9232,
+          "p50": 589.7575,
+          "p95": 1137.8202,
+          "p99": 1828.9127,
+          "max": 4037.148
+        }
+      },
+      "nonatomic_multi_rtt": {
+        "concurrent_writes": 200,
+        "reads": 64,
+        "torn_reads": 64,
+        "torn_oid_fpr_pct": 100.0,
+        "client_rtt_us": {
+          "count": 64,
+          "mean": 2265.9635,
+          "p50": 2137.7435,
+          "p95": 4161.3045,
+          "p99": 4617.3777,
+          "max": 4881.446
+        }
+      }
+    },
+    {
+      "fault_id": "F6",
+      "seed": 10,
+      "switch_id": "clab-het-clos-leaf-sonic1",
+      "execution_mode": "live_fabric",
+      "iterations_target": 200,
+      "inter_hop_delay_sec": 0.0,
+      "writer_sleep_sec": 0.0,
+      "atomic_lua": {
+        "concurrent_writes": 191,
+        "reads": 200,
+        "torn_reads": 0,
+        "torn_oid_fpr_pct": 0.0,
+        "max_hgetall_ops": 7,
+        "server_latency_us": {
+          "count": 200,
+          "mean": 48.81,
+          "p50": 48.5,
+          "p95": 71.05,
+          "p99": 95.05,
+          "max": 118.0
+        },
+        "client_rtt_us": {
+          "count": 200,
+          "mean": 641.5924,
+          "p50": 636.1335,
+          "p95": 980.1519,
+          "p99": 1158.6873,
+          "max": 1206.409
+        }
+      },
+      "nonatomic_multi_rtt": {
+        "concurrent_writes": 200,
+        "reads": 66,
+        "torn_reads": 66,
+        "torn_oid_fpr_pct": 100.0,
+        "client_rtt_us": {
+          "count": 66,
+          "mean": 1832.1043,
+          "p50": 1670.1675,
+          "p95": 3330.3895,
+          "p99": 3810.2354,
+          "max": 3899.394
+        }
+      }
+    }
+  ]
+}

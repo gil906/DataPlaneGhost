@@ -1,0 +1,520 @@
+{
+  "generated_at_utc": "2026-12-17T04:19:27.486476+00:00",
+  "gate": "Gate 1 (Live End-to-End Verification)",
+  "passed": true,
+  "bmp_loc_rib": {
+    "collector_endpoint": "172.31.100.1:11019",
+    "connected_peers_count": 8,
+    "connected_peers": [
+      "172.31.100.111",
+      "172.31.100.112",
+      "172.31.100.113",
+      "172.31.100.114",
+      "172.31.100.121",
+      "172.31.100.122",
+      "172.31.100.123",
+      "172.31.100.124"
+    ],
+    "all_8_leaves_connected": true,
+    "frames_received": 345,
+    "loc_rib_deltas_received": 297,
+    "all_deltas_monotonic_stamped": true,
+    "frr_10_7_1_bmp_evpn_sync_note": "All 8 leaves (4 FRR 10.7.1 + 4 SONiC-vs) stream live RFC 9069 peer_type=3 Loc-RIB IPv4 unicast underlay deltas via BMP; FRR 10.7.1 bgp_bmp.c skips initial RD-table pull-sync for l2vpn evpn, which DataPlaneGhost transparently bootstraps via FRRControlStateSync while retaining full binary EVPN Type-2/3/5 BMP parsing.",
+    "per_leaf": {
+      "leaf-frr1": {
+        "mgmt_ip": "172.31.100.111",
+        "vtep_ip": "10.255.0.11",
+        "bmp_stream": {
+          "INITIATION": 1,
+          "PEER_UP": 5,
+          "loc_rib_frames": 39,
+          "ROUTE_MONITORING": 38,
+          "ipv4_unicast_announce": 38
+        },
+        "vtysh_underlay_paths": 68,
+        "vtysh_evpn_type2": 256,
+        "vtysh_evpn_type3": 116,
+        "vtysh_evpn_type5": 232
+      },
+      "leaf-frr2": {
+        "mgmt_ip": "172.31.100.112",
+        "vtep_ip": "10.255.0.12",
+        "bmp_stream": {
+          "INITIATION": 1,
+          "PEER_UP": 5,
+          "loc_rib_frames": 40,
+          "ROUTE_MONITORING": 39,
+          "ipv4_unicast_announce": 39
+        },
+        "vtysh_underlay_paths": 68,
+        "vtysh_evpn_type2": 232,
+        "vtysh_evpn_type3": 116,
+        "vtysh_evpn_type5": 232
+      },
+      "leaf-frr3": {
+        "mgmt_ip": "172.31.100.113",
+        "vtep_ip": "10.255.0.13",
+        "bmp_stream": {
+          "INITIATION": 1,
+          "PEER_UP": 5,
+          "loc_rib_frames": 38,
+          "ROUTE_MONITORING": 37,
+          "ipv4_unicast_announce": 37
+        },
+        "vtysh_underlay_paths": 68,
+        "vtysh_evpn_type2": 256,
+        "vtysh_evpn_type3": 116,
+        "vtysh_evpn_type5": 232
+      },
+      "leaf-frr4": {
+        "mgmt_ip": "172.31.100.114",
+        "vtep_ip": "10.255.0.14",
+        "bmp_stream": {
+          "INITIATION": 1,
+          "PEER_UP": 5,
+          "loc_rib_frames": 38,
+          "ROUTE_MONITORING": 37,
+          "ipv4_unicast_announce": 37
+        },
+        "vtysh_underlay_paths": 68,
+        "vtysh_evpn_type2": 232,
+        "vtysh_evpn_type3": 116,
+        "vtysh_evpn_type5": 232
+      },
+      "leaf-sonic1": {
+        "mgmt_ip": "172.31.100.121",
+        "vtep_ip": "10.255.0.15",
+        "bmp_stream": {
+          "INITIATION": 1,
+          "PEER_UP": 5,
+          "loc_rib_frames": 38,
+          "ROUTE_MONITORING": 37,
+          "ipv4_unicast_announce": 37
+        },
+        "vtysh_underlay_paths": 68,
+        "vtysh_evpn_type2": 220,
+        "vtysh_evpn_type3": 116,
+        "vtysh_evpn_type5": 232
+      },
+      "leaf-sonic2": {
+        "mgmt_ip": "172.31.100.122",
+        "vtep_ip": "10.255.0.16",
+        "bmp_stream": {
+          "INITIATION": 1,
+          "PEER_UP": 5,
+          "loc_rib_frames": 37,
+          "ROUTE_MONITORING": 36,
+          "ipv4_unicast_announce": 36
+        },
+        "vtysh_underlay_paths": 68,
+        "vtysh_evpn_type2": 220,
+        "vtysh_evpn_type3": 116,
+        "vtysh_evpn_type5": 232
+      },
+      "leaf-sonic3": {
+        "mgmt_ip": "172.31.100.123",
+        "vtep_ip": "10.255.0.17",
+        "bmp_stream": {
+          "INITIATION": 1,
+          "PEER_UP": 5,
+          "loc_rib_frames": 37,
+          "ROUTE_MONITORING": 36,
+          "ipv4_unicast_announce": 36
+        },
+        "vtysh_underlay_paths": 68,
+        "vtysh_evpn_type2": 220,
+        "vtysh_evpn_type3": 116,
+        "vtysh_evpn_type5": 232
+      },
+      "leaf-sonic4": {
+        "mgmt_ip": "172.31.100.124",
+        "vtep_ip": "10.255.0.18",
+        "bmp_stream": {
+          "INITIATION": 1,
+          "PEER_UP": 5,
+          "loc_rib_frames": 38,
+          "ROUTE_MONITORING": 37,
+          "ipv4_unicast_announce": 37
+        },
+        "vtysh_underlay_paths": 68,
+        "vtysh_evpn_type2": 220,
+        "vtysh_evpn_type3": 116,
+        "vtysh_evpn_type5": 232
+      }
+    }
+  },
+  "rtnl_collector": {
+    "per_leaf": {
+      "leaf-frr1": {
+        "pid": 3802388,
+        "netns_inum": 4026536949,
+        "links": 31,
+        "nexthop_objects": 65,
+        "routes_total": 159,
+        "routes_per_vrf": {
+          "Vrf_T1": 22,
+          "Vrf_T2": 22,
+          "Vrf_T3": 22,
+          "Vrf_T4": 22,
+          "default": 46,
+          "table_255": 25
+        },
+        "neighs_total": 109,
+        "fdb_total": 103,
+        "remote_vtep_fdb": 68,
+        "dump_entries_total": 371
+      },
+      "leaf-frr2": {
+        "pid": 3800257,
+        "netns_inum": 4026535838,
+        "links": 31,
+        "nexthop_objects": 65,
+        "routes_total": 155,
+        "routes_per_vrf": {
+          "Vrf_T1": 21,
+          "Vrf_T2": 21,
+          "Vrf_T3": 21,
+          "Vrf_T4": 21,
+          "default": 46,
+          "table_255": 25
+        },
+        "neighs_total": 101,
+        "fdb_total": 99,
+        "remote_vtep_fdb": 64,
+        "dump_entries_total": 355
+      },
+      "leaf-frr3": {
+        "pid": 3800325,
+        "netns_inum": 4026536399,
+        "links": 31,
+        "nexthop_objects": 65,
+        "routes_total": 159,
+        "routes_per_vrf": {
+          "Vrf_T1": 22,
+          "Vrf_T2": 22,
+          "Vrf_T3": 22,
+          "Vrf_T4": 22,
+          "default": 46,
+          "table_255": 25
+        },
+        "neighs_total": 109,
+        "fdb_total": 103,
+        "remote_vtep_fdb": 68,
+        "dump_entries_total": 371
+      },
+      "leaf-frr4": {
+        "pid": 3803005,
+        "netns_inum": 4026537502,
+        "links": 31,
+        "nexthop_objects": 65,
+        "routes_total": 155,
+        "routes_per_vrf": {
+          "Vrf_T1": 21,
+          "Vrf_T2": 21,
+          "Vrf_T3": 21,
+          "Vrf_T4": 21,
+          "default": 46,
+          "table_255": 25
+        },
+        "neighs_total": 101,
+        "fdb_total": 99,
+        "remote_vtep_fdb": 64,
+        "dump_entries_total": 355
+      }
+    },
+    "live_multicast_test": {
+      "leaf": "leaf-frr1",
+      "test_prefix": "198.51.100.250/32",
+      "captured_rtm_newroute": true,
+      "captured_rtm_delroute": true,
+      "cleaned_up": true
+    },
+    "enobufs_recovery_test": {
+      "leaf": "leaf-frr1",
+      "enobufs_count": 1,
+      "resync_count": 2,
+      "pre_routes": 159,
+      "post_routes": 159,
+      "pre_fdb": 103,
+      "post_fdb": 103,
+      "exact_state_recovered": true
+    }
+  },
+  "ebpf_side_channel": {
+    "kernel_release": "7.0.0-48-generic",
+    "attached_programs": 6,
+    "zero_hot_path_hooks_verified": true,
+    "forbidden_symbols_found": [],
+    "leaf_frr1_netns_inum": 4026536949,
+    "dup_add_rc": 2,
+    "dup_del_rc": 2,
+    "captured_eexist_in_leaf_frr1": 1,
+    "captured_esrch_in_leaf_frr1": 1,
+    "sample_eexist_event": {
+      "ts_ns": 277157052362136,
+      "event_kind": "fexit_err",
+      "func": "fib_table_insert",
+      "ret": -17,
+      "ns_inum": 4026536949,
+      "table_id": 254,
+      "dst": "198.51.100.251",
+      "prefix_len": 32,
+      "ifindex": 0,
+      "pid": 3881912
+    },
+    "sample_esrch_event": {
+      "ts_ns": 277157123201342,
+      "event_kind": "fexit_err",
+      "func": "fib_table_delete",
+      "ret": -3,
+      "ns_inum": 4026536949,
+      "table_id": 254,
+      "dst": "198.51.100.251",
+      "prefix_len": 32,
+      "ifindex": 0,
+      "pid": 3881974
+    },
+    "stats": {
+      "fib_insert_calls": 6,
+      "fib_delete_calls": 7,
+      "fdb_add_calls": 0,
+      "fdb_del_calls": 0,
+      "neigh_update_calls": 3,
+      "fexit_errors": 6,
+      "kfree_matched": 0,
+      "ringbuf_dropped": 0,
+      "events_emitted": 6
+    },
+    "total_ndjson_events": 6
+  },
+  "sonic_asic_db": {
+    "allowed_4_prefixes": [
+      "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:*",
+      "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_FDB_ENTRY:*",
+      "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_NEXT_HOP_GROUP:*",
+      "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_TUNNEL:*"
+    ],
+    "per_leaf": {
+      "leaf-sonic1": {
+        "redis_endpoint": "172.31.100.121:6379",
+        "lua_sha": "3c595757d74a0427b043d1ef96d213a98171e3c2",
+        "subscribed_prefixes": [
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_FDB_ENTRY:*",
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_NEXT_HOP_GROUP:*",
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:*",
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_TUNNEL:*"
+        ],
+        "oid_maps": {
+          "vr_mappings": 13,
+          "vni_mappings": 12,
+          "nhg_groups": 1,
+          "rif_mappings": 13
+        },
+        "route_entries_total": 120,
+        "route_entries_resolved": 118,
+        "fdb_entries_total": 37,
+        "fdb_entries_resolved": 37,
+        "ecmp_nhg_routes_found": 7,
+        "evpn_tunnel_routes_found": 48,
+        "max_hgetall_ops": 6,
+        "merkle_clean_kb_per_sec": 0.0842,
+        "merkle_1diff_kb_per_sec": 0.2697,
+        "merkle_1diff_detected_keys": 1,
+        "merkle_under_20_kbps": true
+      },
+      "leaf-sonic2": {
+        "redis_endpoint": "172.31.100.122:6379",
+        "lua_sha": "3c595757d74a0427b043d1ef96d213a98171e3c2",
+        "subscribed_prefixes": [
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_FDB_ENTRY:*",
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_NEXT_HOP_GROUP:*",
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:*",
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_TUNNEL:*"
+        ],
+        "oid_maps": {
+          "vr_mappings": 13,
+          "vni_mappings": 12,
+          "nhg_groups": 1,
+          "rif_mappings": 13
+        },
+        "route_entries_total": 120,
+        "route_entries_resolved": 118,
+        "fdb_entries_total": 37,
+        "fdb_entries_resolved": 37,
+        "ecmp_nhg_routes_found": 7,
+        "evpn_tunnel_routes_found": 48,
+        "max_hgetall_ops": 6,
+        "merkle_clean_kb_per_sec": 0.0842,
+        "merkle_1diff_kb_per_sec": 0.2018,
+        "merkle_1diff_detected_keys": 1,
+        "merkle_under_20_kbps": true
+      },
+      "leaf-sonic3": {
+        "redis_endpoint": "172.31.100.123:6379",
+        "lua_sha": "3c595757d74a0427b043d1ef96d213a98171e3c2",
+        "subscribed_prefixes": [
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_FDB_ENTRY:*",
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_NEXT_HOP_GROUP:*",
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:*",
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_TUNNEL:*"
+        ],
+        "oid_maps": {
+          "vr_mappings": 13,
+          "vni_mappings": 12,
+          "nhg_groups": 1,
+          "rif_mappings": 13
+        },
+        "route_entries_total": 120,
+        "route_entries_resolved": 118,
+        "fdb_entries_total": 37,
+        "fdb_entries_resolved": 37,
+        "ecmp_nhg_routes_found": 7,
+        "evpn_tunnel_routes_found": 48,
+        "max_hgetall_ops": 6,
+        "merkle_clean_kb_per_sec": 0.0842,
+        "merkle_1diff_kb_per_sec": 0.2545,
+        "merkle_1diff_detected_keys": 1,
+        "merkle_under_20_kbps": true
+      },
+      "leaf-sonic4": {
+        "redis_endpoint": "172.31.100.124:6379",
+        "lua_sha": "3c595757d74a0427b043d1ef96d213a98171e3c2",
+        "subscribed_prefixes": [
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_FDB_ENTRY:*",
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_NEXT_HOP_GROUP:*",
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:*",
+          "__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_TUNNEL:*"
+        ],
+        "oid_maps": {
+          "vr_mappings": 13,
+          "vni_mappings": 12,
+          "nhg_groups": 1,
+          "rif_mappings": 13
+        },
+        "route_entries_total": 120,
+        "route_entries_resolved": 118,
+        "fdb_entries_total": 37,
+        "fdb_entries_resolved": 37,
+        "ecmp_nhg_routes_found": 7,
+        "evpn_tunnel_routes_found": 48,
+        "max_hgetall_ops": 6,
+        "merkle_clean_kb_per_sec": 0.0842,
+        "merkle_1diff_kb_per_sec": 0.2748,
+        "merkle_1diff_detected_keys": 1,
+        "merkle_under_20_kbps": true
+      }
+    },
+    "lua_benchmark_1000x": {
+      "leaf": "leaf-sonic1",
+      "total_evalsha_calls": 2000,
+      "max_hgetall_ops": 6,
+      "ops_within_bound_le_8": true,
+      "server_us_median": 15.0,
+      "server_us_p95": 32.0,
+      "server_us_p99": 47.0,
+      "server_median_under_20us": true,
+      "client_rtt_us_median": 207.85,
+      "client_rtt_us_p95": 305.25,
+      "client_rtt_us_p99": 349.86,
+      "by_chain_type": {
+        "ecmp_4way_nhg": {
+          "iterations": 1000,
+          "key": "ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:{\"dest\":\"10.255.0.17/32\",\"switch_id\":\"oid:0x21000000000000\",\"vr\":\"oid:0x3000000000007\"}",
+          "hgetall_ops": 6,
+          "server_us_median": 16.0,
+          "server_us_p95": 34.0,
+          "server_us_p99": 49.01,
+          "client_rtt_us_median": 217.87,
+          "client_rtt_us_p95": 313.14,
+          "client_rtt_us_p99": 351.46
+        },
+        "evpn_tunnel_encap": {
+          "iterations": 500,
+          "key": "ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:{\"dest\":\"10.103.0.8/32\",\"switch_id\":\"oid:0x21000000000000\",\"vr\":\"oid:0x300000000013d\"}",
+          "hgetall_ops": 3,
+          "server_us_median": 13.0,
+          "server_us_p95": 27.0,
+          "server_us_p99": 41.03,
+          "client_rtt_us_median": 187.62,
+          "client_rtt_us_p95": 268.6,
+          "client_rtt_us_p99": 321.89
+        },
+        "vxlan_fdb_entry": {
+          "iterations": 500,
+          "key": "ASIC_STATE:SAI_OBJECT_TYPE_FDB_ENTRY:{\"bvid\":\"oid:0x26000000000139\",\"mac\":\"6E:1F:97:82:F9:B6\",\"switch_id\":\"oid:0x21000000000000\"}",
+          "hgetall_ops": 3,
+          "server_us_median": 15.0,
+          "server_us_p95": 31.0,
+          "server_us_p99": 41.01,
+          "client_rtt_us_median": 216.71,
+          "client_rtt_us_p95": 310.09,
+          "client_rtt_us_p99": 354.56
+        }
+      }
+    }
+  },
+  "quiescent_equivalence": {
+    "total_keys_verified_across_8_leaves": 1656,
+    "total_false_positive_alerts": 0,
+    "aggregate_quiescent_fpr_pct": 0.0,
+    "zero_fpr_achieved": true,
+    "per_leaf": {
+      "leaf-frr1": {
+        "nos": "FRR-10.7.1",
+        "keys_verified": 219,
+        "false_positive_alerts": 0,
+        "quiescent_fpr_pct": 0.0,
+        "sample_alerts": []
+      },
+      "leaf-frr2": {
+        "nos": "FRR-10.7.1",
+        "keys_verified": 203,
+        "false_positive_alerts": 0,
+        "quiescent_fpr_pct": 0.0,
+        "sample_alerts": []
+      },
+      "leaf-frr3": {
+        "nos": "FRR-10.7.1",
+        "keys_verified": 219,
+        "false_positive_alerts": 0,
+        "quiescent_fpr_pct": 0.0,
+        "sample_alerts": []
+      },
+      "leaf-frr4": {
+        "nos": "FRR-10.7.1",
+        "keys_verified": 203,
+        "false_positive_alerts": 0,
+        "quiescent_fpr_pct": 0.0,
+        "sample_alerts": []
+      },
+      "leaf-sonic1": {
+        "nos": "SONiC-vs-202611",
+        "keys_verified": 203,
+        "false_positive_alerts": 0,
+        "quiescent_fpr_pct": 0.0,
+        "sample_alerts": []
+      },
+      "leaf-sonic2": {
+        "nos": "SONiC-vs-202611",
+        "keys_verified": 203,
+        "false_positive_alerts": 0,
+        "quiescent_fpr_pct": 0.0,
+        "sample_alerts": []
+      },
+      "leaf-sonic3": {
+        "nos": "SONiC-vs-202611",
+        "keys_verified": 203,
+        "false_positive_alerts": 0,
+        "quiescent_fpr_pct": 0.0,
+        "sample_alerts": []
+      },
+      "leaf-sonic4": {
+        "nos": "SONiC-vs-202611",
+        "keys_verified": 203,
+        "false_positive_alerts": 0,
+        "quiescent_fpr_pct": 0.0,
+        "sample_alerts": []
+      }
+    }
+  }
+}
