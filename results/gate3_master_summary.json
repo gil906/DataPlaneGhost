@@ -1,0 +1,194 @@
+{
+  "generated_at_utc": "2026-12-17T05:55:03.882872+00:00",
+  "gate": "Gate 3 (10-Seed Multi-Topology Evaluation & CPU-Pinned Overhead Sweep)",
+  "all_pass_bars_met": true,
+  "pass_bars": {
+    "q2_dp_recall_ge_98pct": true,
+    "q3_cross_layer_recall_ge_98pct": true,
+    "q4_churn_fpr_lt_0_1pct": true,
+    "f6_torn_oid_fpr_eq_0pct": true,
+    "f6_max_hgetall_ops_le_8": true,
+    "dpg_p99_latency_lt_500ms": true,
+    "mid_flap_recall_eq_100pct": true,
+    "cpu_pinned_slowdown_lt_5pct": true,
+    "sidecar_cpu_le_2pct": true,
+    "sidecar_ram_le_64mb": true,
+    "merkle_bw_lt_20_kbps": true,
+    "scale_clos_p99_lt_500ms": true
+  },
+  "headline_metrics": {
+    "dpg_q2_recall_ci95": {
+      "k": 110,
+      "n": 110,
+      "pct": 100.0,
+      "ci_low_pct": 96.6256,
+      "ci_high_pct": 100.0
+    },
+    "dpg_q3_recall_ci95": {
+      "k": 20,
+      "n": 20,
+      "pct": 100.0,
+      "ci_low_pct": 83.8875,
+      "ci_high_pct": 100.0
+    },
+    "gb_u_dpg_q1_recall_ci95": {
+      "k": 40,
+      "n": 40,
+      "pct": 100.0,
+      "ci_low_pct": 91.2378,
+      "ci_high_pct": 100.0
+    },
+    "gb_u_dpg_q2_recall_ci95": {
+      "k": 110,
+      "n": 110,
+      "pct": 100.0,
+      "ci_low_pct": 96.6256,
+      "ci_high_pct": 100.0
+    },
+    "gb_u_dpg_q3_recall_ci95": {
+      "k": 20,
+      "n": 20,
+      "pct": 100.0,
+      "ci_low_pct": 83.8875,
+      "ci_high_pct": 100.0
+    },
+    "dpg_latency_all_ms": {
+      "count": 110,
+      "mean": 40.831,
+      "mean_ci95": [
+        33.506,
+        47.924
+      ],
+      "p50": 36.687,
+      "p50_ci95": [
+        11.204,
+        39.05
+      ],
+      "p95": 100.28,
+      "p99": 112.013,
+      "p99_ci95": [
+        100.332,
+        119.153
+      ],
+      "max": 119.153
+    },
+    "dpg_latency_frr_ms": {
+      "count": 50,
+      "mean": 30.216,
+      "mean_ci95": [
+        22.823,
+        38.303
+      ],
+      "p50": 36.687,
+      "p50_ci95": [
+        5.273,
+        38.242
+      ],
+      "p95": 91.963,
+      "p99": 94.079,
+      "p99_ci95": [
+        81.92,
+        94.081
+      ],
+      "max": 94.081
+    },
+    "dpg_latency_sonic_ms": {
+      "count": 60,
+      "mean": 49.677,
+      "mean_ci95": [
+        38.509,
+        60.905
+      ],
+      "p50": 43.974,
+      "p50_ci95": [
+        11.096,
+        81.518
+      ],
+      "p95": 103.765,
+      "p99": 115.263,
+      "p99_ci95": [
+        101.688,
+        119.153
+      ],
+      "max": 119.153
+    },
+    "polling_10s_latency_ms": {
+      "count": 102,
+      "mean": 5167.785,
+      "mean_ci95": [
+        4594.006,
+        5723.759
+      ],
+      "p50": 5442.84,
+      "p50_ci95": [
+        4542.745,
+        6324.62
+      ],
+      "p95": 9631.638,
+      "p99": 9758.362,
+      "p99_ci95": [
+        9634.73,
+        10066.0
+      ],
+      "max": 10066.0
+    },
+    "localization_accuracy_ci95": {
+      "k": 150,
+      "n": 150,
+      "pct": 100.0,
+      "ci_low_pct": 97.503,
+      "ci_high_pct": 100.0
+    },
+    "f6_atomic_lua_fpr_ci95": {
+      "k": 0,
+      "n": 1998,
+      "pct": 0.0,
+      "ci_low_pct": 0.0,
+      "ci_high_pct": 0.1919
+    },
+    "f6_nonatomic_fpr_ci95": {
+      "k": 658,
+      "n": 660,
+      "pct": 99.697,
+      "ci_low_pct": 98.9019,
+      "ci_high_pct": 99.9169
+    },
+    "f6_lua_server_p50_us": 34.75,
+    "f7_live_soak_sec": 161.34,
+    "f7_live_full_fpr_ci95": {
+      "k": 0,
+      "n": 1200,
+      "pct": 0.0,
+      "ci_low_pct": 0.0,
+      "ci_high_pct": 0.3191
+    },
+    "f7_live_ablated_fpr_ci95": {
+      "k": 1200,
+      "n": 1200,
+      "pct": 100.0,
+      "ci_low_pct": 99.6809,
+      "ci_high_pct": 100.0
+    },
+    "f7_live_full_midflap_recall_ci95": {
+      "k": 50,
+      "n": 50,
+      "pct": 100.0,
+      "ci_low_pct": 92.8652,
+      "ci_high_pct": 100.0
+    },
+    "f7_live_ablated_midflap_recall_ci95": {
+      "k": 0,
+      "n": 50,
+      "pct": 0.0,
+      "ci_low_pct": 0.0,
+      "ci_high_pct": 7.1348
+    },
+    "cpu_pinned_max_slowdown_pct": 1.981,
+    "sidecar_max_cpu_pct": 0.34,
+    "sidecar_rss_mb": 44.68,
+    "merkle_max_kbps_per_switch": 0.3496,
+    "scale_clos_ram_gb": 0.479,
+    "scale_clos_p99_ms": 50.975
+  },
+  "b2_honest_note": "FRRouting/frr#10298 (B2) executed on exact pre-PR #9869 quay.io/frrouting/frr:8.1.0; reproduced=False (microsecond ZAPI race did not trigger on host)."
+}

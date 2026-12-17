@@ -1,0 +1,284 @@
+{
+  "generated_at_utc": "2026-12-17T05:44:10.676907+00:00",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "orthogonal_union_matrix": {
+    "counts": {
+      "Q1_ctrl_only": 40,
+      "Q2_dp_only": 110,
+      "Q3_cross_layer": 20,
+      "Q4_churn_evals": 1200
+    },
+    "GhostBuster": {
+      "Q1_recall_pct": 100.0,
+      "Q2_recall_pct": 0.0,
+      "Q3_recall_pct": 50.0,
+      "Q4_fpr_pct": 0.0
+    },
+    "DataPlaneGhost": {
+      "Q1_recall_pct": 0.0,
+      "Q2_recall_pct": 100.0,
+      "Q3_recall_pct": 100.0,
+      "Q4_fpr_pct": 0.0
+    },
+    "GhostBuster_U_DataPlaneGhost": {
+      "Q1_recall_pct": 100.0,
+      "Q2_recall_pct": 100.0,
+      "Q3_recall_pct": 100.0,
+      "Q4_fpr_pct": 0.0
+    }
+  },
+  "wilson_ci95": {
+    "GhostBuster": {
+      "Q1": {
+        "k": 40,
+        "n": 40,
+        "pct": 100.0,
+        "ci_low_pct": 91.2378,
+        "ci_high_pct": 100.0
+      },
+      "Q2": {
+        "k": 0,
+        "n": 110,
+        "pct": 0.0,
+        "ci_low_pct": 0.0,
+        "ci_high_pct": 3.3744
+      },
+      "Q3": {
+        "k": 10,
+        "n": 20,
+        "pct": 50.0,
+        "ci_low_pct": 29.9298,
+        "ci_high_pct": 70.0702
+      },
+      "Q4_FPR": {
+        "k": 0,
+        "n": 500,
+        "pct": 0.0,
+        "ci_low_pct": 0.0,
+        "ci_high_pct": 0.7624
+      }
+    },
+    "DataPlaneGhost": {
+      "Q1": {
+        "k": 0,
+        "n": 40,
+        "pct": 0.0,
+        "ci_low_pct": 0.0,
+        "ci_high_pct": 8.7622
+      },
+      "Q2": {
+        "k": 110,
+        "n": 110,
+        "pct": 100.0,
+        "ci_low_pct": 96.6256,
+        "ci_high_pct": 100.0
+      },
+      "Q3": {
+        "k": 20,
+        "n": 20,
+        "pct": 100.0,
+        "ci_low_pct": 83.8875,
+        "ci_high_pct": 100.0
+      },
+      "Q4_FPR": {
+        "k": 0,
+        "n": 1200,
+        "pct": 0.0,
+        "ci_low_pct": 0.0,
+        "ci_high_pct": 0.3191
+      }
+    },
+    "GhostBuster_U_DataPlaneGhost": {
+      "Q1": {
+        "k": 40,
+        "n": 40,
+        "pct": 100.0,
+        "ci_low_pct": 91.2378,
+        "ci_high_pct": 100.0
+      },
+      "Q2": {
+        "k": 110,
+        "n": 110,
+        "pct": 100.0,
+        "ci_low_pct": 96.6256,
+        "ci_high_pct": 100.0
+      },
+      "Q3": {
+        "k": 20,
+        "n": 20,
+        "pct": 100.0,
+        "ci_low_pct": 83.8875,
+        "ci_high_pct": 100.0
+      },
+      "Q4_FPR": {
+        "k": 0,
+        "n": 1200,
+        "pct": 0.0,
+        "ci_low_pct": 0.0,
+        "ci_high_pct": 0.3191
+      }
+    },
+    "Ablated_KeyLocal": {
+      "Q4_FPR_live_soak": {
+        "k": 1200,
+        "n": 1200,
+        "pct": 100.0,
+        "ci_low_pct": 99.6809,
+        "ci_high_pct": 100.0
+      },
+      "mid_flap_recall_live_soak": {
+        "k": 0,
+        "n": 50,
+        "pct": 0.0,
+        "ci_low_pct": 0.0,
+        "ci_high_pct": 7.1348
+      }
+    },
+    "Periodic_10s_Polling": {
+      "Q2_recall": {
+        "k": 102,
+        "n": 110,
+        "pct": 92.7273,
+        "ci_low_pct": 86.302,
+        "ci_high_pct": 96.269
+      },
+      "Q4_torn_snapshot_FPR": {
+        "k": 55,
+        "n": 200,
+        "pct": 27.5,
+        "ci_low_pct": 21.7797,
+        "ci_high_pct": 34.0683
+      },
+      "p99_latency_ms": 9758.362
+    },
+    "Batfish": {
+      "baseline": "Batfish",
+      "mode": "Static",
+      "image": "batfish/allinone@sha256:54cb0ed94fd9a3c1ca0985f73e5be479e955cee9b9f6a6799b66be3364fd8e5c",
+      "available": true,
+      "q1_static_fault_detected": true,
+      "q2_dp_ghost_recall_pct": 0.0,
+      "q3_cross_layer_dp_recall_pct": 0.0,
+      "notes": "Offline static config simulation: parses all 12 Clos routers and detects Q1 BGP AS mismatch (0 -> 8 incompatible sessions), but has 0% visibility into runtime zebra/orchagent/syncd/SAI/kernel FIB divergence (Q2=0%, Q3-DP=0%).",
+      "nodes_parsed": 12,
+      "clean_bgp_rows": 64,
+      "clean_incompatible": 0,
+      "q1_incompatible": 8,
+      "clean_snapshot_ms": 2350.48,
+      "q1_snapshot_ms": 900.95
+    }
+  },
+  "latency_stats_ms": {
+    "dpg_all": {
+      "count": 110,
+      "mean": 40.831,
+      "mean_ci95": [
+        33.506,
+        47.924
+      ],
+      "p50": 36.687,
+      "p50_ci95": [
+        11.204,
+        39.05
+      ],
+      "p95": 100.28,
+      "p99": 112.013,
+      "p99_ci95": [
+        100.332,
+        119.153
+      ],
+      "max": 119.153
+    },
+    "dpg_frr": {
+      "count": 50,
+      "mean": 30.216,
+      "mean_ci95": [
+        22.823,
+        38.303
+      ],
+      "p50": 36.687,
+      "p50_ci95": [
+        5.273,
+        38.242
+      ],
+      "p95": 91.963,
+      "p99": 94.079,
+      "p99_ci95": [
+        81.92,
+        94.081
+      ],
+      "max": 94.081
+    },
+    "dpg_sonic": {
+      "count": 60,
+      "mean": 49.677,
+      "mean_ci95": [
+        38.509,
+        60.905
+      ],
+      "p50": 43.974,
+      "p50_ci95": [
+        11.096,
+        81.518
+      ],
+      "p95": 103.765,
+      "p99": 115.263,
+      "p99_ci95": [
+        101.688,
+        119.153
+      ],
+      "max": 119.153
+    },
+    "polling_10s": {
+      "count": 102,
+      "mean": 5167.785,
+      "mean_ci95": [
+        4594.006,
+        5723.759
+      ],
+      "p50": 5442.84,
+      "p50_ci95": [
+        4542.745,
+        6324.62
+      ],
+      "p95": 9631.638,
+      "p99": 9758.362,
+      "p99_ci95": [
+        9634.73,
+        10066.0
+      ],
+      "max": 10066.0
+    },
+    "ghostbuster_cp": {
+      "count": 40,
+      "mean": 0.009,
+      "mean_ci95": [
+        0.008,
+        0.012
+      ],
+      "p50": 0.007,
+      "p50_ci95": [
+        0.005,
+        0.008
+      ],
+      "p95": 0.024,
+      "p99": 0.029,
+      "p99_ci95": [
+        0.019,
+        0.03
+      ],
+      "max": 0.03
+    }
+  }
+}

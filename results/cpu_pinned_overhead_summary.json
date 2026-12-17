@@ -1,0 +1,334 @@
+{
+  "generated_at_utc": "2026-12-17T05:55:00.881094+00:00",
+  "topology": "stress_clos.clab.yml",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "wall_clock_sec": 132.52,
+  "leaf_nano_cpus_verified": {
+    "clab-stress-clos-leaf-frr1": {
+      "NanoCpus": 0,
+      "CpuQuota": 200000,
+      "CpuPeriod": 100000,
+      "effective_vcpus": 2.0
+    },
+    "clab-stress-clos-leaf-frr2": {
+      "NanoCpus": 0,
+      "CpuQuota": 200000,
+      "CpuPeriod": 100000,
+      "effective_vcpus": 2.0
+    },
+    "clab-stress-clos-leaf-frr3": {
+      "NanoCpus": 0,
+      "CpuQuota": 200000,
+      "CpuPeriod": 100000,
+      "effective_vcpus": 2.0
+    },
+    "clab-stress-clos-leaf-frr4": {
+      "NanoCpus": 0,
+      "CpuQuota": 200000,
+      "CpuPeriod": 100000,
+      "effective_vcpus": 2.0
+    },
+    "clab-stress-clos-leaf-sonic1": {
+      "NanoCpus": 0,
+      "CpuQuota": 200000,
+      "CpuPeriod": 100000,
+      "effective_vcpus": 2.0
+    },
+    "clab-stress-clos-leaf-sonic2": {
+      "NanoCpus": 0,
+      "CpuQuota": 200000,
+      "CpuPeriod": 100000,
+      "effective_vcpus": 2.0
+    },
+    "clab-stress-clos-leaf-sonic3": {
+      "NanoCpus": 0,
+      "CpuQuota": 200000,
+      "CpuPeriod": 100000,
+      "effective_vcpus": 2.0
+    },
+    "clab-stress-clos-leaf-sonic4": {
+      "NanoCpus": 0,
+      "CpuQuota": 200000,
+      "CpuPeriod": 100000,
+      "effective_vcpus": 2.0
+    }
+  },
+  "standalone_sidecar_rss_mb": 44.68,
+  "sidecar_cpu_breakdown": {
+    "steady_state_10s": {
+      "frr": {
+        "mode": "frr",
+        "wall_sec": 10.5743,
+        "cpu_sec": 0.03,
+        "cpu_pct_2vcpu": 0.1419,
+        "rss_mb": 38.59,
+        "events": 213,
+        "lua_samples": 0,
+        "lua_p50_us": 0.0,
+        "lua_p99_us": 0.0
+      },
+      "sonic": {
+        "mode": "sonic",
+        "wall_sec": 10.3013,
+        "cpu_sec": 0.07,
+        "cpu_pct_2vcpu": 0.3398,
+        "rss_mb": 39.45,
+        "events": 132,
+        "lua_samples": 1,
+        "lua_p50_us": 45.0,
+        "lua_p99_us": 45.0
+      }
+    },
+    "storm_burst": {
+      "FRR_5000rps": {
+        "mode": "frr",
+        "wall_sec": 11.01,
+        "cpu_sec": 2.15,
+        "cpu_pct_2vcpu": 9.7638,
+        "rss_mb": 41.61,
+        "events": 100000,
+        "lua_samples": 0,
+        "lua_p50_us": 0.0,
+        "lua_p99_us": 0.0
+      },
+      "SONiC_5000rps": {
+        "mode": "sonic",
+        "wall_sec": 10.6293,
+        "cpu_sec": 2.34,
+        "cpu_pct_2vcpu": 11.0073,
+        "rss_mb": 40.45,
+        "events": 95801,
+        "lua_samples": 480,
+        "lua_p50_us": 13.0,
+        "lua_p99_us": 50.21
+      },
+      "FRR_10000rps": {
+        "mode": "frr",
+        "wall_sec": 11.1882,
+        "cpu_sec": 3.83,
+        "cpu_pct_2vcpu": 17.1163,
+        "rss_mb": 44.68,
+        "events": 200048,
+        "lua_samples": 0,
+        "lua_p50_us": 0.0,
+        "lua_p99_us": 0.0
+      },
+      "SONiC_10000rps": {
+        "mode": "sonic",
+        "wall_sec": 11.611,
+        "cpu_sec": 3.81,
+        "cpu_pct_2vcpu": 16.4068,
+        "rss_mb": 41.05,
+        "events": 191601,
+        "lua_samples": 959,
+        "lua_p50_us": 12.0,
+        "lua_p99_us": 39.0
+      }
+    }
+  },
+  "groups": {
+    "FRR Linux_5000rps": {
+      "baseline_conv_ms": {
+        "count": 10,
+        "mean": 955.381,
+        "mean_ci95": [
+          950.444,
+          961.268
+        ],
+        "p50": 953.404,
+        "p50_ci95": [
+          947.902,
+          960.871
+        ],
+        "p95": 970.573,
+        "p99": 974.635,
+        "p99_ci95": [
+          957.377,
+          975.651
+        ],
+        "max": 975.651
+      },
+      "dpg_conv_ms": {
+        "count": 10,
+        "mean": 974.306,
+        "mean_ci95": [
+          963.281,
+          986.821
+        ],
+        "p50": 974.724,
+        "p50_ci95": [
+          956.601,
+          990.94
+        ],
+        "p95": 1005.455,
+        "p99": 1006.845,
+        "p99_ci95": [
+          978.55,
+          1007.193
+        ],
+        "max": 1007.193
+      },
+      "slowdown_pct": 1.981,
+      "slowdown_under_5pct": true,
+      "collector_cpu_pct_mean": 0.142,
+      "collector_ram_mb": 44.68,
+      "lua_p99_us_median": 0.0,
+      "merkle_kbps_1diff": 0.3311
+    },
+    "FRR Linux_10000rps": {
+      "baseline_conv_ms": {
+        "count": 10,
+        "mean": 968.947,
+        "mean_ci95": [
+          965.774,
+          972.084
+        ],
+        "p50": 967.996,
+        "p50_ci95": [
+          964.919,
+          973.244
+        ],
+        "p95": 976.039,
+        "p99": 977.327,
+        "p99_ci95": [
+          972.298,
+          977.649
+        ],
+        "max": 977.649
+      },
+      "dpg_conv_ms": {
+        "count": 10,
+        "mean": 970.002,
+        "mean_ci95": [
+          965.066,
+          975.322
+        ],
+        "p50": 969.889,
+        "p50_ci95": [
+          962.108,
+          974.844
+        ],
+        "p95": 983.026,
+        "p99": 986.48,
+        "p99_ci95": [
+          971.939,
+          987.344
+        ],
+        "max": 987.344
+      },
+      "slowdown_pct": 0.109,
+      "slowdown_under_5pct": true,
+      "collector_cpu_pct_mean": 0.142,
+      "collector_ram_mb": 44.68,
+      "lua_p99_us_median": 0.0,
+      "merkle_kbps_1diff": 0.3496
+    },
+    "SONiC-vs_5000rps": {
+      "baseline_conv_ms": {
+        "count": 10,
+        "mean": 924.786,
+        "mean_ci95": [
+          919.765,
+          929.974
+        ],
+        "p50": 923.998,
+        "p50_ci95": [
+          917.333,
+          932.651
+        ],
+        "p95": 935.205,
+        "p99": 935.882,
+        "p99_ci95": [
+          931.132,
+          936.051
+        ],
+        "max": 936.051
+      },
+      "dpg_conv_ms": {
+        "count": 10,
+        "mean": 930.771,
+        "mean_ci95": [
+          924.643,
+          936.101
+        ],
+        "p50": 935.062,
+        "p50_ci95": [
+          920.101,
+          936.966
+        ],
+        "p95": 938.909,
+        "p99": 939.829,
+        "p99_ci95": [
+          936.43,
+          940.059
+        ],
+        "max": 940.059
+      },
+      "slowdown_pct": 0.647,
+      "slowdown_under_5pct": true,
+      "collector_cpu_pct_mean": 0.34,
+      "collector_ram_mb": 44.68,
+      "lua_p99_us_median": 50.21,
+      "merkle_kbps_1diff": 0.3311
+    },
+    "SONiC-vs_10000rps": {
+      "baseline_conv_ms": {
+        "count": 10,
+        "mean": 942.393,
+        "mean_ci95": [
+          934.309,
+          951.202
+        ],
+        "p50": 938.084,
+        "p50_ci95": [
+          927.76,
+          956.926
+        ],
+        "p95": 962.069,
+        "p99": 962.783,
+        "p99_ci95": [
+          951.963,
+          962.962
+        ],
+        "max": 962.962
+      },
+      "dpg_conv_ms": {
+        "count": 10,
+        "mean": 946.201,
+        "mean_ci95": [
+          937.65,
+          954.481
+        ],
+        "p50": 944.059,
+        "p50_ci95": [
+          933.575,
+          960.608
+        ],
+        "p95": 963.879,
+        "p99": 965.637,
+        "p99_ci95": [
+          953.819,
+          966.077
+        ],
+        "max": 966.077
+      },
+      "slowdown_pct": 0.404,
+      "slowdown_under_5pct": true,
+      "collector_cpu_pct_mean": 0.34,
+      "collector_ram_mb": 44.68,
+      "lua_p99_us_median": 39.0,
+      "merkle_kbps_1diff": 0.3496
+    }
+  }
+}

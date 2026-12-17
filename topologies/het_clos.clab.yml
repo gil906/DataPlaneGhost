@@ -1,0 +1,258 @@
+name: het-clos
+
+mgmt:
+  network: clab-het-clos
+  ipv4-subnet: 172.31.100.0/24
+
+topology:
+  nodes:
+    spine1:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.100.101
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine1/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine1/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine1/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine1/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    spine2:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.100.102
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine2/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine2/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine2/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine2/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    spine3:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.100.103
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine3/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine3/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine3/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine3/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    spine4:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.100.104
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine4/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine4/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine4/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine4/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr1:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.100.111
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr1/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr1/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr1/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr1/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr2:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.100.112
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr2/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr2/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr2/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr2/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr3:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.100.113
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr3/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr3/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr3/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr3/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr4:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.100.114
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr4/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr4/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr4/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr4/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-sonic1:
+      kind: sonic-vs
+      image: docker-sonic-vs:pinned
+      mgmt-ipv4: 172.31.100.121
+      env:
+        BGPD_GRACEFUL_RESTART_ARG: ""
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/sonic_common/supervisord.conf:/etc/supervisor/conf.d/supervisord.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/sonic_common/redis.conf:/etc/redis/redis.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic1/config_db.json:/var/sonic/config_db.json:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic1/dpg-frr.conf:/etc/sonic/dpg-frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic1/dpg-boot.sh:/etc/sonic/dpg-boot.sh:ro
+      exec:
+        - /etc/sonic/dpg-boot.sh
+    leaf-sonic2:
+      kind: sonic-vs
+      image: docker-sonic-vs:pinned
+      mgmt-ipv4: 172.31.100.122
+      env:
+        BGPD_GRACEFUL_RESTART_ARG: ""
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/sonic_common/supervisord.conf:/etc/supervisor/conf.d/supervisord.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/sonic_common/redis.conf:/etc/redis/redis.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic2/config_db.json:/var/sonic/config_db.json:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic2/dpg-frr.conf:/etc/sonic/dpg-frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic2/dpg-boot.sh:/etc/sonic/dpg-boot.sh:ro
+      exec:
+        - /etc/sonic/dpg-boot.sh
+    leaf-sonic3:
+      kind: sonic-vs
+      image: docker-sonic-vs:pinned
+      mgmt-ipv4: 172.31.100.123
+      env:
+        BGPD_GRACEFUL_RESTART_ARG: ""
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/sonic_common/supervisord.conf:/etc/supervisor/conf.d/supervisord.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/sonic_common/redis.conf:/etc/redis/redis.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic3/config_db.json:/var/sonic/config_db.json:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic3/dpg-frr.conf:/etc/sonic/dpg-frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic3/dpg-boot.sh:/etc/sonic/dpg-boot.sh:ro
+      exec:
+        - /etc/sonic/dpg-boot.sh
+    leaf-sonic4:
+      kind: sonic-vs
+      image: docker-sonic-vs:pinned
+      mgmt-ipv4: 172.31.100.124
+      env:
+        BGPD_GRACEFUL_RESTART_ARG: ""
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/sonic_common/supervisord.conf:/etc/supervisor/conf.d/supervisord.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/sonic_common/redis.conf:/etc/redis/redis.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic4/config_db.json:/var/sonic/config_db.json:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic4/dpg-frr.conf:/etc/sonic/dpg-frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic4/dpg-boot.sh:/etc/sonic/dpg-boot.sh:ro
+      exec:
+        - /etc/sonic/dpg-boot.sh
+    host1:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.100.131
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/host1/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+    host2:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.100.132
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/host2/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+    host3:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.100.133
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/host3/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+    host4:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.100.134
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/host4/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+    host5:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.100.135
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/host5/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+    host6:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.100.136
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/host6/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+    host7:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.100.137
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/host7/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+    host8:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.100.138
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/het-clos/host8/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+
+  links:
+    - endpoints: ["spine1:eth1", "leaf-frr1:eth1"]
+    - endpoints: ["spine1:eth2", "leaf-frr2:eth1"]
+    - endpoints: ["spine1:eth3", "leaf-frr3:eth1"]
+    - endpoints: ["spine1:eth4", "leaf-frr4:eth1"]
+    - endpoints: ["spine1:eth5", "leaf-sonic1:eth1"]
+    - endpoints: ["spine1:eth6", "leaf-sonic2:eth1"]
+    - endpoints: ["spine1:eth7", "leaf-sonic3:eth1"]
+    - endpoints: ["spine1:eth8", "leaf-sonic4:eth1"]
+    - endpoints: ["spine2:eth1", "leaf-frr1:eth2"]
+    - endpoints: ["spine2:eth2", "leaf-frr2:eth2"]
+    - endpoints: ["spine2:eth3", "leaf-frr3:eth2"]
+    - endpoints: ["spine2:eth4", "leaf-frr4:eth2"]
+    - endpoints: ["spine2:eth5", "leaf-sonic1:eth2"]
+    - endpoints: ["spine2:eth6", "leaf-sonic2:eth2"]
+    - endpoints: ["spine2:eth7", "leaf-sonic3:eth2"]
+    - endpoints: ["spine2:eth8", "leaf-sonic4:eth2"]
+    - endpoints: ["spine3:eth1", "leaf-frr1:eth3"]
+    - endpoints: ["spine3:eth2", "leaf-frr2:eth3"]
+    - endpoints: ["spine3:eth3", "leaf-frr3:eth3"]
+    - endpoints: ["spine3:eth4", "leaf-frr4:eth3"]
+    - endpoints: ["spine3:eth5", "leaf-sonic1:eth3"]
+    - endpoints: ["spine3:eth6", "leaf-sonic2:eth3"]
+    - endpoints: ["spine3:eth7", "leaf-sonic3:eth3"]
+    - endpoints: ["spine3:eth8", "leaf-sonic4:eth3"]
+    - endpoints: ["spine4:eth1", "leaf-frr1:eth4"]
+    - endpoints: ["spine4:eth2", "leaf-frr2:eth4"]
+    - endpoints: ["spine4:eth3", "leaf-frr3:eth4"]
+    - endpoints: ["spine4:eth4", "leaf-frr4:eth4"]
+    - endpoints: ["spine4:eth5", "leaf-sonic1:eth4"]
+    - endpoints: ["spine4:eth6", "leaf-sonic2:eth4"]
+    - endpoints: ["spine4:eth7", "leaf-sonic3:eth4"]
+    - endpoints: ["spine4:eth8", "leaf-sonic4:eth4"]
+    - endpoints: ["leaf-frr1:eth5", "host1:eth1"]
+    - endpoints: ["leaf-frr2:eth5", "host2:eth1"]
+    - endpoints: ["leaf-frr3:eth5", "host3:eth1"]
+    - endpoints: ["leaf-frr4:eth5", "host4:eth1"]
+    - endpoints: ["leaf-sonic1:eth5", "host5:eth1"]
+    - endpoints: ["leaf-sonic2:eth5", "host6:eth1"]
+    - endpoints: ["leaf-sonic3:eth5", "host7:eth1"]
+    - endpoints: ["leaf-sonic4:eth5", "host8:eth1"]

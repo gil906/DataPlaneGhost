@@ -1,0 +1,625 @@
+{
+  "generated_at_utc": "2026-12-17T03:56:50.197662+00:00",
+  "topology": "/mnt/media/ieee/lab/topologies/het_clos.clab.yml",
+  "lab_name": "het-clos",
+  "mgmt_network": "clab-het-clos",
+  "mgmt_subnet": "172.31.100.0/24",
+  "bmp_collector_endpoint": "172.31.100.1:11019",
+  "summary": {
+    "containers_total": 20,
+    "all_20_containers_running": true,
+    "all_bgp_and_evpn_established": true,
+    "all_end_to_end_pings_passed": true,
+    "total_clos_ram_mib": 1400.49,
+    "total_clos_ram_gib": 1.368
+  },
+  "containers": [
+    {
+      "name": "clab-het-clos-host1",
+      "kind": "linux",
+      "image": "dpg-host:local",
+      "state": "running",
+      "ipv4_address": "172.31.100.131/24",
+      "mem_usage": "1.059MiB / 45.93GiB",
+      "mem_mib": 1.06,
+      "cpu_perc": "0.00%"
+    },
+    {
+      "name": "clab-het-clos-host2",
+      "kind": "linux",
+      "image": "dpg-host:local",
+      "state": "running",
+      "ipv4_address": "172.31.100.132/24",
+      "mem_usage": "1.051MiB / 45.93GiB",
+      "mem_mib": 1.05,
+      "cpu_perc": "0.00%"
+    },
+    {
+      "name": "clab-het-clos-host3",
+      "kind": "linux",
+      "image": "dpg-host:local",
+      "state": "running",
+      "ipv4_address": "172.31.100.133/24",
+      "mem_usage": "1.051MiB / 45.93GiB",
+      "mem_mib": 1.05,
+      "cpu_perc": "0.00%"
+    },
+    {
+      "name": "clab-het-clos-host4",
+      "kind": "linux",
+      "image": "dpg-host:local",
+      "state": "running",
+      "ipv4_address": "172.31.100.134/24",
+      "mem_usage": "1.043MiB / 45.93GiB",
+      "mem_mib": 1.04,
+      "cpu_perc": "0.00%"
+    },
+    {
+      "name": "clab-het-clos-host5",
+      "kind": "linux",
+      "image": "dpg-host:local",
+      "state": "running",
+      "ipv4_address": "172.31.100.135/24",
+      "mem_usage": "1.047MiB / 45.93GiB",
+      "mem_mib": 1.05,
+      "cpu_perc": "0.00%"
+    },
+    {
+      "name": "clab-het-clos-host6",
+      "kind": "linux",
+      "image": "dpg-host:local",
+      "state": "running",
+      "ipv4_address": "172.31.100.136/24",
+      "mem_usage": "1.047MiB / 45.93GiB",
+      "mem_mib": 1.05,
+      "cpu_perc": "0.00%"
+    },
+    {
+      "name": "clab-het-clos-host7",
+      "kind": "linux",
+      "image": "dpg-host:local",
+      "state": "running",
+      "ipv4_address": "172.31.100.137/24",
+      "mem_usage": "1.043MiB / 45.93GiB",
+      "mem_mib": 1.04,
+      "cpu_perc": "0.00%"
+    },
+    {
+      "name": "clab-het-clos-host8",
+      "kind": "linux",
+      "image": "dpg-host:local",
+      "state": "running",
+      "ipv4_address": "172.31.100.138/24",
+      "mem_usage": "1.051MiB / 45.93GiB",
+      "mem_mib": 1.05,
+      "cpu_perc": "0.00%"
+    },
+    {
+      "name": "clab-het-clos-leaf-frr1",
+      "kind": "linux",
+      "image": "quay.io/frrouting/frr:10.7.1",
+      "state": "running",
+      "ipv4_address": "172.31.100.111/24",
+      "mem_usage": "30.07MiB / 45.93GiB",
+      "mem_mib": 30.07,
+      "cpu_perc": "0.07%"
+    },
+    {
+      "name": "clab-het-clos-leaf-frr2",
+      "kind": "linux",
+      "image": "quay.io/frrouting/frr:10.7.1",
+      "state": "running",
+      "ipv4_address": "172.31.100.112/24",
+      "mem_usage": "29.97MiB / 45.93GiB",
+      "mem_mib": 29.97,
+      "cpu_perc": "0.04%"
+    },
+    {
+      "name": "clab-het-clos-leaf-frr3",
+      "kind": "linux",
+      "image": "quay.io/frrouting/frr:10.7.1",
+      "state": "running",
+      "ipv4_address": "172.31.100.113/24",
+      "mem_usage": "30.03MiB / 45.93GiB",
+      "mem_mib": 30.03,
+      "cpu_perc": "0.01%"
+    },
+    {
+      "name": "clab-het-clos-leaf-frr4",
+      "kind": "linux",
+      "image": "quay.io/frrouting/frr:10.7.1",
+      "state": "running",
+      "ipv4_address": "172.31.100.114/24",
+      "mem_usage": "30.13MiB / 45.93GiB",
+      "mem_mib": 30.13,
+      "cpu_perc": "0.14%"
+    },
+    {
+      "name": "clab-het-clos-leaf-sonic1",
+      "kind": "sonic-vs",
+      "image": "docker-sonic-vs:pinned",
+      "state": "running",
+      "ipv4_address": "172.31.100.121/24",
+      "mem_usage": "289.2MiB / 45.93GiB",
+      "mem_mib": 289.2,
+      "cpu_perc": "2.41%"
+    },
+    {
+      "name": "clab-het-clos-leaf-sonic2",
+      "kind": "sonic-vs",
+      "image": "docker-sonic-vs:pinned",
+      "state": "running",
+      "ipv4_address": "172.31.100.122/24",
+      "mem_usage": "290.4MiB / 45.93GiB",
+      "mem_mib": 290.4,
+      "cpu_perc": "1.28%"
+    },
+    {
+      "name": "clab-het-clos-leaf-sonic3",
+      "kind": "sonic-vs",
+      "image": "docker-sonic-vs:pinned",
+      "state": "running",
+      "ipv4_address": "172.31.100.123/24",
+      "mem_usage": "290.1MiB / 45.93GiB",
+      "mem_mib": 290.1,
+      "cpu_perc": "1.70%"
+    },
+    {
+      "name": "clab-het-clos-leaf-sonic4",
+      "kind": "sonic-vs",
+      "image": "docker-sonic-vs:pinned",
+      "state": "running",
+      "ipv4_address": "172.31.100.124/24",
+      "mem_usage": "290.9MiB / 45.93GiB",
+      "mem_mib": 290.9,
+      "cpu_perc": "1.71%"
+    },
+    {
+      "name": "clab-het-clos-spine1",
+      "kind": "linux",
+      "image": "quay.io/frrouting/frr:10.7.1",
+      "state": "running",
+      "ipv4_address": "172.31.100.101/24",
+      "mem_usage": "27.79MiB / 45.93GiB",
+      "mem_mib": 27.79,
+      "cpu_perc": "0.09%"
+    },
+    {
+      "name": "clab-het-clos-spine2",
+      "kind": "linux",
+      "image": "quay.io/frrouting/frr:10.7.1",
+      "state": "running",
+      "ipv4_address": "172.31.100.102/24",
+      "mem_usage": "27.73MiB / 45.93GiB",
+      "mem_mib": 27.73,
+      "cpu_perc": "0.09%"
+    },
+    {
+      "name": "clab-het-clos-spine3",
+      "kind": "linux",
+      "image": "quay.io/frrouting/frr:10.7.1",
+      "state": "running",
+      "ipv4_address": "172.31.100.103/24",
+      "mem_usage": "27.88MiB / 45.93GiB",
+      "mem_mib": 27.88,
+      "cpu_perc": "0.13%"
+    },
+    {
+      "name": "clab-het-clos-spine4",
+      "kind": "linux",
+      "image": "quay.io/frrouting/frr:10.7.1",
+      "state": "running",
+      "ipv4_address": "172.31.100.104/24",
+      "mem_usage": "27.9MiB / 45.93GiB",
+      "mem_mib": 27.9,
+      "cpu_perc": "0.03%"
+    }
+  ],
+  "bgp_evpn_bmp": {
+    "spine1": {
+      "ipv4_peers_total": 8,
+      "ipv4_peers_established": 8,
+      "evpn_peers_total": 8,
+      "evpn_peers_established": 8
+    },
+    "spine2": {
+      "ipv4_peers_total": 8,
+      "ipv4_peers_established": 8,
+      "evpn_peers_total": 8,
+      "evpn_peers_established": 8
+    },
+    "spine3": {
+      "ipv4_peers_total": 8,
+      "ipv4_peers_established": 8,
+      "evpn_peers_total": 8,
+      "evpn_peers_established": 8
+    },
+    "spine4": {
+      "ipv4_peers_total": 8,
+      "ipv4_peers_established": 8,
+      "evpn_peers_total": 8,
+      "evpn_peers_established": 8
+    },
+    "leaf-frr1": {
+      "ipv4_peers_total": 4,
+      "ipv4_peers_established": 4,
+      "evpn_peers_total": 4,
+      "evpn_peers_established": 4,
+      "evpn_routes": {
+        "type2": 88,
+        "type3": 33,
+        "type5": 65
+      },
+      "bmp_loc_rib": {
+        "configured": true,
+        "ipv4_unicast_loc_rib": true,
+        "l2vpn_evpn_loc_rib": true,
+        "target_endpoint": "172.31.100.1:11019"
+      }
+    },
+    "leaf-frr2": {
+      "ipv4_peers_total": 4,
+      "ipv4_peers_established": 4,
+      "evpn_peers_total": 4,
+      "evpn_peers_established": 4,
+      "evpn_routes": {
+        "type2": 88,
+        "type3": 33,
+        "type5": 65
+      },
+      "bmp_loc_rib": {
+        "configured": true,
+        "ipv4_unicast_loc_rib": true,
+        "l2vpn_evpn_loc_rib": true,
+        "target_endpoint": "172.31.100.1:11019"
+      }
+    },
+    "leaf-frr3": {
+      "ipv4_peers_total": 4,
+      "ipv4_peers_established": 4,
+      "evpn_peers_total": 4,
+      "evpn_peers_established": 4,
+      "evpn_routes": {
+        "type2": 88,
+        "type3": 33,
+        "type5": 65
+      },
+      "bmp_loc_rib": {
+        "configured": true,
+        "ipv4_unicast_loc_rib": true,
+        "l2vpn_evpn_loc_rib": true,
+        "target_endpoint": "172.31.100.1:11019"
+      }
+    },
+    "leaf-frr4": {
+      "ipv4_peers_total": 4,
+      "ipv4_peers_established": 4,
+      "evpn_peers_total": 4,
+      "evpn_peers_established": 4,
+      "evpn_routes": {
+        "type2": 88,
+        "type3": 33,
+        "type5": 65
+      },
+      "bmp_loc_rib": {
+        "configured": true,
+        "ipv4_unicast_loc_rib": true,
+        "l2vpn_evpn_loc_rib": true,
+        "target_endpoint": "172.31.100.1:11019"
+      }
+    },
+    "leaf-sonic1": {
+      "ipv4_peers_total": 4,
+      "ipv4_peers_established": 4,
+      "evpn_peers_total": 4,
+      "evpn_peers_established": 4,
+      "evpn_routes": {
+        "type2": 88,
+        "type3": 33,
+        "type5": 65
+      },
+      "bmp_loc_rib": {
+        "configured": true,
+        "ipv4_unicast_loc_rib": true,
+        "l2vpn_evpn_loc_rib": true,
+        "target_endpoint": "172.31.100.1:11019"
+      }
+    },
+    "leaf-sonic2": {
+      "ipv4_peers_total": 4,
+      "ipv4_peers_established": 4,
+      "evpn_peers_total": 4,
+      "evpn_peers_established": 4,
+      "evpn_routes": {
+        "type2": 88,
+        "type3": 33,
+        "type5": 65
+      },
+      "bmp_loc_rib": {
+        "configured": true,
+        "ipv4_unicast_loc_rib": true,
+        "l2vpn_evpn_loc_rib": true,
+        "target_endpoint": "172.31.100.1:11019"
+      }
+    },
+    "leaf-sonic3": {
+      "ipv4_peers_total": 4,
+      "ipv4_peers_established": 4,
+      "evpn_peers_total": 4,
+      "evpn_peers_established": 4,
+      "evpn_routes": {
+        "type2": 88,
+        "type3": 33,
+        "type5": 65
+      },
+      "bmp_loc_rib": {
+        "configured": true,
+        "ipv4_unicast_loc_rib": true,
+        "l2vpn_evpn_loc_rib": true,
+        "target_endpoint": "172.31.100.1:11019"
+      }
+    },
+    "leaf-sonic4": {
+      "ipv4_peers_total": 4,
+      "ipv4_peers_established": 4,
+      "evpn_peers_total": 4,
+      "evpn_peers_established": 4,
+      "evpn_routes": {
+        "type2": 88,
+        "type3": 33,
+        "type5": 65
+      },
+      "bmp_loc_rib": {
+        "configured": true,
+        "ipv4_unicast_loc_rib": true,
+        "l2vpn_evpn_loc_rib": true,
+        "target_endpoint": "172.31.100.1:11019"
+      }
+    }
+  },
+  "frr_data_plane": {
+    "leaf-frr1": {
+      "vrf_fib_route_counts": {
+        "Vrf_T1": 18,
+        "Vrf_T2": 18,
+        "Vrf_T3": 17,
+        "Vrf_T4": 18
+      },
+      "remote_vtep_fdb_entries": 108
+    },
+    "leaf-frr2": {
+      "vrf_fib_route_counts": {
+        "Vrf_T1": 16,
+        "Vrf_T2": 16,
+        "Vrf_T3": 16,
+        "Vrf_T4": 17
+      },
+      "remote_vtep_fdb_entries": 104
+    },
+    "leaf-frr3": {
+      "vrf_fib_route_counts": {
+        "Vrf_T1": 18,
+        "Vrf_T2": 18,
+        "Vrf_T3": 17,
+        "Vrf_T4": 18
+      },
+      "remote_vtep_fdb_entries": 108
+    },
+    "leaf-frr4": {
+      "vrf_fib_route_counts": {
+        "Vrf_T1": 17,
+        "Vrf_T2": 17,
+        "Vrf_T3": 16,
+        "Vrf_T4": 16
+      },
+      "remote_vtep_fdb_entries": 104
+    }
+  },
+  "sonic_data_plane": {
+    "leaf-sonic1": {
+      "redis_endpoint": "172.31.100.121:6379",
+      "asic_db_index": 1,
+      "notify_keyspace_events": "AKE",
+      "notify_keyspace_includes_Kgh_dollar": true,
+      "daemons": {
+        "redis-server": "RUNNING",
+        "syncd": "RUNNING",
+        "orchagent": "RUNNING",
+        "bgpd": "RUNNING",
+        "zebra": "RUNNING",
+        "fpmsyncd": "RUNNING",
+        "neighsyncd": "RUNNING",
+        "fdbsyncd": "RUNNING",
+        "vrfmgrd": "RUNNING",
+        "vxlanmgrd": "RUNNING"
+      },
+      "asic_db_counts": {
+        "SAI_OBJECT_TYPE_ROUTE_ENTRY": 126,
+        "SAI_OBJECT_TYPE_NEXT_HOP_GROUP": 1,
+        "SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER": 4,
+        "SAI_OBJECT_TYPE_NEXT_HOP": 75,
+        "SAI_OBJECT_TYPE_TUNNEL": 8,
+        "SAI_OBJECT_TYPE_FDB_ENTRY": 53,
+        "SAI_OBJECT_TYPE_VIRTUAL_ROUTER": 5
+      }
+    },
+    "leaf-sonic2": {
+      "redis_endpoint": "172.31.100.122:6379",
+      "asic_db_index": 1,
+      "notify_keyspace_events": "AKE",
+      "notify_keyspace_includes_Kgh_dollar": true,
+      "daemons": {
+        "redis-server": "RUNNING",
+        "syncd": "RUNNING",
+        "orchagent": "RUNNING",
+        "bgpd": "RUNNING",
+        "zebra": "RUNNING",
+        "fpmsyncd": "RUNNING",
+        "neighsyncd": "RUNNING",
+        "fdbsyncd": "RUNNING",
+        "vrfmgrd": "RUNNING",
+        "vxlanmgrd": "RUNNING"
+      },
+      "asic_db_counts": {
+        "SAI_OBJECT_TYPE_ROUTE_ENTRY": 126,
+        "SAI_OBJECT_TYPE_NEXT_HOP_GROUP": 1,
+        "SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER": 4,
+        "SAI_OBJECT_TYPE_NEXT_HOP": 81,
+        "SAI_OBJECT_TYPE_TUNNEL": 8,
+        "SAI_OBJECT_TYPE_FDB_ENTRY": 53,
+        "SAI_OBJECT_TYPE_VIRTUAL_ROUTER": 5
+      }
+    },
+    "leaf-sonic3": {
+      "redis_endpoint": "172.31.100.123:6379",
+      "asic_db_index": 1,
+      "notify_keyspace_events": "AKE",
+      "notify_keyspace_includes_Kgh_dollar": true,
+      "daemons": {
+        "redis-server": "RUNNING",
+        "syncd": "RUNNING",
+        "orchagent": "RUNNING",
+        "bgpd": "RUNNING",
+        "zebra": "RUNNING",
+        "fpmsyncd": "RUNNING",
+        "neighsyncd": "RUNNING",
+        "fdbsyncd": "RUNNING",
+        "vrfmgrd": "RUNNING",
+        "vxlanmgrd": "RUNNING"
+      },
+      "asic_db_counts": {
+        "SAI_OBJECT_TYPE_ROUTE_ENTRY": 126,
+        "SAI_OBJECT_TYPE_NEXT_HOP_GROUP": 1,
+        "SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER": 4,
+        "SAI_OBJECT_TYPE_NEXT_HOP": 83,
+        "SAI_OBJECT_TYPE_TUNNEL": 8,
+        "SAI_OBJECT_TYPE_FDB_ENTRY": 53,
+        "SAI_OBJECT_TYPE_VIRTUAL_ROUTER": 5
+      }
+    },
+    "leaf-sonic4": {
+      "redis_endpoint": "172.31.100.124:6379",
+      "asic_db_index": 1,
+      "notify_keyspace_events": "AKE",
+      "notify_keyspace_includes_Kgh_dollar": true,
+      "daemons": {
+        "redis-server": "RUNNING",
+        "syncd": "RUNNING",
+        "orchagent": "RUNNING",
+        "bgpd": "RUNNING",
+        "zebra": "RUNNING",
+        "fpmsyncd": "RUNNING",
+        "neighsyncd": "RUNNING",
+        "fdbsyncd": "RUNNING",
+        "vrfmgrd": "RUNNING",
+        "vxlanmgrd": "RUNNING"
+      },
+      "asic_db_counts": {
+        "SAI_OBJECT_TYPE_ROUTE_ENTRY": 126,
+        "SAI_OBJECT_TYPE_NEXT_HOP_GROUP": 1,
+        "SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER": 4,
+        "SAI_OBJECT_TYPE_NEXT_HOP": 80,
+        "SAI_OBJECT_TYPE_TUNNEL": 8,
+        "SAI_OBJECT_TYPE_FDB_ENTRY": 53,
+        "SAI_OBJECT_TYPE_VIRTUAL_ROUTER": 5
+      }
+    }
+  },
+  "end_to_end_pings": {
+    "frr_to_frr_l2_t1": {
+      "src_host": "host1",
+      "vrf": "Vrf_T1",
+      "src_ip": null,
+      "dst_ip": "10.101.0.12",
+      "success": true,
+      "packet_loss_pct": 0,
+      "rtt_avg_ms": 0.219
+    },
+    "frr_to_frr_l3_irb_t1": {
+      "src_host": "host1",
+      "vrf": "Vrf_T1",
+      "src_ip": "10.201.1.1",
+      "dst_ip": "10.201.2.1",
+      "success": true,
+      "packet_loss_pct": 0,
+      "rtt_avg_ms": 0.305
+    },
+    "frr_to_sonic_l2_t1": {
+      "src_host": "host1",
+      "vrf": "Vrf_T1",
+      "src_ip": null,
+      "dst_ip": "10.101.0.15",
+      "success": true,
+      "packet_loss_pct": 0,
+      "rtt_avg_ms": 0.444
+    },
+    "frr_to_sonic_l3_irb_t1": {
+      "src_host": "host1",
+      "vrf": "Vrf_T1",
+      "src_ip": "10.201.1.1",
+      "dst_ip": "10.201.5.1",
+      "success": true,
+      "packet_loss_pct": 0,
+      "rtt_avg_ms": 0.463
+    },
+    "sonic_to_sonic_l2_t1": {
+      "src_host": "host5",
+      "vrf": "Vrf_T1",
+      "src_ip": null,
+      "dst_ip": "10.101.0.16",
+      "success": true,
+      "packet_loss_pct": 0,
+      "rtt_avg_ms": 0.726
+    },
+    "sonic_to_sonic_l3_irb_t1": {
+      "src_host": "host5",
+      "vrf": "Vrf_T1",
+      "src_ip": "10.201.5.1",
+      "dst_ip": "10.201.6.1",
+      "success": true,
+      "packet_loss_pct": 0,
+      "rtt_avg_ms": 0.782
+    },
+    "frr_to_sonic_l3_irb_t2": {
+      "src_host": "host2",
+      "vrf": "Vrf_T2",
+      "src_ip": "10.202.2.1",
+      "dst_ip": "10.202.6.1",
+      "success": true,
+      "packet_loss_pct": 0,
+      "rtt_avg_ms": 0.44
+    },
+    "frr_to_sonic_l3_irb_t3": {
+      "src_host": "host3",
+      "vrf": "Vrf_T3",
+      "src_ip": "10.203.3.1",
+      "dst_ip": "10.203.7.1",
+      "success": true,
+      "packet_loss_pct": 0,
+      "rtt_avg_ms": 0.457
+    },
+    "frr_to_sonic_l3_irb_t4": {
+      "src_host": "host4",
+      "vrf": "Vrf_T4",
+      "src_ip": "10.204.4.1",
+      "dst_ip": "10.204.8.1",
+      "success": true,
+      "packet_loss_pct": 0,
+      "rtt_avg_ms": 0.656
+    }
+  },
+  "topology_yaml_validation": {
+    "het_clos.clab.yml": {
+      "valid": true,
+      "rc": 0
+    },
+    "stress_clos.clab.yml": {
+      "valid": true,
+      "rc": 0
+    },
+    "scale_clos.clab.yml": {
+      "valid": true,
+      "rc": 0
+    }
+  }
+}

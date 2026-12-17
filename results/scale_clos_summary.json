@@ -1,0 +1,84 @@
+{
+  "generated_at_utc": "2026-12-17T05:47:36.188394+00:00",
+  "topology": "scale_clos.clab.yml",
+  "containers_measured": 24,
+  "leaves_count": 12,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "wall_clock_sec": 22.64,
+  "total_ram_gb": 0.479,
+  "merkle_clean_kbps_per_switch": {
+    "count": 60,
+    "mean": 0.102,
+    "mean_ci95": [
+      0.102,
+      0.102
+    ],
+    "p50": 0.102,
+    "p50_ci95": [
+      0.102,
+      0.102
+    ],
+    "p95": 0.102,
+    "p99": 0.102,
+    "p99_ci95": [
+      0.102,
+      0.102
+    ],
+    "max": 0.102
+  },
+  "merkle_1diff_kbps_per_switch": {
+    "count": 60,
+    "mean": 0.225,
+    "mean_ci95": [
+      0.224,
+      0.227
+    ],
+    "p50": 0.229,
+    "p50_ci95": [
+      0.229,
+      0.229
+    ],
+    "p95": 0.23,
+    "p99": 0.23,
+    "p99_ci95": [
+      0.23,
+      0.23
+    ],
+    "max": 0.23
+  },
+  "merkle_under_20_kbps": true,
+  "detection_recall": {
+    "k": 60,
+    "n": 60,
+    "pct": 100.0,
+    "ci_low_pct": 93.9828,
+    "ci_high_pct": 100.0
+  },
+  "detection_latency_ms": {
+    "count": 60,
+    "mean": 39.78,
+    "mean_ci95": [
+      38.955,
+      40.718
+    ],
+    "p50": 38.768,
+    "p50_ci95": [
+      38.221,
+      39.58
+    ],
+    "p95": 47.164,
+    "p99": 50.975,
+    "p99_ci95": [
+      46.167,
+      54.948
+    ],
+    "max": 54.948
+  },
+  "p99_under_500ms": true
+}

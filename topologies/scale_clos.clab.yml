@@ -1,0 +1,306 @@
+name: scale-clos
+
+mgmt:
+  network: clab-scale-clos
+  ipv4-subnet: 172.31.102.0/24
+
+topology:
+  nodes:
+    spine1:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.101
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine1/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine1/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine1/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine1/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    spine2:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.102
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine2/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine2/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine2/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine2/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    spine3:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.103
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine3/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine3/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine3/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine3/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    spine4:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.104
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine4/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine4/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine4/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine4/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr1:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.111
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr1/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr1/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr1/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr1/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr2:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.112
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr2/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr2/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr2/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr2/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr3:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.113
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr3/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr3/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr3/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr3/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr4:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.114
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr4/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr4/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr4/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr4/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr5:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.115
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr5/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr5/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr5/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr5/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr6:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.116
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr6/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr6/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr6/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr6/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr7:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.117
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr7/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr7/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr7/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr7/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr8:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.118
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr8/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr8/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr8/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr8/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr9:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.119
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr9/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr9/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr9/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr9/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr10:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.120
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr10/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr10/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr10/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr10/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr11:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.121
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr11/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr11/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr11/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr11/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    leaf-frr12:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.31.102.122
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr12/daemons:/etc/frr/daemons:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr12/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr12/frr.conf:/etc/frr/frr.conf:ro
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr12/setup.sh:/etc/frr/dpg-setup.sh:ro
+      exec:
+        - /etc/frr/dpg-setup.sh
+    host1:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.102.131
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host1/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+    host2:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.102.132
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host2/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+    host3:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.102.133
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host3/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+    host4:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.102.134
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host4/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+    host5:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.102.135
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host5/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+    host6:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.102.136
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host6/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+    host7:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.102.137
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host7/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+    host8:
+      kind: linux
+      image: dpg-host:local
+      mgmt-ipv4: 172.31.102.138
+      binds:
+        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host8/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+      exec:
+        - /usr/local/bin/dpg-host-setup.sh
+
+  links:
+    - endpoints: ["spine1:eth1", "leaf-frr1:eth1"]
+    - endpoints: ["spine1:eth2", "leaf-frr2:eth1"]
+    - endpoints: ["spine1:eth3", "leaf-frr3:eth1"]
+    - endpoints: ["spine1:eth4", "leaf-frr4:eth1"]
+    - endpoints: ["spine1:eth5", "leaf-frr5:eth1"]
+    - endpoints: ["spine1:eth6", "leaf-frr6:eth1"]
+    - endpoints: ["spine1:eth7", "leaf-frr7:eth1"]
+    - endpoints: ["spine1:eth8", "leaf-frr8:eth1"]
+    - endpoints: ["spine1:eth9", "leaf-frr9:eth1"]
+    - endpoints: ["spine1:eth10", "leaf-frr10:eth1"]
+    - endpoints: ["spine1:eth11", "leaf-frr11:eth1"]
+    - endpoints: ["spine1:eth12", "leaf-frr12:eth1"]
+    - endpoints: ["spine2:eth1", "leaf-frr1:eth2"]
+    - endpoints: ["spine2:eth2", "leaf-frr2:eth2"]
+    - endpoints: ["spine2:eth3", "leaf-frr3:eth2"]
+    - endpoints: ["spine2:eth4", "leaf-frr4:eth2"]
+    - endpoints: ["spine2:eth5", "leaf-frr5:eth2"]
+    - endpoints: ["spine2:eth6", "leaf-frr6:eth2"]
+    - endpoints: ["spine2:eth7", "leaf-frr7:eth2"]
+    - endpoints: ["spine2:eth8", "leaf-frr8:eth2"]
+    - endpoints: ["spine2:eth9", "leaf-frr9:eth2"]
+    - endpoints: ["spine2:eth10", "leaf-frr10:eth2"]
+    - endpoints: ["spine2:eth11", "leaf-frr11:eth2"]
+    - endpoints: ["spine2:eth12", "leaf-frr12:eth2"]
+    - endpoints: ["spine3:eth1", "leaf-frr1:eth3"]
+    - endpoints: ["spine3:eth2", "leaf-frr2:eth3"]
+    - endpoints: ["spine3:eth3", "leaf-frr3:eth3"]
+    - endpoints: ["spine3:eth4", "leaf-frr4:eth3"]
+    - endpoints: ["spine3:eth5", "leaf-frr5:eth3"]
+    - endpoints: ["spine3:eth6", "leaf-frr6:eth3"]
+    - endpoints: ["spine3:eth7", "leaf-frr7:eth3"]
+    - endpoints: ["spine3:eth8", "leaf-frr8:eth3"]
+    - endpoints: ["spine3:eth9", "leaf-frr9:eth3"]
+    - endpoints: ["spine3:eth10", "leaf-frr10:eth3"]
+    - endpoints: ["spine3:eth11", "leaf-frr11:eth3"]
+    - endpoints: ["spine3:eth12", "leaf-frr12:eth3"]
+    - endpoints: ["spine4:eth1", "leaf-frr1:eth4"]
+    - endpoints: ["spine4:eth2", "leaf-frr2:eth4"]
+    - endpoints: ["spine4:eth3", "leaf-frr3:eth4"]
+    - endpoints: ["spine4:eth4", "leaf-frr4:eth4"]
+    - endpoints: ["spine4:eth5", "leaf-frr5:eth4"]
+    - endpoints: ["spine4:eth6", "leaf-frr6:eth4"]
+    - endpoints: ["spine4:eth7", "leaf-frr7:eth4"]
+    - endpoints: ["spine4:eth8", "leaf-frr8:eth4"]
+    - endpoints: ["spine4:eth9", "leaf-frr9:eth4"]
+    - endpoints: ["spine4:eth10", "leaf-frr10:eth4"]
+    - endpoints: ["spine4:eth11", "leaf-frr11:eth4"]
+    - endpoints: ["spine4:eth12", "leaf-frr12:eth4"]
+    - endpoints: ["leaf-frr1:eth5", "host1:eth1"]
+    - endpoints: ["leaf-frr2:eth5", "host2:eth1"]
+    - endpoints: ["leaf-frr3:eth5", "host3:eth1"]
+    - endpoints: ["leaf-frr4:eth5", "host4:eth1"]
+    - endpoints: ["leaf-frr5:eth5", "host5:eth1"]
+    - endpoints: ["leaf-frr6:eth5", "host6:eth1"]
+    - endpoints: ["leaf-frr7:eth5", "host7:eth1"]
+    - endpoints: ["leaf-frr8:eth5", "host8:eth1"]
