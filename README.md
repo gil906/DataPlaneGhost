@@ -6,7 +6,7 @@
 
 *When BGP says every session is green, but tenant packets are silently disappearing into the fabric.*
 
-[![Venue](https://img.shields.io/badge/IEEE%20TNSM-Manuscript%20Artifact-00629B?style=flat-square)](paper/DataPlaneGhost_IEEE_TNSM.pdf)
+![Venue](https://img.shields.io/badge/IEEE%20TNSM-Manuscript%20Artifact-00629B?style=flat-square)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square)](LICENSE)
 [![NOS](https://img.shields.io/badge/NOS-FRR%2010.7.1%20%2B%20SONiC--vs-blue?style=flat-square)](#reproducing-the-artifact)
 [![Lab](https://img.shields.io/badge/Containerlab-v0.83.0-orange?style=flat-square)](topologies/)
@@ -145,7 +145,6 @@ All plots below are generated directly from the raw CSV/JSON artifacts in [`resu
 | [`results/`](results/) | Complete raw JSON/CSV experiment outputs, `pinned_manifest.json`, frozen Python requirements, and `repro_audit.md`. |
 | [`scripts/`](scripts/) | Live Gate-1 fabric verification and deterministic vector figure generator (`generate_figures.py`). |
 | [`figures/`](figures/) | Publication-grade vector PDF figures (`fig0`–`fig4`) used directly in the IEEE manuscript. |
-| [`paper/`](paper/) | Official 2-column `IEEEtran` LaTeX source (`DataPlaneGhost_IEEE_TNSM.tex`), `references.bib`, compiled PDF, and compliance audit. |
 | [`tests/`](tests/) | Fast unit test suite (`test_engine_unit.py`) for the verifier, canonicalization, and Lua/SAI logic. |
 
 ---
@@ -153,6 +152,7 @@ All plots below are generated directly from the raw CSV/JSON artifacts in [`resu
 ## Reproducing the Artifact
 
 ### 1. Run the Unit Test Suite (No Containerlab Required)
+Requires Python 3.12 or newer (results were produced with Python 3.14). One test inspects the compiled eBPF probes, so build them first (step 2) for a full pass.
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r results/requirements_frozen.txt
@@ -168,11 +168,6 @@ make -C src/ebpf
 ### 3. Regenerate All Paper Figures from Raw Data
 ```bash
 python3 scripts/generate_figures.py
-```
-
-### 4. Recompile the IEEE TNSM Manuscript
-```bash
-make -C paper
 ```
 
 > **Live Fabric Sweeps:** To replay the full 20- and 24-container FRR/SONiC-vs experiments, install Containerlab `v0.83.0` and Docker, then see `topologies/` and `benchmarks/` along with `results/pinned_manifest.json` for exact image digests.

@@ -6,8 +6,5 @@ __pycache__/
 *.so
 src/ebpf/dpg_ebpf_loader
 src/ebpf/vmlinux.h
-paper/*.aux
-paper/*.log
-paper/*.out
-paper/*.blg
-paper/preview/
+paper/
+results/auditor_*
