@@ -426,6 +426,28 @@ def summarize_repro(path: Path) -> list:
     return rows
 
 
+def summarize_traffic(path: Path) -> list:
+    data = json.loads(path.read_text())
+    rows = []
+    for scenario in ("move_local", "move_local_aged", "remote_only"):
+        g = [r for r in data["runs"] if r["scenario"] == scenario]
+        row = {"scenario": scenario, "reps": len(g),
+               "reps_with_leftover_entry": sum(any("dev vxlan" in l for l in r["before"]["fdb"]) for r in g),
+               "reps_silent_to_bgp": sum(r["before"]["bgp_type2_lines"] == 0 for r in g)}
+        for phase in ("as_left", "after_delete"):
+            row[f"{phase}_delivered"] = f"{sum(r[phase]['delivered'] for r in g)}/{sum(r[phase]['sent'] for r in g)}"
+            row[f"{phase}_outer_vteps"] = "/".join(map(str, sorted({len(r[phase]["outer_vteps"]) for r in g})))
+        rows.append(row)
+    return rows
+
+
+def summarize_recovery(path: Path) -> list:
+    runs = json.loads(path.read_text())["runs"]
+    return [{"reps": len(runs),
+             **{f"{p}_delivered": f"{sum(r[p]['delivered'] for r in runs)}/{sum(r[p]['sent'] for r in runs)}"
+                for p in ("silent", "after_speaking")}}]
+
+
 def summarize_cleanups(res: Path) -> list:
     rows = []
     for f in sorted([*res.glob("*/cleanup*.json"), *res.glob("stale_fdb_cleanup*.json")]):
@@ -652,6 +674,14 @@ def main() -> None:
         summary["stale_fdb_repro"] = summarize_repro(res / "stale_fdb_repro.json")
         section("Leftover VXLAN FDB entry: controlled reproduction (leaf-frr4)", summary["stale_fdb_repro"],
                 "stale_fdb_repro.csv")
+    if (res / "stale_fdb_traffic.json").exists():
+        summary["stale_fdb_traffic"] = summarize_traffic(res / "stale_fdb_traffic.json")
+        section("Leftover VXLAN FDB entry: delivery of unicast frames to a silent host", summary["stale_fdb_traffic"],
+                "stale_fdb_traffic.csv")
+    if (res / "stale_fdb_recovery.json").exists():
+        summary["stale_fdb_recovery"] = summarize_recovery(res / "stale_fdb_recovery.json")
+        section("Leftover VXLAN FDB entry: delivery before and after the silent host sends one ARP request",
+                summary["stale_fdb_recovery"], "stale_fdb_recovery.csv")
     cleanups = summarize_cleanups(res)
     if cleanups:
         summary["cleanups"] = cleanups

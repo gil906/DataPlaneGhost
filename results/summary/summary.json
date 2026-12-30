@@ -1339,6 +1339,45 @@
    "vxlan_delete_event_seen": 5
   }
  ],
+ "stale_fdb_traffic": [
+  {
+   "scenario": "move_local",
+   "reps": 10,
+   "reps_with_leftover_entry": 10,
+   "reps_silent_to_bgp": 10,
+   "as_left_delivered": "0/200",
+   "as_left_outer_vteps": "1",
+   "after_delete_delivered": "200/200",
+   "after_delete_outer_vteps": "7"
+  },
+  {
+   "scenario": "move_local_aged",
+   "reps": 10,
+   "reps_with_leftover_entry": 10,
+   "reps_silent_to_bgp": 10,
+   "as_left_delivered": "0/200",
+   "as_left_outer_vteps": "1",
+   "after_delete_delivered": "200/200",
+   "after_delete_outer_vteps": "7"
+  },
+  {
+   "scenario": "remote_only",
+   "reps": 10,
+   "reps_with_leftover_entry": 0,
+   "reps_silent_to_bgp": 10,
+   "as_left_delivered": "200/200",
+   "as_left_outer_vteps": "7",
+   "after_delete_delivered": "200/200",
+   "after_delete_outer_vteps": "7"
+  }
+ ],
+ "stale_fdb_recovery": [
+  {
+   "reps": 5,
+   "silent_delivered": "0/100",
+   "after_speaking_delivered": "100/100"
+  }
+ ],
  "cleanups": [
   {
    "file": "b3/cleanup_after.json",

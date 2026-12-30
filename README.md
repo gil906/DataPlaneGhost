@@ -45,8 +45,9 @@ files in `results/`.
 * FRR leaves (`kernel.py`): a route in a tenant VRF is examined only if it is a BGP
   route, leaves through the L3VNI SVI, or is for a prefix BGP expects. A rogue
   static or blackhole route for a prefix BGP does not know is **invisible**.
-* FDB: the VXLAN device's `self` entry is read without checking whether the bridge
-  would use it, so harmless leftover entries are reported as orphans.
+* FDB: the VXLAN device's `self` entry is read without checking the bridge entry.
+  Leftover entries of this kind are reported as orphans; they can drop unicast to a
+  silent host (`RESULTS.md`, section 6).
 * SONiC leaves: neighbour entries and locally learned MACs are not verified.
 * It checks control plane to FIB only: a wrong Loc-RIB is taken as truth.
 * No per-layer localisation, no eBPF, no Merkle reconciliation.

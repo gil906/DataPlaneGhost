@@ -1,0 +1,1276 @@
+{
+ "observer": "clab-dpg5-leaf-frr4",
+ "frames": 20,
+ "runs": [
+  {
+   "scenario": "move_local",
+   "rep": 0,
+   "mac": "02:cd:00:00:00:01",
+   "before": {
+    "fdb": [
+     "02:cd:00:00:00:01 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:00:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local_aged",
+   "rep": 0,
+   "mac": "02:cd:00:00:00:02",
+   "local_entry_expired": true,
+   "before": {
+    "fdb": [
+     "02:cd:00:00:00:02 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:00:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "remote_only",
+   "rep": 0,
+   "mac": "02:cd:00:00:00:03",
+   "before": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local",
+   "rep": 1,
+   "mac": "02:cd:00:00:01:01",
+   "before": {
+    "fdb": [
+     "02:cd:00:00:01:01 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:01:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local_aged",
+   "rep": 1,
+   "mac": "02:cd:00:00:01:02",
+   "local_entry_expired": true,
+   "before": {
+    "fdb": [
+     "02:cd:00:00:01:02 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:01:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "remote_only",
+   "rep": 1,
+   "mac": "02:cd:00:00:01:03",
+   "before": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local",
+   "rep": 2,
+   "mac": "02:cd:00:00:02:01",
+   "before": {
+    "fdb": [
+     "02:cd:00:00:02:01 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:02:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local_aged",
+   "rep": 2,
+   "mac": "02:cd:00:00:02:02",
+   "local_entry_expired": true,
+   "before": {
+    "fdb": [
+     "02:cd:00:00:02:02 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:02:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "remote_only",
+   "rep": 2,
+   "mac": "02:cd:00:00:02:03",
+   "before": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local",
+   "rep": 3,
+   "mac": "02:cd:00:00:03:01",
+   "before": {
+    "fdb": [
+     "02:cd:00:00:03:01 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:03:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local_aged",
+   "rep": 3,
+   "mac": "02:cd:00:00:03:02",
+   "local_entry_expired": true,
+   "before": {
+    "fdb": [
+     "02:cd:00:00:03:02 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:03:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "remote_only",
+   "rep": 3,
+   "mac": "02:cd:00:00:03:03",
+   "before": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local",
+   "rep": 4,
+   "mac": "02:cd:00:00:04:01",
+   "before": {
+    "fdb": [
+     "02:cd:00:00:04:01 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:04:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local_aged",
+   "rep": 4,
+   "mac": "02:cd:00:00:04:02",
+   "local_entry_expired": true,
+   "before": {
+    "fdb": [
+     "02:cd:00:00:04:02 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:04:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "remote_only",
+   "rep": 4,
+   "mac": "02:cd:00:00:04:03",
+   "before": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local",
+   "rep": 5,
+   "mac": "02:cd:00:00:05:01",
+   "before": {
+    "fdb": [
+     "02:cd:00:00:05:01 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:05:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local_aged",
+   "rep": 5,
+   "mac": "02:cd:00:00:05:02",
+   "local_entry_expired": true,
+   "before": {
+    "fdb": [
+     "02:cd:00:00:05:02 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:05:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "remote_only",
+   "rep": 5,
+   "mac": "02:cd:00:00:05:03",
+   "before": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local",
+   "rep": 6,
+   "mac": "02:cd:00:00:06:01",
+   "before": {
+    "fdb": [
+     "02:cd:00:00:06:01 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:06:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local_aged",
+   "rep": 6,
+   "mac": "02:cd:00:00:06:02",
+   "local_entry_expired": true,
+   "before": {
+    "fdb": [
+     "02:cd:00:00:06:02 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:06:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "remote_only",
+   "rep": 6,
+   "mac": "02:cd:00:00:06:03",
+   "before": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local",
+   "rep": 7,
+   "mac": "02:cd:00:00:07:01",
+   "before": {
+    "fdb": [
+     "02:cd:00:00:07:01 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:07:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local_aged",
+   "rep": 7,
+   "mac": "02:cd:00:00:07:02",
+   "local_entry_expired": true,
+   "before": {
+    "fdb": [
+     "02:cd:00:00:07:02 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:07:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "remote_only",
+   "rep": 7,
+   "mac": "02:cd:00:00:07:03",
+   "before": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local",
+   "rep": 8,
+   "mac": "02:cd:00:00:08:01",
+   "before": {
+    "fdb": [
+     "02:cd:00:00:08:01 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:08:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local_aged",
+   "rep": 8,
+   "mac": "02:cd:00:00:08:02",
+   "local_entry_expired": true,
+   "before": {
+    "fdb": [
+     "02:cd:00:00:08:02 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:08:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "remote_only",
+   "rep": 8,
+   "mac": "02:cd:00:00:08:03",
+   "before": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local",
+   "rep": 9,
+   "mac": "02:cd:00:00:09:01",
+   "before": {
+    "fdb": [
+     "02:cd:00:00:09:01 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:09:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "move_local_aged",
+   "rep": 9,
+   "mac": "02:cd:00:00:09:02",
+   "local_entry_expired": true,
+   "before": {
+    "fdb": [
+     "02:cd:00:00:09:02 dev vxlan1001 vlan 1 extern_learn master br101",
+     "02:cd:00:00:09:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+    ],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 0,
+    "outer_vteps": {
+     "10.255.0.12": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  },
+  {
+   "scenario": "remote_only",
+   "rep": 9,
+   "mac": "02:cd:00:00:09:03",
+   "before": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "silent_local_fdb": [],
+   "as_left": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   },
+   "after_delete_state": {
+    "fdb": [],
+    "bridge_get": "",
+    "zebra": [],
+    "bgp_type2_lines": 0
+   },
+   "after_delete": {
+    "sent": 20,
+    "delivered": 20,
+    "outer_vteps": {
+     "10.255.0.12": 20,
+     "10.255.0.13": 20,
+     "10.255.0.16": 20,
+     "10.255.0.15": 20,
+     "10.255.0.18": 20,
+     "10.255.0.17": 20,
+     "10.255.0.11": 20
+    }
+   }
+  }
+ ]
+}

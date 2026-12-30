@@ -82,12 +82,12 @@ BGP flaps) visibly changed the daemon's expected state.
 | poller, single snapshot | 132 | 91 | 25 / 14 / 2 |
 | poller, 2 consecutive polls | 70 | 70 | 0 |
 
-* **Count these 71 as daemon false alarms.** All are leftover FDB entries (cause in
-  section 6) that the kernel's untagged lookup does not use (65/65 keys checked;
-  at check time the first alert was still active for 38, and had cleared for 27, of
-  which 22 had no entry left and 5 still had the same leftover entries;
-  `results/churn/alert_checks.json`). The daemon cannot tell this residue from a
-  harmful stale entry.
+* **The 71 alerts are real mismatches, not noise.** All are leftover FDB entries
+  (cause and effect in section 6; 65/65 keys checked; at check time the first alert
+  was still active for 38, and had cleared for 27, of which 22 had no entry left
+  and 5 still had the same leftover entries; `results/churn/alert_checks.json`).
+  BGP intends no such entry. The traffic test in section 6 reproduces the state and
+  shows it can drop traffic; it did not test each churn alert individually.
 * The daemon's debounce suppressed the transient route/underlay/neighbour
   mismatches the single-snapshot poller reported; 2-poll confirmation does the same.
 * 43 leftover keys were deleted afterwards (`results/churn/cleanup.json`), evidence
@@ -170,9 +170,24 @@ Raw: `results/stale_fdb_repro.json` (leaf-frr4, `scripts/repro_stale_fdb.py --re
 
 When a MAC moves from remote to local, FRR 10.7.1 / Linux kept the VXLAN `self`
 entry to the old VTEP and the `vlan 1` bridge entry (present in 5/5 **before** any
-removal command ran); they stayed after the local MAC disappeared. It does not
-change untagged forwarding here (`vlan_filtering 0`). We have not checked other
-FRR versions or VLAN-aware bridges and do not claim an upstream bug.
+removal command ran); they stayed after the local MAC disappeared. We have not
+checked other FRR versions or VLAN-aware bridges and do not claim a new upstream
+bug: similar leftover remote entries are reported in FRRouting/frr issues 13973
+and 21473.
+
+**The leftover entry does affect forwarding.** The MAC reappears silently behind
+leaf 3 and a host behind leaf 4 sends it 20 unicast frames per run
+(`scripts/stale_fdb_traffic.py`, 10 runs per case;
+`results/stale_fdb_traffic.json`):
+
+| How the MAC left leaf 4 | Delivered, entry present | Delivered, entry deleted |
+|---|---|---|
+| Local entry deleted by command | 0/200 (all sent to the old VTEP only) | 200/200 |
+| Local entry aged out (30 s ageing) | 0/200 (all sent to the old VTEP only) | 200/200 |
+| Control: removed while still remote (no entry left) | 200/200 | 200/200 |
+
+The loss ended when the silent host sent one ARP request: 0/100 frames before,
+100/100 after (`scripts/stale_fdb_recovery.py`, 5 runs).
 
 ## 7. Upstream bug B3: runtime replay (not a reproduction on a pre-fix image)
 

@@ -1,0 +1,4 @@
+scenario,reps,reps_with_leftover_entry,reps_silent_to_bgp,as_left_delivered,as_left_outer_vteps,after_delete_delivered,after_delete_outer_vteps
+move_local,10,10,10,0/200,1,200/200,7
+move_local_aged,10,10,10,0/200,1,200/200,7
+remote_only,10,0,10,200/200,7,200/200,7

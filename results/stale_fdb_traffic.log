@@ -1,0 +1,30 @@
+move_local 0 bgp_type2= 0 leftover= 2 expired= - as_left: 0 ['10.255.0.12'] after_delete: 20 7
+move_local_aged 0 bgp_type2= 0 leftover= 2 expired= True as_left: 0 ['10.255.0.12'] after_delete: 20 7
+remote_only 0 bgp_type2= 0 leftover= 0 expired= - as_left: 20 ['10.255.0.11', '10.255.0.12', '10.255.0.13', '10.255.0.15', '10.255.0.16', '10.255.0.17', '10.255.0.18'] after_delete: 20 7
+move_local 1 bgp_type2= 0 leftover= 2 expired= - as_left: 0 ['10.255.0.12'] after_delete: 20 7
+move_local_aged 1 bgp_type2= 0 leftover= 2 expired= True as_left: 0 ['10.255.0.12'] after_delete: 20 7
+remote_only 1 bgp_type2= 0 leftover= 0 expired= - as_left: 20 ['10.255.0.11', '10.255.0.12', '10.255.0.13', '10.255.0.15', '10.255.0.16', '10.255.0.17', '10.255.0.18'] after_delete: 20 7
+move_local 2 bgp_type2= 0 leftover= 2 expired= - as_left: 0 ['10.255.0.12'] after_delete: 20 7
+move_local_aged 2 bgp_type2= 0 leftover= 2 expired= True as_left: 0 ['10.255.0.12'] after_delete: 20 7
+remote_only 2 bgp_type2= 0 leftover= 0 expired= - as_left: 20 ['10.255.0.11', '10.255.0.12', '10.255.0.13', '10.255.0.15', '10.255.0.16', '10.255.0.17', '10.255.0.18'] after_delete: 20 7
+move_local 3 bgp_type2= 0 leftover= 2 expired= - as_left: 0 ['10.255.0.12'] after_delete: 20 7
+move_local_aged 3 bgp_type2= 0 leftover= 2 expired= True as_left: 0 ['10.255.0.12'] after_delete: 20 7
+remote_only 3 bgp_type2= 0 leftover= 0 expired= - as_left: 20 ['10.255.0.11', '10.255.0.12', '10.255.0.13', '10.255.0.15', '10.255.0.16', '10.255.0.17', '10.255.0.18'] after_delete: 20 7
+move_local 4 bgp_type2= 0 leftover= 2 expired= - as_left: 0 ['10.255.0.12'] after_delete: 20 7
+move_local_aged 4 bgp_type2= 0 leftover= 2 expired= True as_left: 0 ['10.255.0.12'] after_delete: 20 7
+remote_only 4 bgp_type2= 0 leftover= 0 expired= - as_left: 20 ['10.255.0.11', '10.255.0.12', '10.255.0.13', '10.255.0.15', '10.255.0.16', '10.255.0.17', '10.255.0.18'] after_delete: 20 7
+move_local 5 bgp_type2= 0 leftover= 2 expired= - as_left: 0 ['10.255.0.12'] after_delete: 20 7
+move_local_aged 5 bgp_type2= 0 leftover= 2 expired= True as_left: 0 ['10.255.0.12'] after_delete: 20 7
+remote_only 5 bgp_type2= 0 leftover= 0 expired= - as_left: 20 ['10.255.0.11', '10.255.0.12', '10.255.0.13', '10.255.0.15', '10.255.0.16', '10.255.0.17', '10.255.0.18'] after_delete: 20 7
+move_local 6 bgp_type2= 0 leftover= 2 expired= - as_left: 0 ['10.255.0.12'] after_delete: 20 7
+move_local_aged 6 bgp_type2= 0 leftover= 2 expired= True as_left: 0 ['10.255.0.12'] after_delete: 20 7
+remote_only 6 bgp_type2= 0 leftover= 0 expired= - as_left: 20 ['10.255.0.11', '10.255.0.12', '10.255.0.13', '10.255.0.15', '10.255.0.16', '10.255.0.17', '10.255.0.18'] after_delete: 20 7
+move_local 7 bgp_type2= 0 leftover= 2 expired= - as_left: 0 ['10.255.0.12'] after_delete: 20 7
+move_local_aged 7 bgp_type2= 0 leftover= 2 expired= True as_left: 0 ['10.255.0.12'] after_delete: 20 7
+remote_only 7 bgp_type2= 0 leftover= 0 expired= - as_left: 20 ['10.255.0.11', '10.255.0.12', '10.255.0.13', '10.255.0.15', '10.255.0.16', '10.255.0.17', '10.255.0.18'] after_delete: 20 7
+move_local 8 bgp_type2= 0 leftover= 2 expired= - as_left: 0 ['10.255.0.12'] after_delete: 20 7
+move_local_aged 8 bgp_type2= 0 leftover= 2 expired= True as_left: 0 ['10.255.0.12'] after_delete: 20 7
+remote_only 8 bgp_type2= 0 leftover= 0 expired= - as_left: 20 ['10.255.0.11', '10.255.0.12', '10.255.0.13', '10.255.0.15', '10.255.0.16', '10.255.0.17', '10.255.0.18'] after_delete: 20 7
+move_local 9 bgp_type2= 0 leftover= 2 expired= - as_left: 0 ['10.255.0.12'] after_delete: 20 7
+move_local_aged 9 bgp_type2= 0 leftover= 2 expired= True as_left: 0 ['10.255.0.12'] after_delete: 20 7
+remote_only 9 bgp_type2= 0 leftover= 0 expired= - as_left: 20 ['10.255.0.11', '10.255.0.12', '10.255.0.13', '10.255.0.15', '10.255.0.16', '10.255.0.17', '10.255.0.18'] after_delete: 20 7

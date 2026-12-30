@@ -209,6 +209,18 @@ Detection by this rule is not measurable: windows are shorter than two poll peri
 | move_local | 5 | 5 | 5 | 0 | 5 |
 | remote_only | 5 | 0 | 5 | 5 |  |
 
+## Leftover VXLAN FDB entry: delivery of unicast frames to a silent host
+| scenario | reps | reps_with_leftover_entry | reps_silent_to_bgp | as_left_delivered | as_left_outer_vteps | after_delete_delivered | after_delete_outer_vteps |
+|---|---|---|---|---|---|---|---|
+| move_local | 10 | 10 | 10 | 0/200 | 1 | 200/200 | 7 |
+| move_local_aged | 10 | 10 | 10 | 0/200 | 1 | 200/200 | 7 |
+| remote_only | 10 | 0 | 10 | 200/200 | 7 | 200/200 | 7 |
+
+## Leftover VXLAN FDB entry: delivery before and after the silent host sends one ARP request
+| reps | silent_delivered | after_speaking_delivered |
+|---|---|---|
+| 5 | 0/100 | 100/100 |
+
 ## Lab cleanups between experiments
 | file | leftover_keys_deleted | clean_afterwards |
 |---|---|---|
