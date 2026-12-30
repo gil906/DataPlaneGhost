@@ -1,0 +1,2455 @@
+# taken 2026-12-30 07:26:34 UTC
+## bridge fdb show
+33:33:00:00:00:01 dev eth0 self permanent
+01:00:5e:00:00:01 dev eth0 self permanent
+33:33:00:00:00:01 dev Vrf_T1 self permanent
+01:00:5e:00:00:01 dev Vrf_T1 self permanent
+33:33:00:00:00:01 dev br4001 self permanent
+01:00:5e:00:00:6a dev br4001 self permanent
+33:33:00:00:00:6a dev br4001 self permanent
+01:00:5e:00:00:01 dev br4001 self permanent
+33:33:ff:04:01:ff dev br4001 self permanent
+02:d0:00:04:01:ff dev br4001 vlan 1 master br4001 permanent
+02:d0:00:04:01:ff dev br4001 master br4001 permanent
+9e:e0:79:9f:28:63 dev vxlan5001 vlan 1 extern_learn master br4001 
+9e:e0:79:9f:28:63 dev vxlan5001 extern_learn master br4001 
+62:12:80:09:cd:49 dev vxlan5001 vlan 1 extern_learn master br4001 
+62:12:80:09:cd:49 dev vxlan5001 extern_learn master br4001 
+76:16:df:c1:14:69 dev vxlan5001 vlan 1 extern_learn master br4001 
+76:16:df:c1:14:69 dev vxlan5001 extern_learn master br4001 
+4e:42:0f:8f:a4:e7 dev vxlan5001 vlan 1 extern_learn master br4001 
+4e:42:0f:8f:a4:e7 dev vxlan5001 extern_learn master br4001 
+02:d0:00:03:01:ff dev vxlan5001 vlan 1 extern_learn master br4001 
+02:d0:00:03:01:ff dev vxlan5001 extern_learn master br4001 
+02:d0:00:01:01:ff dev vxlan5001 vlan 1 extern_learn master br4001 
+02:d0:00:01:01:ff dev vxlan5001 extern_learn master br4001 
+02:d0:00:02:01:ff dev vxlan5001 vlan 1 extern_learn master br4001 
+02:d0:00:02:01:ff dev vxlan5001 extern_learn master br4001 
+62:65:6b:18:5f:72 dev vxlan5001 vlan 1 master br4001 permanent
+62:65:6b:18:5f:72 dev vxlan5001 master br4001 permanent
+9e:e0:79:9f:28:63 dev vxlan5001 dst 10.255.0.15 self extern_learn 
+62:12:80:09:cd:49 dev vxlan5001 dst 10.255.0.18 self extern_learn 
+76:16:df:c1:14:69 dev vxlan5001 dst 10.255.0.17 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan5001 dst 10.255.0.16 self extern_learn 
+02:d0:00:03:01:ff dev vxlan5001 dst 10.255.0.13 self extern_learn 
+02:d0:00:01:01:ff dev vxlan5001 dst 10.255.0.11 self extern_learn 
+02:d0:00:02:01:ff dev vxlan5001 dst 10.255.0.12 self extern_learn 
+33:33:00:00:00:01 dev br101 self permanent
+01:00:5e:00:00:6a dev br101 self permanent
+33:33:00:00:00:6a dev br101 self permanent
+01:00:5e:00:00:01 dev br101 self permanent
+33:33:ff:04:01:01 dev br101 self permanent
+02:d0:00:04:01:01 dev br101 vlan 1 master br101 permanent
+02:d0:00:04:01:01 dev br101 master br101 permanent
+02:bb:00:00:63:01 dev vxlan1001 vlan 1 extern_learn master br101 
+02:bb:00:00:4c:01 dev vxlan1001 vlan 1 extern_learn master br101 
+02:bb:00:00:22:01 dev vxlan1001 vlan 1 extern_learn master br101 
+02:d0:10:05:01:01 dev vxlan1001 vlan 1 extern_learn master br101 
+02:d0:10:05:01:01 dev vxlan1001 extern_learn master br101 
+9e:e0:79:9f:28:63 dev vxlan1001 vlan 1 extern_learn master br101 
+9e:e0:79:9f:28:63 dev vxlan1001 extern_learn master br101 
+02:d0:10:08:01:01 dev vxlan1001 vlan 1 extern_learn master br101 
+02:d0:10:08:01:01 dev vxlan1001 extern_learn master br101 
+62:12:80:09:cd:49 dev vxlan1001 vlan 1 extern_learn master br101 
+62:12:80:09:cd:49 dev vxlan1001 extern_learn master br101 
+76:16:df:c1:14:69 dev vxlan1001 vlan 1 extern_learn master br101 
+76:16:df:c1:14:69 dev vxlan1001 extern_learn master br101 
+02:d0:10:07:01:01 dev vxlan1001 vlan 1 extern_learn master br101 
+02:d0:10:07:01:01 dev vxlan1001 extern_learn master br101 
+4e:42:0f:8f:a4:e7 dev vxlan1001 vlan 1 extern_learn master br101 
+4e:42:0f:8f:a4:e7 dev vxlan1001 extern_learn master br101 
+02:d0:10:06:01:01 dev vxlan1001 vlan 1 extern_learn master br101 
+02:d0:10:06:01:01 dev vxlan1001 extern_learn master br101 
+02:d0:00:03:01:01 dev vxlan1001 vlan 1 extern_learn master br101 
+02:d0:00:03:01:01 dev vxlan1001 extern_learn master br101 
+02:d0:10:03:01:01 dev vxlan1001 vlan 1 extern_learn master br101 
+02:d0:10:03:01:01 dev vxlan1001 extern_learn master br101 
+02:d0:00:01:01:01 dev vxlan1001 vlan 1 extern_learn master br101 
+02:d0:00:01:01:01 dev vxlan1001 extern_learn master br101 
+02:d0:10:01:01:01 dev vxlan1001 vlan 1 extern_learn master br101 
+02:d0:10:01:01:01 dev vxlan1001 extern_learn master br101 
+02:d0:10:02:01:01 dev vxlan1001 vlan 1 extern_learn master br101 
+02:d0:10:02:01:01 dev vxlan1001 extern_learn master br101 
+b6:2b:73:5f:47:84 dev vxlan1001 vlan 1 master br101 permanent
+b6:2b:73:5f:47:84 dev vxlan1001 master br101 permanent
+02:bb:00:00:63:01 dev vxlan1001 dst 10.255.0.11 self extern_learn 
+02:bb:00:00:4c:01 dev vxlan1001 dst 10.255.0.13 self extern_learn 
+02:bb:00:00:22:01 dev vxlan1001 dst 10.255.0.13 self extern_learn 
+02:d0:10:05:01:01 dev vxlan1001 dst 10.255.0.15 self extern_learn 
+9e:e0:79:9f:28:63 dev vxlan1001 dst 10.255.0.15 self extern_learn 
+02:d0:10:08:01:01 dev vxlan1001 dst 10.255.0.18 self extern_learn 
+62:12:80:09:cd:49 dev vxlan1001 dst 10.255.0.18 self extern_learn 
+76:16:df:c1:14:69 dev vxlan1001 dst 10.255.0.17 self extern_learn 
+02:d0:10:07:01:01 dev vxlan1001 dst 10.255.0.17 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan1001 dst 10.255.0.16 self extern_learn 
+02:d0:10:06:01:01 dev vxlan1001 dst 10.255.0.16 self extern_learn 
+02:d0:00:03:01:01 dev vxlan1001 dst 10.255.0.13 self extern_learn 
+02:d0:10:03:01:01 dev vxlan1001 dst 10.255.0.13 self extern_learn 
+02:d0:00:01:01:01 dev vxlan1001 dst 10.255.0.11 self extern_learn 
+02:d0:10:01:01:01 dev vxlan1001 dst 10.255.0.11 self extern_learn 
+02:d0:10:02:01:01 dev vxlan1001 dst 10.255.0.12 self extern_learn 
+00:00:00:00:00:00 dev vxlan1001 dst 10.255.0.12 self permanent
+00:00:00:00:00:00 dev vxlan1001 dst 10.255.0.11 self permanent
+00:00:00:00:00:00 dev vxlan1001 dst 10.255.0.13 self permanent
+00:00:00:00:00:00 dev vxlan1001 dst 10.255.0.16 self permanent
+00:00:00:00:00:00 dev vxlan1001 dst 10.255.0.17 self permanent
+00:00:00:00:00:00 dev vxlan1001 dst 10.255.0.18 self permanent
+00:00:00:00:00:00 dev vxlan1001 dst 10.255.0.15 self permanent
+02:d0:10:04:01:01 dev eth5.101 master br101 
+aa:c1:ab:f2:87:aa dev eth5.101 vlan 1 master br101 permanent
+aa:c1:ab:f2:87:aa dev eth5.101 master br101 permanent
+33:33:00:00:00:01 dev eth5.101 self permanent
+01:00:5e:00:00:01 dev eth5.101 self permanent
+33:33:ff:f2:87:aa dev eth5.101 self permanent
+33:33:00:00:00:01 dev Vrf_T2 self permanent
+01:00:5e:00:00:01 dev Vrf_T2 self permanent
+33:33:00:00:00:01 dev br4002 self permanent
+01:00:5e:00:00:6a dev br4002 self permanent
+33:33:00:00:00:6a dev br4002 self permanent
+01:00:5e:00:00:01 dev br4002 self permanent
+33:33:ff:04:02:ff dev br4002 self permanent
+02:d0:00:04:02:ff dev br4002 vlan 1 master br4002 permanent
+02:d0:00:04:02:ff dev br4002 master br4002 permanent
+9e:e0:79:9f:28:63 dev vxlan5002 vlan 1 extern_learn master br4002 
+9e:e0:79:9f:28:63 dev vxlan5002 extern_learn master br4002 
+62:12:80:09:cd:49 dev vxlan5002 vlan 1 extern_learn master br4002 
+62:12:80:09:cd:49 dev vxlan5002 extern_learn master br4002 
+76:16:df:c1:14:69 dev vxlan5002 vlan 1 extern_learn master br4002 
+76:16:df:c1:14:69 dev vxlan5002 extern_learn master br4002 
+4e:42:0f:8f:a4:e7 dev vxlan5002 vlan 1 extern_learn master br4002 
+4e:42:0f:8f:a4:e7 dev vxlan5002 extern_learn master br4002 
+02:d0:00:03:02:ff dev vxlan5002 vlan 1 extern_learn master br4002 
+02:d0:00:03:02:ff dev vxlan5002 extern_learn master br4002 
+02:d0:00:01:02:ff dev vxlan5002 vlan 1 extern_learn master br4002 
+02:d0:00:01:02:ff dev vxlan5002 extern_learn master br4002 
+02:d0:00:02:02:ff dev vxlan5002 vlan 1 extern_learn master br4002 
+02:d0:00:02:02:ff dev vxlan5002 extern_learn master br4002 
+9a:c2:f9:00:f6:dc dev vxlan5002 vlan 1 master br4002 permanent
+9a:c2:f9:00:f6:dc dev vxlan5002 master br4002 permanent
+9e:e0:79:9f:28:63 dev vxlan5002 dst 10.255.0.15 self extern_learn 
+62:12:80:09:cd:49 dev vxlan5002 dst 10.255.0.18 self extern_learn 
+76:16:df:c1:14:69 dev vxlan5002 dst 10.255.0.17 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan5002 dst 10.255.0.16 self extern_learn 
+02:d0:00:03:02:ff dev vxlan5002 dst 10.255.0.13 self extern_learn 
+02:d0:00:01:02:ff dev vxlan5002 dst 10.255.0.11 self extern_learn 
+02:d0:00:02:02:ff dev vxlan5002 dst 10.255.0.12 self extern_learn 
+33:33:00:00:00:01 dev br102 self permanent
+01:00:5e:00:00:6a dev br102 self permanent
+33:33:00:00:00:6a dev br102 self permanent
+01:00:5e:00:00:01 dev br102 self permanent
+33:33:ff:04:02:01 dev br102 self permanent
+02:d0:00:04:02:01 dev br102 vlan 1 master br102 permanent
+02:d0:00:04:02:01 dev br102 master br102 permanent
+02:bb:00:00:5c:01 dev vxlan1002 vlan 1 extern_learn master br102 
+02:bb:00:00:52:01 dev vxlan1002 vlan 1 extern_learn master br102 
+02:bb:00:00:42:01 dev vxlan1002 vlan 1 extern_learn master br102 
+02:bb:00:00:3c:01 dev vxlan1002 vlan 1 extern_learn master br102 
+02:bb:00:00:01:01 dev vxlan1002 vlan 1 extern_learn master br102 
+02:d0:10:05:02:01 dev vxlan1002 vlan 1 extern_learn master br102 
+02:d0:10:05:02:01 dev vxlan1002 extern_learn master br102 
+9e:e0:79:9f:28:63 dev vxlan1002 vlan 1 extern_learn master br102 
+9e:e0:79:9f:28:63 dev vxlan1002 extern_learn master br102 
+02:d0:10:08:02:01 dev vxlan1002 vlan 1 extern_learn master br102 
+02:d0:10:08:02:01 dev vxlan1002 extern_learn master br102 
+62:12:80:09:cd:49 dev vxlan1002 vlan 1 extern_learn master br102 
+62:12:80:09:cd:49 dev vxlan1002 extern_learn master br102 
+76:16:df:c1:14:69 dev vxlan1002 vlan 1 extern_learn master br102 
+76:16:df:c1:14:69 dev vxlan1002 extern_learn master br102 
+02:d0:10:07:02:01 dev vxlan1002 vlan 1 extern_learn master br102 
+02:d0:10:07:02:01 dev vxlan1002 extern_learn master br102 
+4e:42:0f:8f:a4:e7 dev vxlan1002 vlan 1 extern_learn master br102 
+4e:42:0f:8f:a4:e7 dev vxlan1002 extern_learn master br102 
+02:d0:10:06:02:01 dev vxlan1002 vlan 1 extern_learn master br102 
+02:d0:10:06:02:01 dev vxlan1002 extern_learn master br102 
+02:d0:00:03:02:01 dev vxlan1002 vlan 1 extern_learn master br102 
+02:d0:00:03:02:01 dev vxlan1002 extern_learn master br102 
+02:d0:10:03:02:01 dev vxlan1002 vlan 1 extern_learn master br102 
+02:d0:10:03:02:01 dev vxlan1002 extern_learn master br102 
+02:d0:00:01:02:01 dev vxlan1002 vlan 1 extern_learn master br102 
+02:d0:00:01:02:01 dev vxlan1002 extern_learn master br102 
+02:d0:10:01:02:01 dev vxlan1002 vlan 1 extern_learn master br102 
+02:d0:10:01:02:01 dev vxlan1002 extern_learn master br102 
+02:d0:10:02:02:01 dev vxlan1002 vlan 1 extern_learn master br102 
+02:d0:10:02:02:01 dev vxlan1002 extern_learn master br102 
+36:f7:f4:aa:92:59 dev vxlan1002 vlan 1 master br102 permanent
+36:f7:f4:aa:92:59 dev vxlan1002 master br102 permanent
+02:bb:00:00:5c:01 dev vxlan1002 dst 10.255.0.12 self extern_learn 
+02:bb:00:00:52:01 dev vxlan1002 dst 10.255.0.13 self extern_learn 
+02:bb:00:00:42:01 dev vxlan1002 dst 10.255.0.11 self extern_learn 
+02:bb:00:00:3c:01 dev vxlan1002 dst 10.255.0.12 self extern_learn 
+02:bb:00:00:01:01 dev vxlan1002 dst 10.255.0.12 self extern_learn 
+02:d0:10:05:02:01 dev vxlan1002 dst 10.255.0.15 self extern_learn 
+9e:e0:79:9f:28:63 dev vxlan1002 dst 10.255.0.15 self extern_learn 
+02:d0:10:08:02:01 dev vxlan1002 dst 10.255.0.18 self extern_learn 
+62:12:80:09:cd:49 dev vxlan1002 dst 10.255.0.18 self extern_learn 
+76:16:df:c1:14:69 dev vxlan1002 dst 10.255.0.17 self extern_learn 
+02:d0:10:07:02:01 dev vxlan1002 dst 10.255.0.17 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan1002 dst 10.255.0.16 self extern_learn 
+02:d0:10:06:02:01 dev vxlan1002 dst 10.255.0.16 self extern_learn 
+02:d0:00:03:02:01 dev vxlan1002 dst 10.255.0.13 self extern_learn 
+02:d0:10:03:02:01 dev vxlan1002 dst 10.255.0.13 self extern_learn 
+02:d0:00:01:02:01 dev vxlan1002 dst 10.255.0.11 self extern_learn 
+02:d0:10:01:02:01 dev vxlan1002 dst 10.255.0.11 self extern_learn 
+02:d0:10:02:02:01 dev vxlan1002 dst 10.255.0.12 self extern_learn 
+00:00:00:00:00:00 dev vxlan1002 dst 10.255.0.12 self permanent
+00:00:00:00:00:00 dev vxlan1002 dst 10.255.0.11 self permanent
+00:00:00:00:00:00 dev vxlan1002 dst 10.255.0.13 self permanent
+00:00:00:00:00:00 dev vxlan1002 dst 10.255.0.16 self permanent
+00:00:00:00:00:00 dev vxlan1002 dst 10.255.0.17 self permanent
+00:00:00:00:00:00 dev vxlan1002 dst 10.255.0.18 self permanent
+00:00:00:00:00:00 dev vxlan1002 dst 10.255.0.15 self permanent
+02:d0:10:04:02:01 dev eth5.102 master br102 
+aa:c1:ab:f2:87:aa dev eth5.102 vlan 1 master br102 permanent
+aa:c1:ab:f2:87:aa dev eth5.102 master br102 permanent
+33:33:00:00:00:01 dev eth5.102 self permanent
+01:00:5e:00:00:01 dev eth5.102 self permanent
+33:33:ff:f2:87:aa dev eth5.102 self permanent
+33:33:00:00:00:01 dev Vrf_T3 self permanent
+01:00:5e:00:00:01 dev Vrf_T3 self permanent
+33:33:00:00:00:01 dev br4003 self permanent
+01:00:5e:00:00:6a dev br4003 self permanent
+33:33:00:00:00:6a dev br4003 self permanent
+01:00:5e:00:00:01 dev br4003 self permanent
+33:33:ff:04:03:ff dev br4003 self permanent
+02:d0:00:04:03:ff dev br4003 vlan 1 master br4003 permanent
+02:d0:00:04:03:ff dev br4003 master br4003 permanent
+9e:e0:79:9f:28:63 dev vxlan5003 vlan 1 extern_learn master br4003 
+9e:e0:79:9f:28:63 dev vxlan5003 extern_learn master br4003 
+62:12:80:09:cd:49 dev vxlan5003 vlan 1 extern_learn master br4003 
+62:12:80:09:cd:49 dev vxlan5003 extern_learn master br4003 
+76:16:df:c1:14:69 dev vxlan5003 vlan 1 extern_learn master br4003 
+76:16:df:c1:14:69 dev vxlan5003 extern_learn master br4003 
+4e:42:0f:8f:a4:e7 dev vxlan5003 vlan 1 extern_learn master br4003 
+4e:42:0f:8f:a4:e7 dev vxlan5003 extern_learn master br4003 
+02:d0:00:03:03:ff dev vxlan5003 vlan 1 extern_learn master br4003 
+02:d0:00:03:03:ff dev vxlan5003 extern_learn master br4003 
+02:d0:00:01:03:ff dev vxlan5003 vlan 1 extern_learn master br4003 
+02:d0:00:01:03:ff dev vxlan5003 extern_learn master br4003 
+02:d0:00:02:03:ff dev vxlan5003 vlan 1 extern_learn master br4003 
+02:d0:00:02:03:ff dev vxlan5003 extern_learn master br4003 
+32:8f:84:6f:0f:8f dev vxlan5003 vlan 1 master br4003 permanent
+32:8f:84:6f:0f:8f dev vxlan5003 master br4003 permanent
+9e:e0:79:9f:28:63 dev vxlan5003 dst 10.255.0.15 self extern_learn 
+62:12:80:09:cd:49 dev vxlan5003 dst 10.255.0.18 self extern_learn 
+76:16:df:c1:14:69 dev vxlan5003 dst 10.255.0.17 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan5003 dst 10.255.0.16 self extern_learn 
+02:d0:00:03:03:ff dev vxlan5003 dst 10.255.0.13 self extern_learn 
+02:d0:00:01:03:ff dev vxlan5003 dst 10.255.0.11 self extern_learn 
+02:d0:00:02:03:ff dev vxlan5003 dst 10.255.0.12 self extern_learn 
+33:33:00:00:00:01 dev br103 self permanent
+01:00:5e:00:00:6a dev br103 self permanent
+33:33:00:00:00:6a dev br103 self permanent
+01:00:5e:00:00:01 dev br103 self permanent
+33:33:ff:04:03:01 dev br103 self permanent
+02:d0:00:04:03:01 dev br103 vlan 1 master br103 permanent
+02:d0:00:04:03:01 dev br103 master br103 permanent
+02:bb:00:00:3a:01 dev vxlan1003 vlan 1 extern_learn master br103 
+02:bb:00:00:0f:01 dev vxlan1003 vlan 1 extern_learn master br103 
+02:bb:00:00:07:01 dev vxlan1003 vlan 1 extern_learn master br103 
+02:d0:10:05:03:01 dev vxlan1003 vlan 1 extern_learn master br103 
+02:d0:10:05:03:01 dev vxlan1003 extern_learn master br103 
+9e:e0:79:9f:28:63 dev vxlan1003 vlan 1 extern_learn master br103 
+9e:e0:79:9f:28:63 dev vxlan1003 extern_learn master br103 
+02:d0:10:08:03:01 dev vxlan1003 vlan 1 extern_learn master br103 
+02:d0:10:08:03:01 dev vxlan1003 extern_learn master br103 
+62:12:80:09:cd:49 dev vxlan1003 vlan 1 extern_learn master br103 
+62:12:80:09:cd:49 dev vxlan1003 extern_learn master br103 
+76:16:df:c1:14:69 dev vxlan1003 vlan 1 extern_learn master br103 
+76:16:df:c1:14:69 dev vxlan1003 extern_learn master br103 
+02:d0:10:07:03:01 dev vxlan1003 vlan 1 extern_learn master br103 
+02:d0:10:07:03:01 dev vxlan1003 extern_learn master br103 
+4e:42:0f:8f:a4:e7 dev vxlan1003 vlan 1 extern_learn master br103 
+4e:42:0f:8f:a4:e7 dev vxlan1003 extern_learn master br103 
+02:d0:10:06:03:01 dev vxlan1003 vlan 1 extern_learn master br103 
+02:d0:10:06:03:01 dev vxlan1003 extern_learn master br103 
+02:d0:00:03:03:01 dev vxlan1003 vlan 1 extern_learn master br103 
+02:d0:00:03:03:01 dev vxlan1003 extern_learn master br103 
+02:d0:10:03:03:01 dev vxlan1003 vlan 1 extern_learn master br103 
+02:d0:10:03:03:01 dev vxlan1003 extern_learn master br103 
+02:d0:00:01:03:01 dev vxlan1003 vlan 1 extern_learn master br103 
+02:d0:00:01:03:01 dev vxlan1003 extern_learn master br103 
+02:d0:10:01:03:01 dev vxlan1003 vlan 1 extern_learn master br103 
+02:d0:10:01:03:01 dev vxlan1003 extern_learn master br103 
+02:d0:10:02:03:01 dev vxlan1003 vlan 1 extern_learn master br103 
+02:d0:10:02:03:01 dev vxlan1003 extern_learn master br103 
+5a:dd:f5:be:f9:c1 dev vxlan1003 vlan 1 master br103 permanent
+5a:dd:f5:be:f9:c1 dev vxlan1003 master br103 permanent
+02:bb:00:00:3a:01 dev vxlan1003 dst 10.255.0.11 self extern_learn 
+02:bb:00:00:0f:01 dev vxlan1003 dst 10.255.0.12 self extern_learn 
+02:bb:00:00:07:01 dev vxlan1003 dst 10.255.0.12 self extern_learn 
+02:d0:10:05:03:01 dev vxlan1003 dst 10.255.0.15 self extern_learn 
+9e:e0:79:9f:28:63 dev vxlan1003 dst 10.255.0.15 self extern_learn 
+02:d0:10:08:03:01 dev vxlan1003 dst 10.255.0.18 self extern_learn 
+62:12:80:09:cd:49 dev vxlan1003 dst 10.255.0.18 self extern_learn 
+76:16:df:c1:14:69 dev vxlan1003 dst 10.255.0.17 self extern_learn 
+02:d0:10:07:03:01 dev vxlan1003 dst 10.255.0.17 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan1003 dst 10.255.0.16 self extern_learn 
+02:d0:10:06:03:01 dev vxlan1003 dst 10.255.0.16 self extern_learn 
+02:d0:00:03:03:01 dev vxlan1003 dst 10.255.0.13 self extern_learn 
+02:d0:10:03:03:01 dev vxlan1003 dst 10.255.0.13 self extern_learn 
+02:d0:00:01:03:01 dev vxlan1003 dst 10.255.0.11 self extern_learn 
+02:d0:10:01:03:01 dev vxlan1003 dst 10.255.0.11 self extern_learn 
+02:d0:10:02:03:01 dev vxlan1003 dst 10.255.0.12 self extern_learn 
+00:00:00:00:00:00 dev vxlan1003 dst 10.255.0.12 self permanent
+00:00:00:00:00:00 dev vxlan1003 dst 10.255.0.11 self permanent
+00:00:00:00:00:00 dev vxlan1003 dst 10.255.0.13 self permanent
+00:00:00:00:00:00 dev vxlan1003 dst 10.255.0.16 self permanent
+00:00:00:00:00:00 dev vxlan1003 dst 10.255.0.17 self permanent
+00:00:00:00:00:00 dev vxlan1003 dst 10.255.0.18 self permanent
+00:00:00:00:00:00 dev vxlan1003 dst 10.255.0.15 self permanent
+02:d0:10:04:03:01 dev eth5.103 master br103 
+aa:c1:ab:f2:87:aa dev eth5.103 vlan 1 master br103 permanent
+aa:c1:ab:f2:87:aa dev eth5.103 master br103 permanent
+33:33:00:00:00:01 dev eth5.103 self permanent
+01:00:5e:00:00:01 dev eth5.103 self permanent
+33:33:ff:f2:87:aa dev eth5.103 self permanent
+33:33:00:00:00:01 dev Vrf_T4 self permanent
+01:00:5e:00:00:01 dev Vrf_T4 self permanent
+33:33:00:00:00:01 dev br4004 self permanent
+01:00:5e:00:00:6a dev br4004 self permanent
+33:33:00:00:00:6a dev br4004 self permanent
+01:00:5e:00:00:01 dev br4004 self permanent
+33:33:ff:04:04:ff dev br4004 self permanent
+02:d0:00:04:04:ff dev br4004 vlan 1 master br4004 permanent
+02:d0:00:04:04:ff dev br4004 master br4004 permanent
+9e:e0:79:9f:28:63 dev vxlan5004 vlan 1 extern_learn master br4004 
+9e:e0:79:9f:28:63 dev vxlan5004 extern_learn master br4004 
+62:12:80:09:cd:49 dev vxlan5004 vlan 1 extern_learn master br4004 
+62:12:80:09:cd:49 dev vxlan5004 extern_learn master br4004 
+76:16:df:c1:14:69 dev vxlan5004 vlan 1 extern_learn master br4004 
+76:16:df:c1:14:69 dev vxlan5004 extern_learn master br4004 
+4e:42:0f:8f:a4:e7 dev vxlan5004 vlan 1 extern_learn master br4004 
+4e:42:0f:8f:a4:e7 dev vxlan5004 extern_learn master br4004 
+02:d0:00:03:04:ff dev vxlan5004 vlan 1 extern_learn master br4004 
+02:d0:00:03:04:ff dev vxlan5004 extern_learn master br4004 
+02:d0:00:01:04:ff dev vxlan5004 vlan 1 extern_learn master br4004 
+02:d0:00:01:04:ff dev vxlan5004 extern_learn master br4004 
+02:d0:00:02:04:ff dev vxlan5004 vlan 1 extern_learn master br4004 
+02:d0:00:02:04:ff dev vxlan5004 extern_learn master br4004 
+aa:e4:f4:fa:4d:85 dev vxlan5004 vlan 1 master br4004 permanent
+aa:e4:f4:fa:4d:85 dev vxlan5004 master br4004 permanent
+9e:e0:79:9f:28:63 dev vxlan5004 dst 10.255.0.15 self extern_learn 
+62:12:80:09:cd:49 dev vxlan5004 dst 10.255.0.18 self extern_learn 
+76:16:df:c1:14:69 dev vxlan5004 dst 10.255.0.17 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan5004 dst 10.255.0.16 self extern_learn 
+02:d0:00:03:04:ff dev vxlan5004 dst 10.255.0.13 self extern_learn 
+02:d0:00:01:04:ff dev vxlan5004 dst 10.255.0.11 self extern_learn 
+02:d0:00:02:04:ff dev vxlan5004 dst 10.255.0.12 self extern_learn 
+33:33:00:00:00:01 dev br104 self permanent
+01:00:5e:00:00:6a dev br104 self permanent
+33:33:00:00:00:6a dev br104 self permanent
+01:00:5e:00:00:01 dev br104 self permanent
+33:33:ff:04:04:01 dev br104 self permanent
+02:d0:00:04:04:01 dev br104 vlan 1 master br104 permanent
+02:d0:00:04:04:01 dev br104 master br104 permanent
+02:bb:00:00:61:01 dev vxlan1004 vlan 1 extern_learn master br104 
+02:bb:00:00:5d:01 dev vxlan1004 vlan 1 extern_learn master br104 
+02:bb:00:00:13:01 dev vxlan1004 vlan 1 extern_learn master br104 
+02:d0:10:05:04:01 dev vxlan1004 vlan 1 extern_learn master br104 
+02:d0:10:05:04:01 dev vxlan1004 extern_learn master br104 
+9e:e0:79:9f:28:63 dev vxlan1004 vlan 1 extern_learn master br104 
+9e:e0:79:9f:28:63 dev vxlan1004 extern_learn master br104 
+02:d0:10:08:04:01 dev vxlan1004 vlan 1 extern_learn master br104 
+02:d0:10:08:04:01 dev vxlan1004 extern_learn master br104 
+62:12:80:09:cd:49 dev vxlan1004 vlan 1 extern_learn master br104 
+62:12:80:09:cd:49 dev vxlan1004 extern_learn master br104 
+76:16:df:c1:14:69 dev vxlan1004 vlan 1 extern_learn master br104 
+76:16:df:c1:14:69 dev vxlan1004 extern_learn master br104 
+02:d0:10:07:04:01 dev vxlan1004 vlan 1 extern_learn master br104 
+02:d0:10:07:04:01 dev vxlan1004 extern_learn master br104 
+4e:42:0f:8f:a4:e7 dev vxlan1004 vlan 1 extern_learn master br104 
+4e:42:0f:8f:a4:e7 dev vxlan1004 extern_learn master br104 
+02:d0:10:06:04:01 dev vxlan1004 vlan 1 extern_learn master br104 
+02:d0:10:06:04:01 dev vxlan1004 extern_learn master br104 
+02:d0:00:03:04:01 dev vxlan1004 vlan 1 extern_learn master br104 
+02:d0:00:03:04:01 dev vxlan1004 extern_learn master br104 
+02:d0:10:03:04:01 dev vxlan1004 vlan 1 extern_learn master br104 
+02:d0:10:03:04:01 dev vxlan1004 extern_learn master br104 
+02:d0:00:01:04:01 dev vxlan1004 vlan 1 extern_learn master br104 
+02:d0:00:01:04:01 dev vxlan1004 extern_learn master br104 
+02:d0:10:01:04:01 dev vxlan1004 vlan 1 extern_learn master br104 
+02:d0:10:01:04:01 dev vxlan1004 extern_learn master br104 
+02:d0:10:02:04:01 dev vxlan1004 vlan 1 extern_learn master br104 
+02:d0:10:02:04:01 dev vxlan1004 extern_learn master br104 
+ca:06:4f:5f:1c:3a dev vxlan1004 vlan 1 master br104 permanent
+ca:06:4f:5f:1c:3a dev vxlan1004 master br104 permanent
+02:bb:00:00:61:01 dev vxlan1004 dst 10.255.0.12 self extern_learn 
+02:bb:00:00:5d:01 dev vxlan1004 dst 10.255.0.13 self extern_learn 
+02:bb:00:00:13:01 dev vxlan1004 dst 10.255.0.12 self extern_learn 
+02:d0:10:05:04:01 dev vxlan1004 dst 10.255.0.15 self extern_learn 
+9e:e0:79:9f:28:63 dev vxlan1004 dst 10.255.0.15 self extern_learn 
+02:d0:10:08:04:01 dev vxlan1004 dst 10.255.0.18 self extern_learn 
+62:12:80:09:cd:49 dev vxlan1004 dst 10.255.0.18 self extern_learn 
+76:16:df:c1:14:69 dev vxlan1004 dst 10.255.0.17 self extern_learn 
+02:d0:10:07:04:01 dev vxlan1004 dst 10.255.0.17 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan1004 dst 10.255.0.16 self extern_learn 
+02:d0:10:06:04:01 dev vxlan1004 dst 10.255.0.16 self extern_learn 
+02:d0:00:03:04:01 dev vxlan1004 dst 10.255.0.13 self extern_learn 
+02:d0:10:03:04:01 dev vxlan1004 dst 10.255.0.13 self extern_learn 
+02:d0:00:01:04:01 dev vxlan1004 dst 10.255.0.11 self extern_learn 
+02:d0:10:01:04:01 dev vxlan1004 dst 10.255.0.11 self extern_learn 
+02:d0:10:02:04:01 dev vxlan1004 dst 10.255.0.12 self extern_learn 
+00:00:00:00:00:00 dev vxlan1004 dst 10.255.0.12 self permanent
+00:00:00:00:00:00 dev vxlan1004 dst 10.255.0.11 self permanent
+00:00:00:00:00:00 dev vxlan1004 dst 10.255.0.13 self permanent
+00:00:00:00:00:00 dev vxlan1004 dst 10.255.0.16 self permanent
+00:00:00:00:00:00 dev vxlan1004 dst 10.255.0.17 self permanent
+00:00:00:00:00:00 dev vxlan1004 dst 10.255.0.18 self permanent
+00:00:00:00:00:00 dev vxlan1004 dst 10.255.0.15 self permanent
+02:d0:10:04:04:01 dev eth5.104 master br104 
+aa:c1:ab:f2:87:aa dev eth5.104 vlan 1 master br104 permanent
+aa:c1:ab:f2:87:aa dev eth5.104 master br104 permanent
+33:33:00:00:00:01 dev eth5.104 self permanent
+01:00:5e:00:00:01 dev eth5.104 self permanent
+33:33:ff:f2:87:aa dev eth5.104 self permanent
+33:33:00:00:00:01 dev eth1 self permanent
+01:00:5e:00:00:01 dev eth1 self permanent
+33:33:ff:d5:d1:79 dev eth1 self permanent
+33:33:00:00:00:01 dev eth2 self permanent
+01:00:5e:00:00:01 dev eth2 self permanent
+33:33:ff:c0:5b:cc dev eth2 self permanent
+33:33:00:00:00:01 dev eth3 self permanent
+01:00:5e:00:00:01 dev eth3 self permanent
+33:33:ff:9f:9b:f6 dev eth3 self permanent
+33:33:00:00:00:01 dev eth4 self permanent
+01:00:5e:00:00:01 dev eth4 self permanent
+33:33:ff:fe:f8:c6 dev eth4 self permanent
+33:33:00:00:00:01 dev eth5 self permanent
+01:00:5e:00:00:01 dev eth5 self permanent
+33:33:ff:f2:87:aa dev eth5 self permanent
+01:80:c2:00:00:21 dev eth5 self permanent
+
+## bridge -d -s fdb show
+33:33:00:00:00:01 dev eth0 self permanent
+01:00:5e:00:00:01 dev eth0 self permanent
+33:33:00:00:00:01 dev Vrf_T1 self permanent
+01:00:5e:00:00:01 dev Vrf_T1 self permanent
+33:33:00:00:00:01 dev br4001 self permanent
+01:00:5e:00:00:6a dev br4001 self permanent
+33:33:00:00:00:6a dev br4001 self permanent
+01:00:5e:00:00:01 dev br4001 self permanent
+33:33:ff:04:01:ff dev br4001 self permanent
+02:d0:00:04:01:ff dev br4001 vlan 1 used 13128/13128 master br4001 permanent
+02:d0:00:04:01:ff dev br4001 used 13128/13128 master br4001 permanent
+9e:e0:79:9f:28:63 dev vxlan5001 vlan 1 used 13100/13100 extern_learn master br4001 
+9e:e0:79:9f:28:63 dev vxlan5001 used 13100/13100 extern_learn master br4001 
+62:12:80:09:cd:49 dev vxlan5001 vlan 1 used 13101/13101 extern_learn master br4001 
+62:12:80:09:cd:49 dev vxlan5001 used 13101/13101 extern_learn master br4001 
+76:16:df:c1:14:69 dev vxlan5001 vlan 1 used 13101/13101 extern_learn master br4001 
+76:16:df:c1:14:69 dev vxlan5001 used 13101/13101 extern_learn master br4001 
+4e:42:0f:8f:a4:e7 dev vxlan5001 vlan 1 used 13102/13102 extern_learn master br4001 
+4e:42:0f:8f:a4:e7 dev vxlan5001 used 13102/13102 extern_learn master br4001 
+02:d0:00:03:01:ff dev vxlan5001 vlan 1 used 13123/13123 extern_learn master br4001 
+02:d0:00:03:01:ff dev vxlan5001 used 13123/13123 extern_learn master br4001 
+02:d0:00:01:01:ff dev vxlan5001 vlan 1 used 13125/13125 extern_learn master br4001 
+02:d0:00:01:01:ff dev vxlan5001 used 13125/13125 extern_learn master br4001 
+02:d0:00:02:01:ff dev vxlan5001 vlan 1 used 13125/13125 extern_learn master br4001 
+02:d0:00:02:01:ff dev vxlan5001 used 13125/13125 extern_learn master br4001 
+62:65:6b:18:5f:72 dev vxlan5001 vlan 1 used 13128/13128 master br4001 permanent
+62:65:6b:18:5f:72 dev vxlan5001 used 13128/13128 master br4001 permanent
+9e:e0:79:9f:28:63 dev vxlan5001 dst 10.255.0.15 used 13100/13100 self extern_learn 
+62:12:80:09:cd:49 dev vxlan5001 dst 10.255.0.18 used 13101/13101 self extern_learn 
+76:16:df:c1:14:69 dev vxlan5001 dst 10.255.0.17 used 13101/13101 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan5001 dst 10.255.0.16 used 13102/13102 self extern_learn 
+02:d0:00:03:01:ff dev vxlan5001 dst 10.255.0.13 used 13123/13123 self extern_learn 
+02:d0:00:01:01:ff dev vxlan5001 dst 10.255.0.11 used 13125/13125 self extern_learn 
+02:d0:00:02:01:ff dev vxlan5001 dst 10.255.0.12 used 13125/13125 self extern_learn 
+33:33:00:00:00:01 dev br101 self permanent
+01:00:5e:00:00:6a dev br101 self permanent
+33:33:00:00:00:6a dev br101 self permanent
+01:00:5e:00:00:01 dev br101 self permanent
+33:33:ff:04:01:01 dev br101 self permanent
+02:d0:00:04:01:01 dev br101 vlan 1 used 13128/13128 master br101 permanent
+02:d0:00:04:01:01 dev br101 used 13128/13128 master br101 permanent
+02:bb:00:00:63:01 dev vxlan1001 vlan 1 used 113/113 extern_learn master br101 
+02:bb:00:00:4c:01 dev vxlan1001 vlan 1 used 295/295 extern_learn master br101 
+02:bb:00:00:22:01 dev vxlan1001 vlan 1 used 930/930 extern_learn master br101 
+02:d0:10:05:01:01 dev vxlan1001 vlan 1 used 13100/13100 extern_learn master br101 
+02:d0:10:05:01:01 dev vxlan1001 used 13100/13100 extern_learn master br101 
+9e:e0:79:9f:28:63 dev vxlan1001 vlan 1 used 13100/13100 extern_learn master br101 
+9e:e0:79:9f:28:63 dev vxlan1001 used 13100/13100 extern_learn master br101 
+02:d0:10:08:01:01 dev vxlan1001 vlan 1 used 13100/13100 extern_learn master br101 
+02:d0:10:08:01:01 dev vxlan1001 used 13100/13100 extern_learn master br101 
+62:12:80:09:cd:49 dev vxlan1001 vlan 1 used 13101/13101 extern_learn master br101 
+62:12:80:09:cd:49 dev vxlan1001 used 13101/13101 extern_learn master br101 
+76:16:df:c1:14:69 dev vxlan1001 vlan 1 used 13101/13101 extern_learn master br101 
+76:16:df:c1:14:69 dev vxlan1001 used 13101/13101 extern_learn master br101 
+02:d0:10:07:01:01 dev vxlan1001 vlan 1 used 13101/13101 extern_learn master br101 
+02:d0:10:07:01:01 dev vxlan1001 used 13101/13101 extern_learn master br101 
+4e:42:0f:8f:a4:e7 dev vxlan1001 vlan 1 used 13102/13102 extern_learn master br101 
+4e:42:0f:8f:a4:e7 dev vxlan1001 used 13102/13102 extern_learn master br101 
+02:d0:10:06:01:01 dev vxlan1001 vlan 1 used 13102/13102 extern_learn master br101 
+02:d0:10:06:01:01 dev vxlan1001 used 13102/13102 extern_learn master br101 
+02:d0:00:03:01:01 dev vxlan1001 vlan 1 used 13123/13123 extern_learn master br101 
+02:d0:00:03:01:01 dev vxlan1001 used 13123/13123 extern_learn master br101 
+02:d0:10:03:01:01 dev vxlan1001 vlan 1 used 13123/13123 extern_learn master br101 
+02:d0:10:03:01:01 dev vxlan1001 used 13123/13123 extern_learn master br101 
+02:d0:00:01:01:01 dev vxlan1001 vlan 1 used 13125/13125 extern_learn master br101 
+02:d0:00:01:01:01 dev vxlan1001 used 4/13125 extern_learn master br101 
+02:d0:10:01:01:01 dev vxlan1001 vlan 1 used 13125/13125 extern_learn master br101 
+02:d0:10:01:01:01 dev vxlan1001 used 13125/13125 extern_learn master br101 
+02:d0:10:02:01:01 dev vxlan1001 vlan 1 used 13125/13125 extern_learn master br101 
+02:d0:10:02:01:01 dev vxlan1001 used 13125/13125 extern_learn master br101 
+b6:2b:73:5f:47:84 dev vxlan1001 vlan 1 used 13128/13128 master br101 permanent
+b6:2b:73:5f:47:84 dev vxlan1001 used 13128/13128 master br101 permanent
+02:bb:00:00:63:01 dev vxlan1001 dst 10.255.0.11 used 113/113 self extern_learn 
+02:bb:00:00:4c:01 dev vxlan1001 dst 10.255.0.13 used 295/295 self extern_learn 
+02:bb:00:00:22:01 dev vxlan1001 dst 10.255.0.13 used 930/930 self extern_learn 
+02:d0:10:05:01:01 dev vxlan1001 dst 10.255.0.15 used 13100/1472 self extern_learn 
+9e:e0:79:9f:28:63 dev vxlan1001 dst 10.255.0.15 used 13100/13100 self extern_learn 
+02:d0:10:08:01:01 dev vxlan1001 dst 10.255.0.18 used 13100/2467 self extern_learn 
+62:12:80:09:cd:49 dev vxlan1001 dst 10.255.0.18 used 13101/13101 self extern_learn 
+76:16:df:c1:14:69 dev vxlan1001 dst 10.255.0.17 used 13101/13101 self extern_learn 
+02:d0:10:07:01:01 dev vxlan1001 dst 10.255.0.17 used 13101/13101 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan1001 dst 10.255.0.16 used 13102/13102 self extern_learn 
+02:d0:10:06:01:01 dev vxlan1001 dst 10.255.0.16 used 13102/13102 self extern_learn 
+02:d0:00:03:01:01 dev vxlan1001 dst 10.255.0.13 used 13123/13123 self extern_learn 
+02:d0:10:03:01:01 dev vxlan1001 dst 10.255.0.13 used 13123/4117 self extern_learn 
+02:d0:00:01:01:01 dev vxlan1001 dst 10.255.0.11 used 4/13125 self extern_learn 
+02:d0:10:01:01:01 dev vxlan1001 dst 10.255.0.11 used 13125/13125 self extern_learn 
+02:d0:10:02:01:01 dev vxlan1001 dst 10.255.0.12 used 13125/13125 self extern_learn 
+00:00:00:00:00:00 dev vxlan1001 dst 10.255.0.12 used 44/13100 self permanent
+00:00:00:00:00:00 dev vxlan1001 dst 10.255.0.11 used 44/13100 self permanent
+00:00:00:00:00:00 dev vxlan1001 dst 10.255.0.13 used 44/13100 self permanent
+00:00:00:00:00:00 dev vxlan1001 dst 10.255.0.16 used 44/13100 self permanent
+00:00:00:00:00:00 dev vxlan1001 dst 10.255.0.17 used 44/13100 self permanent
+00:00:00:00:00:00 dev vxlan1001 dst 10.255.0.18 used 44/13100 self permanent
+00:00:00:00:00:00 dev vxlan1001 dst 10.255.0.15 used 44/13100 self permanent
+02:d0:10:04:01:01 dev eth5.101 used 4/4 master br101 
+aa:c1:ab:f2:87:aa dev eth5.101 vlan 1 used 13128/13128 master br101 permanent
+aa:c1:ab:f2:87:aa dev eth5.101 used 13128/13128 master br101 permanent
+33:33:00:00:00:01 dev eth5.101 self permanent
+01:00:5e:00:00:01 dev eth5.101 self permanent
+33:33:ff:f2:87:aa dev eth5.101 self permanent
+33:33:00:00:00:01 dev Vrf_T2 self permanent
+01:00:5e:00:00:01 dev Vrf_T2 self permanent
+33:33:00:00:00:01 dev br4002 self permanent
+01:00:5e:00:00:6a dev br4002 self permanent
+33:33:00:00:00:6a dev br4002 self permanent
+01:00:5e:00:00:01 dev br4002 self permanent
+33:33:ff:04:02:ff dev br4002 self permanent
+02:d0:00:04:02:ff dev br4002 vlan 1 used 13128/13128 master br4002 permanent
+02:d0:00:04:02:ff dev br4002 used 13128/13128 master br4002 permanent
+9e:e0:79:9f:28:63 dev vxlan5002 vlan 1 used 13100/13100 extern_learn master br4002 
+9e:e0:79:9f:28:63 dev vxlan5002 used 13100/13100 extern_learn master br4002 
+62:12:80:09:cd:49 dev vxlan5002 vlan 1 used 13101/13101 extern_learn master br4002 
+62:12:80:09:cd:49 dev vxlan5002 used 13101/13101 extern_learn master br4002 
+76:16:df:c1:14:69 dev vxlan5002 vlan 1 used 13101/13101 extern_learn master br4002 
+76:16:df:c1:14:69 dev vxlan5002 used 13101/13101 extern_learn master br4002 
+4e:42:0f:8f:a4:e7 dev vxlan5002 vlan 1 used 13102/13102 extern_learn master br4002 
+4e:42:0f:8f:a4:e7 dev vxlan5002 used 13102/13102 extern_learn master br4002 
+02:d0:00:03:02:ff dev vxlan5002 vlan 1 used 13123/13123 extern_learn master br4002 
+02:d0:00:03:02:ff dev vxlan5002 used 13123/13123 extern_learn master br4002 
+02:d0:00:01:02:ff dev vxlan5002 vlan 1 used 13125/13125 extern_learn master br4002 
+02:d0:00:01:02:ff dev vxlan5002 used 13125/13125 extern_learn master br4002 
+02:d0:00:02:02:ff dev vxlan5002 vlan 1 used 13125/13125 extern_learn master br4002 
+02:d0:00:02:02:ff dev vxlan5002 used 13125/13125 extern_learn master br4002 
+9a:c2:f9:00:f6:dc dev vxlan5002 vlan 1 used 13127/13127 master br4002 permanent
+9a:c2:f9:00:f6:dc dev vxlan5002 used 13127/13127 master br4002 permanent
+9e:e0:79:9f:28:63 dev vxlan5002 dst 10.255.0.15 used 13100/13100 self extern_learn 
+62:12:80:09:cd:49 dev vxlan5002 dst 10.255.0.18 used 13101/13101 self extern_learn 
+76:16:df:c1:14:69 dev vxlan5002 dst 10.255.0.17 used 13101/13101 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan5002 dst 10.255.0.16 used 13102/13102 self extern_learn 
+02:d0:00:03:02:ff dev vxlan5002 dst 10.255.0.13 used 13123/13123 self extern_learn 
+02:d0:00:01:02:ff dev vxlan5002 dst 10.255.0.11 used 13125/13125 self extern_learn 
+02:d0:00:02:02:ff dev vxlan5002 dst 10.255.0.12 used 13125/13125 self extern_learn 
+33:33:00:00:00:01 dev br102 self permanent
+01:00:5e:00:00:6a dev br102 self permanent
+33:33:00:00:00:6a dev br102 self permanent
+01:00:5e:00:00:01 dev br102 self permanent
+33:33:ff:04:02:01 dev br102 self permanent
+02:d0:00:04:02:01 dev br102 vlan 1 used 13127/13127 master br102 permanent
+02:d0:00:04:02:01 dev br102 used 13127/13127 master br102 permanent
+02:bb:00:00:5c:01 dev vxlan1002 vlan 1 used 256/256 extern_learn master br102 
+02:bb:00:00:52:01 dev vxlan1002 vlan 1 used 331/331 extern_learn master br102 
+02:bb:00:00:42:01 dev vxlan1002 vlan 1 used 539/539 extern_learn master br102 
+02:bb:00:00:3c:01 dev vxlan1002 vlan 1 used 576/576 extern_learn master br102 
+02:bb:00:00:01:01 dev vxlan1002 vlan 1 used 1238/1238 extern_learn master br102 
+02:d0:10:05:02:01 dev vxlan1002 vlan 1 used 13100/13100 extern_learn master br102 
+02:d0:10:05:02:01 dev vxlan1002 used 13100/13100 extern_learn master br102 
+9e:e0:79:9f:28:63 dev vxlan1002 vlan 1 used 13100/13100 extern_learn master br102 
+9e:e0:79:9f:28:63 dev vxlan1002 used 13100/13100 extern_learn master br102 
+02:d0:10:08:02:01 dev vxlan1002 vlan 1 used 13101/13101 extern_learn master br102 
+02:d0:10:08:02:01 dev vxlan1002 used 13101/13101 extern_learn master br102 
+62:12:80:09:cd:49 dev vxlan1002 vlan 1 used 13101/13101 extern_learn master br102 
+62:12:80:09:cd:49 dev vxlan1002 used 13101/13101 extern_learn master br102 
+76:16:df:c1:14:69 dev vxlan1002 vlan 1 used 13101/13101 extern_learn master br102 
+76:16:df:c1:14:69 dev vxlan1002 used 13101/13101 extern_learn master br102 
+02:d0:10:07:02:01 dev vxlan1002 vlan 1 used 13101/13101 extern_learn master br102 
+02:d0:10:07:02:01 dev vxlan1002 used 13101/13101 extern_learn master br102 
+4e:42:0f:8f:a4:e7 dev vxlan1002 vlan 1 used 13102/13102 extern_learn master br102 
+4e:42:0f:8f:a4:e7 dev vxlan1002 used 13102/13102 extern_learn master br102 
+02:d0:10:06:02:01 dev vxlan1002 vlan 1 used 13102/13102 extern_learn master br102 
+02:d0:10:06:02:01 dev vxlan1002 used 13102/13102 extern_learn master br102 
+02:d0:00:03:02:01 dev vxlan1002 vlan 1 used 13123/13123 extern_learn master br102 
+02:d0:00:03:02:01 dev vxlan1002 used 13123/13123 extern_learn master br102 
+02:d0:10:03:02:01 dev vxlan1002 vlan 1 used 13123/13123 extern_learn master br102 
+02:d0:10:03:02:01 dev vxlan1002 used 13123/13123 extern_learn master br102 
+02:d0:00:01:02:01 dev vxlan1002 vlan 1 used 13125/13125 extern_learn master br102 
+02:d0:00:01:02:01 dev vxlan1002 used 4/13125 extern_learn master br102 
+02:d0:10:01:02:01 dev vxlan1002 vlan 1 used 13125/13125 extern_learn master br102 
+02:d0:10:01:02:01 dev vxlan1002 used 13125/13125 extern_learn master br102 
+02:d0:10:02:02:01 dev vxlan1002 vlan 1 used 13125/13125 extern_learn master br102 
+02:d0:10:02:02:01 dev vxlan1002 used 13125/13125 extern_learn master br102 
+36:f7:f4:aa:92:59 dev vxlan1002 vlan 1 used 13127/13127 master br102 permanent
+36:f7:f4:aa:92:59 dev vxlan1002 used 13127/13127 master br102 permanent
+02:bb:00:00:5c:01 dev vxlan1002 dst 10.255.0.12 used 256/256 self extern_learn 
+02:bb:00:00:52:01 dev vxlan1002 dst 10.255.0.13 used 331/331 self extern_learn 
+02:bb:00:00:42:01 dev vxlan1002 dst 10.255.0.11 used 539/539 self extern_learn 
+02:bb:00:00:3c:01 dev vxlan1002 dst 10.255.0.12 used 606/576 self extern_learn 
+02:bb:00:00:01:01 dev vxlan1002 dst 10.255.0.12 used 1238/1238 self extern_learn 
+02:d0:10:05:02:01 dev vxlan1002 dst 10.255.0.15 used 13100/13100 self extern_learn 
+9e:e0:79:9f:28:63 dev vxlan1002 dst 10.255.0.15 used 13100/13100 self extern_learn 
+02:d0:10:08:02:01 dev vxlan1002 dst 10.255.0.18 used 13101/13101 self extern_learn 
+62:12:80:09:cd:49 dev vxlan1002 dst 10.255.0.18 used 13101/13101 self extern_learn 
+76:16:df:c1:14:69 dev vxlan1002 dst 10.255.0.17 used 13101/13101 self extern_learn 
+02:d0:10:07:02:01 dev vxlan1002 dst 10.255.0.17 used 13101/13101 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan1002 dst 10.255.0.16 used 13102/13102 self extern_learn 
+02:d0:10:06:02:01 dev vxlan1002 dst 10.255.0.16 used 13102/13102 self extern_learn 
+02:d0:00:03:02:01 dev vxlan1002 dst 10.255.0.13 used 13123/13123 self extern_learn 
+02:d0:10:03:02:01 dev vxlan1002 dst 10.255.0.13 used 13123/13123 self extern_learn 
+02:d0:00:01:02:01 dev vxlan1002 dst 10.255.0.11 used 4/13125 self extern_learn 
+02:d0:10:01:02:01 dev vxlan1002 dst 10.255.0.11 used 13125/13125 self extern_learn 
+02:d0:10:02:02:01 dev vxlan1002 dst 10.255.0.12 used 13125/13125 self extern_learn 
+00:00:00:00:00:00 dev vxlan1002 dst 10.255.0.12 used 25/13100 self permanent
+00:00:00:00:00:00 dev vxlan1002 dst 10.255.0.11 used 25/13100 self permanent
+00:00:00:00:00:00 dev vxlan1002 dst 10.255.0.13 used 25/13100 self permanent
+00:00:00:00:00:00 dev vxlan1002 dst 10.255.0.16 used 25/13100 self permanent
+00:00:00:00:00:00 dev vxlan1002 dst 10.255.0.17 used 25/13100 self permanent
+00:00:00:00:00:00 dev vxlan1002 dst 10.255.0.18 used 25/13100 self permanent
+00:00:00:00:00:00 dev vxlan1002 dst 10.255.0.15 used 25/13100 self permanent
+02:d0:10:04:02:01 dev eth5.102 used 4/4 master br102 
+aa:c1:ab:f2:87:aa dev eth5.102 vlan 1 used 13127/13127 master br102 permanent
+aa:c1:ab:f2:87:aa dev eth5.102 used 13127/13127 master br102 permanent
+33:33:00:00:00:01 dev eth5.102 self permanent
+01:00:5e:00:00:01 dev eth5.102 self permanent
+33:33:ff:f2:87:aa dev eth5.102 self permanent
+33:33:00:00:00:01 dev Vrf_T3 self permanent
+01:00:5e:00:00:01 dev Vrf_T3 self permanent
+33:33:00:00:00:01 dev br4003 self permanent
+01:00:5e:00:00:6a dev br4003 self permanent
+33:33:00:00:00:6a dev br4003 self permanent
+01:00:5e:00:00:01 dev br4003 self permanent
+33:33:ff:04:03:ff dev br4003 self permanent
+02:d0:00:04:03:ff dev br4003 vlan 1 used 13127/13127 master br4003 permanent
+02:d0:00:04:03:ff dev br4003 used 13127/13127 master br4003 permanent
+9e:e0:79:9f:28:63 dev vxlan5003 vlan 1 used 13100/13100 extern_learn master br4003 
+9e:e0:79:9f:28:63 dev vxlan5003 used 13100/13100 extern_learn master br4003 
+62:12:80:09:cd:49 dev vxlan5003 vlan 1 used 13101/13101 extern_learn master br4003 
+62:12:80:09:cd:49 dev vxlan5003 used 13101/13101 extern_learn master br4003 
+76:16:df:c1:14:69 dev vxlan5003 vlan 1 used 13101/13101 extern_learn master br4003 
+76:16:df:c1:14:69 dev vxlan5003 used 13101/13101 extern_learn master br4003 
+4e:42:0f:8f:a4:e7 dev vxlan5003 vlan 1 used 13102/13102 extern_learn master br4003 
+4e:42:0f:8f:a4:e7 dev vxlan5003 used 13102/13102 extern_learn master br4003 
+02:d0:00:03:03:ff dev vxlan5003 vlan 1 used 13123/13123 extern_learn master br4003 
+02:d0:00:03:03:ff dev vxlan5003 used 13123/13123 extern_learn master br4003 
+02:d0:00:01:03:ff dev vxlan5003 vlan 1 used 13125/13125 extern_learn master br4003 
+02:d0:00:01:03:ff dev vxlan5003 used 13125/13125 extern_learn master br4003 
+02:d0:00:02:03:ff dev vxlan5003 vlan 1 used 13125/13125 extern_learn master br4003 
+02:d0:00:02:03:ff dev vxlan5003 used 13125/13125 extern_learn master br4003 
+32:8f:84:6f:0f:8f dev vxlan5003 vlan 1 used 13127/13127 master br4003 permanent
+32:8f:84:6f:0f:8f dev vxlan5003 used 13127/13127 master br4003 permanent
+9e:e0:79:9f:28:63 dev vxlan5003 dst 10.255.0.15 used 13100/13100 self extern_learn 
+62:12:80:09:cd:49 dev vxlan5003 dst 10.255.0.18 used 13101/13101 self extern_learn 
+76:16:df:c1:14:69 dev vxlan5003 dst 10.255.0.17 used 13101/13101 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan5003 dst 10.255.0.16 used 13102/13102 self extern_learn 
+02:d0:00:03:03:ff dev vxlan5003 dst 10.255.0.13 used 13123/13123 self extern_learn 
+02:d0:00:01:03:ff dev vxlan5003 dst 10.255.0.11 used 13125/13125 self extern_learn 
+02:d0:00:02:03:ff dev vxlan5003 dst 10.255.0.12 used 13125/13125 self extern_learn 
+33:33:00:00:00:01 dev br103 self permanent
+01:00:5e:00:00:6a dev br103 self permanent
+33:33:00:00:00:6a dev br103 self permanent
+01:00:5e:00:00:01 dev br103 self permanent
+33:33:ff:04:03:01 dev br103 self permanent
+02:d0:00:04:03:01 dev br103 vlan 1 used 13127/13127 master br103 permanent
+02:d0:00:04:03:01 dev br103 used 13127/13127 master br103 permanent
+02:bb:00:00:3a:01 dev vxlan1003 vlan 1 used 570/570 extern_learn master br103 
+02:bb:00:00:0f:01 dev vxlan1003 vlan 1 used 1107/1107 extern_learn master br103 
+02:bb:00:00:07:01 dev vxlan1003 vlan 1 used 1189/1189 extern_learn master br103 
+02:d0:10:05:03:01 dev vxlan1003 vlan 1 used 13100/13100 extern_learn master br103 
+02:d0:10:05:03:01 dev vxlan1003 used 13100/13100 extern_learn master br103 
+9e:e0:79:9f:28:63 dev vxlan1003 vlan 1 used 13100/13100 extern_learn master br103 
+9e:e0:79:9f:28:63 dev vxlan1003 used 13100/13100 extern_learn master br103 
+02:d0:10:08:03:01 dev vxlan1003 vlan 1 used 13100/13100 extern_learn master br103 
+02:d0:10:08:03:01 dev vxlan1003 used 13100/13100 extern_learn master br103 
+62:12:80:09:cd:49 dev vxlan1003 vlan 1 used 13101/13101 extern_learn master br103 
+62:12:80:09:cd:49 dev vxlan1003 used 13101/13101 extern_learn master br103 
+76:16:df:c1:14:69 dev vxlan1003 vlan 1 used 13101/13101 extern_learn master br103 
+76:16:df:c1:14:69 dev vxlan1003 used 13101/13101 extern_learn master br103 
+02:d0:10:07:03:01 dev vxlan1003 vlan 1 used 13101/13101 extern_learn master br103 
+02:d0:10:07:03:01 dev vxlan1003 used 13101/13101 extern_learn master br103 
+4e:42:0f:8f:a4:e7 dev vxlan1003 vlan 1 used 13102/13102 extern_learn master br103 
+4e:42:0f:8f:a4:e7 dev vxlan1003 used 13102/13102 extern_learn master br103 
+02:d0:10:06:03:01 dev vxlan1003 vlan 1 used 13102/13102 extern_learn master br103 
+02:d0:10:06:03:01 dev vxlan1003 used 13102/13102 extern_learn master br103 
+02:d0:00:03:03:01 dev vxlan1003 vlan 1 used 13123/13123 extern_learn master br103 
+02:d0:00:03:03:01 dev vxlan1003 used 13123/13123 extern_learn master br103 
+02:d0:10:03:03:01 dev vxlan1003 vlan 1 used 13123/13123 extern_learn master br103 
+02:d0:10:03:03:01 dev vxlan1003 used 13123/13123 extern_learn master br103 
+02:d0:00:01:03:01 dev vxlan1003 vlan 1 used 13125/13125 extern_learn master br103 
+02:d0:00:01:03:01 dev vxlan1003 used 4/13125 extern_learn master br103 
+02:d0:10:01:03:01 dev vxlan1003 vlan 1 used 13125/13125 extern_learn master br103 
+02:d0:10:01:03:01 dev vxlan1003 used 13125/13125 extern_learn master br103 
+02:d0:10:02:03:01 dev vxlan1003 vlan 1 used 13125/13125 extern_learn master br103 
+02:d0:10:02:03:01 dev vxlan1003 used 13125/13125 extern_learn master br103 
+5a:dd:f5:be:f9:c1 dev vxlan1003 vlan 1 used 13127/13127 master br103 permanent
+5a:dd:f5:be:f9:c1 dev vxlan1003 used 13127/13127 master br103 permanent
+02:bb:00:00:3a:01 dev vxlan1003 dst 10.255.0.11 used 641/570 self extern_learn 
+02:bb:00:00:0f:01 dev vxlan1003 dst 10.255.0.12 used 1107/1107 self extern_learn 
+02:bb:00:00:07:01 dev vxlan1003 dst 10.255.0.12 used 1189/1189 self extern_learn 
+02:d0:10:05:03:01 dev vxlan1003 dst 10.255.0.15 used 13100/13100 self extern_learn 
+9e:e0:79:9f:28:63 dev vxlan1003 dst 10.255.0.15 used 13100/13100 self extern_learn 
+02:d0:10:08:03:01 dev vxlan1003 dst 10.255.0.18 used 13100/13100 self extern_learn 
+62:12:80:09:cd:49 dev vxlan1003 dst 10.255.0.18 used 13101/13101 self extern_learn 
+76:16:df:c1:14:69 dev vxlan1003 dst 10.255.0.17 used 13101/13101 self extern_learn 
+02:d0:10:07:03:01 dev vxlan1003 dst 10.255.0.17 used 13101/13101 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan1003 dst 10.255.0.16 used 13102/13102 self extern_learn 
+02:d0:10:06:03:01 dev vxlan1003 dst 10.255.0.16 used 13102/13102 self extern_learn 
+02:d0:00:03:03:01 dev vxlan1003 dst 10.255.0.13 used 13123/13123 self extern_learn 
+02:d0:10:03:03:01 dev vxlan1003 dst 10.255.0.13 used 13123/13123 self extern_learn 
+02:d0:00:01:03:01 dev vxlan1003 dst 10.255.0.11 used 4/13125 self extern_learn 
+02:d0:10:01:03:01 dev vxlan1003 dst 10.255.0.11 used 13125/13125 self extern_learn 
+02:d0:10:02:03:01 dev vxlan1003 dst 10.255.0.12 used 13125/13125 self extern_learn 
+00:00:00:00:00:00 dev vxlan1003 dst 10.255.0.12 used 396/13100 self permanent
+00:00:00:00:00:00 dev vxlan1003 dst 10.255.0.11 used 396/13100 self permanent
+00:00:00:00:00:00 dev vxlan1003 dst 10.255.0.13 used 396/13100 self permanent
+00:00:00:00:00:00 dev vxlan1003 dst 10.255.0.16 used 396/13100 self permanent
+00:00:00:00:00:00 dev vxlan1003 dst 10.255.0.17 used 396/13100 self permanent
+00:00:00:00:00:00 dev vxlan1003 dst 10.255.0.18 used 396/13100 self permanent
+00:00:00:00:00:00 dev vxlan1003 dst 10.255.0.15 used 396/13100 self permanent
+02:d0:10:04:03:01 dev eth5.103 used 4/4 master br103 
+aa:c1:ab:f2:87:aa dev eth5.103 vlan 1 used 13127/13127 master br103 permanent
+aa:c1:ab:f2:87:aa dev eth5.103 used 13127/13127 master br103 permanent
+33:33:00:00:00:01 dev eth5.103 self permanent
+01:00:5e:00:00:01 dev eth5.103 self permanent
+33:33:ff:f2:87:aa dev eth5.103 self permanent
+33:33:00:00:00:01 dev Vrf_T4 self permanent
+01:00:5e:00:00:01 dev Vrf_T4 self permanent
+33:33:00:00:00:01 dev br4004 self permanent
+01:00:5e:00:00:6a dev br4004 self permanent
+33:33:00:00:00:6a dev br4004 self permanent
+01:00:5e:00:00:01 dev br4004 self permanent
+33:33:ff:04:04:ff dev br4004 self permanent
+02:d0:00:04:04:ff dev br4004 vlan 1 used 13127/13127 master br4004 permanent
+02:d0:00:04:04:ff dev br4004 used 13127/13127 master br4004 permanent
+9e:e0:79:9f:28:63 dev vxlan5004 vlan 1 used 13100/13100 extern_learn master br4004 
+9e:e0:79:9f:28:63 dev vxlan5004 used 13100/13100 extern_learn master br4004 
+62:12:80:09:cd:49 dev vxlan5004 vlan 1 used 13101/13101 extern_learn master br4004 
+62:12:80:09:cd:49 dev vxlan5004 used 13101/13101 extern_learn master br4004 
+76:16:df:c1:14:69 dev vxlan5004 vlan 1 used 13101/13101 extern_learn master br4004 
+76:16:df:c1:14:69 dev vxlan5004 used 13101/13101 extern_learn master br4004 
+4e:42:0f:8f:a4:e7 dev vxlan5004 vlan 1 used 13102/13102 extern_learn master br4004 
+4e:42:0f:8f:a4:e7 dev vxlan5004 used 13102/13102 extern_learn master br4004 
+02:d0:00:03:04:ff dev vxlan5004 vlan 1 used 13123/13123 extern_learn master br4004 
+02:d0:00:03:04:ff dev vxlan5004 used 13123/13123 extern_learn master br4004 
+02:d0:00:01:04:ff dev vxlan5004 vlan 1 used 13125/13125 extern_learn master br4004 
+02:d0:00:01:04:ff dev vxlan5004 used 13125/13125 extern_learn master br4004 
+02:d0:00:02:04:ff dev vxlan5004 vlan 1 used 13125/13125 extern_learn master br4004 
+02:d0:00:02:04:ff dev vxlan5004 used 13125/13125 extern_learn master br4004 
+aa:e4:f4:fa:4d:85 dev vxlan5004 vlan 1 used 13127/13127 master br4004 permanent
+aa:e4:f4:fa:4d:85 dev vxlan5004 used 13127/13127 master br4004 permanent
+9e:e0:79:9f:28:63 dev vxlan5004 dst 10.255.0.15 used 13100/13100 self extern_learn 
+62:12:80:09:cd:49 dev vxlan5004 dst 10.255.0.18 used 13101/13101 self extern_learn 
+76:16:df:c1:14:69 dev vxlan5004 dst 10.255.0.17 used 13101/13101 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan5004 dst 10.255.0.16 used 13102/13102 self extern_learn 
+02:d0:00:03:04:ff dev vxlan5004 dst 10.255.0.13 used 13123/13123 self extern_learn 
+02:d0:00:01:04:ff dev vxlan5004 dst 10.255.0.11 used 13125/13125 self extern_learn 
+02:d0:00:02:04:ff dev vxlan5004 dst 10.255.0.12 used 13125/13125 self extern_learn 
+33:33:00:00:00:01 dev br104 self permanent
+01:00:5e:00:00:6a dev br104 self permanent
+33:33:00:00:00:6a dev br104 self permanent
+01:00:5e:00:00:01 dev br104 self permanent
+33:33:ff:04:04:01 dev br104 self permanent
+02:d0:00:04:04:01 dev br104 vlan 1 used 13127/13127 master br104 permanent
+02:d0:00:04:04:01 dev br104 used 13127/13127 master br104 permanent
+02:bb:00:00:61:01 dev vxlan1004 vlan 1 used 206/206 extern_learn master br104 
+02:bb:00:00:5d:01 dev vxlan1004 vlan 1 used 202/202 extern_learn master br104 
+02:bb:00:00:13:01 dev vxlan1004 vlan 1 used 1056/1056 extern_learn master br104 
+02:d0:10:05:04:01 dev vxlan1004 vlan 1 used 13100/13100 extern_learn master br104 
+02:d0:10:05:04:01 dev vxlan1004 used 13100/13100 extern_learn master br104 
+9e:e0:79:9f:28:63 dev vxlan1004 vlan 1 used 13100/13100 extern_learn master br104 
+9e:e0:79:9f:28:63 dev vxlan1004 used 13100/13100 extern_learn master br104 
+02:d0:10:08:04:01 dev vxlan1004 vlan 1 used 13101/13101 extern_learn master br104 
+02:d0:10:08:04:01 dev vxlan1004 used 13101/13101 extern_learn master br104 
+62:12:80:09:cd:49 dev vxlan1004 vlan 1 used 13101/13101 extern_learn master br104 
+62:12:80:09:cd:49 dev vxlan1004 used 13101/13101 extern_learn master br104 
+76:16:df:c1:14:69 dev vxlan1004 vlan 1 used 13101/13101 extern_learn master br104 
+76:16:df:c1:14:69 dev vxlan1004 used 13101/13101 extern_learn master br104 
+02:d0:10:07:04:01 dev vxlan1004 vlan 1 used 13101/13101 extern_learn master br104 
+02:d0:10:07:04:01 dev vxlan1004 used 13101/13101 extern_learn master br104 
+4e:42:0f:8f:a4:e7 dev vxlan1004 vlan 1 used 13102/13102 extern_learn master br104 
+4e:42:0f:8f:a4:e7 dev vxlan1004 used 13102/13102 extern_learn master br104 
+02:d0:10:06:04:01 dev vxlan1004 vlan 1 used 13102/13102 extern_learn master br104 
+02:d0:10:06:04:01 dev vxlan1004 used 13102/13102 extern_learn master br104 
+02:d0:00:03:04:01 dev vxlan1004 vlan 1 used 13123/13123 extern_learn master br104 
+02:d0:00:03:04:01 dev vxlan1004 used 13123/13123 extern_learn master br104 
+02:d0:10:03:04:01 dev vxlan1004 vlan 1 used 13123/13123 extern_learn master br104 
+02:d0:10:03:04:01 dev vxlan1004 used 13123/13123 extern_learn master br104 
+02:d0:00:01:04:01 dev vxlan1004 vlan 1 used 13125/13125 extern_learn master br104 
+02:d0:00:01:04:01 dev vxlan1004 used 4/13125 extern_learn master br104 
+02:d0:10:01:04:01 dev vxlan1004 vlan 1 used 13125/13125 extern_learn master br104 
+02:d0:10:01:04:01 dev vxlan1004 used 13125/13125 extern_learn master br104 
+02:d0:10:02:04:01 dev vxlan1004 vlan 1 used 13125/13125 extern_learn master br104 
+02:d0:10:02:04:01 dev vxlan1004 used 13125/13125 extern_learn master br104 
+ca:06:4f:5f:1c:3a dev vxlan1004 vlan 1 used 13127/13127 master br104 permanent
+ca:06:4f:5f:1c:3a dev vxlan1004 used 13127/13127 master br104 permanent
+02:bb:00:00:61:01 dev vxlan1004 dst 10.255.0.12 used 206/206 self extern_learn 
+02:bb:00:00:5d:01 dev vxlan1004 dst 10.255.0.13 used 250/202 self extern_learn 
+02:bb:00:00:13:01 dev vxlan1004 dst 10.255.0.12 used 1056/1056 self extern_learn 
+02:d0:10:05:04:01 dev vxlan1004 dst 10.255.0.15 used 13100/12217 self extern_learn 
+9e:e0:79:9f:28:63 dev vxlan1004 dst 10.255.0.15 used 13100/13100 self extern_learn 
+02:d0:10:08:04:01 dev vxlan1004 dst 10.255.0.18 used 13101/4057 self extern_learn 
+62:12:80:09:cd:49 dev vxlan1004 dst 10.255.0.18 used 13101/13101 self extern_learn 
+76:16:df:c1:14:69 dev vxlan1004 dst 10.255.0.17 used 13101/13101 self extern_learn 
+02:d0:10:07:04:01 dev vxlan1004 dst 10.255.0.17 used 13101/13101 self extern_learn 
+4e:42:0f:8f:a4:e7 dev vxlan1004 dst 10.255.0.16 used 13102/13102 self extern_learn 
+02:d0:10:06:04:01 dev vxlan1004 dst 10.255.0.16 used 13102/13102 self extern_learn 
+02:d0:00:03:04:01 dev vxlan1004 dst 10.255.0.13 used 13123/13123 self extern_learn 
+02:d0:10:03:04:01 dev vxlan1004 dst 10.255.0.13 used 13123/13123 self extern_learn 
+02:d0:00:01:04:01 dev vxlan1004 dst 10.255.0.11 used 4/13125 self extern_learn 
+02:d0:10:01:04:01 dev vxlan1004 dst 10.255.0.11 used 13125/13125 self extern_learn 
+02:d0:10:02:04:01 dev vxlan1004 dst 10.255.0.12 used 13125/13125 self extern_learn 
+00:00:00:00:00:00 dev vxlan1004 dst 10.255.0.12 used 127/13100 self permanent
+00:00:00:00:00:00 dev vxlan1004 dst 10.255.0.11 used 127/13100 self permanent
+00:00:00:00:00:00 dev vxlan1004 dst 10.255.0.13 used 127/13100 self permanent
+00:00:00:00:00:00 dev vxlan1004 dst 10.255.0.16 used 127/13100 self permanent
+00:00:00:00:00:00 dev vxlan1004 dst 10.255.0.17 used 127/13100 self permanent
+00:00:00:00:00:00 dev vxlan1004 dst 10.255.0.18 used 127/13100 self permanent
+00:00:00:00:00:00 dev vxlan1004 dst 10.255.0.15 used 127/13100 self permanent
+02:d0:10:04:04:01 dev eth5.104 used 4/4 master br104 
+aa:c1:ab:f2:87:aa dev eth5.104 vlan 1 used 13127/13127 master br104 permanent
+aa:c1:ab:f2:87:aa dev eth5.104 used 13127/13127 master br104 permanent
+33:33:00:00:00:01 dev eth5.104 self permanent
+01:00:5e:00:00:01 dev eth5.104 self permanent
+33:33:ff:f2:87:aa dev eth5.104 self permanent
+33:33:00:00:00:01 dev eth1 self permanent
+01:00:5e:00:00:01 dev eth1 self permanent
+33:33:ff:d5:d1:79 dev eth1 self permanent
+33:33:00:00:00:01 dev eth2 self permanent
+01:00:5e:00:00:01 dev eth2 self permanent
+33:33:ff:c0:5b:cc dev eth2 self permanent
+33:33:00:00:00:01 dev eth3 self permanent
+01:00:5e:00:00:01 dev eth3 self permanent
+33:33:ff:9f:9b:f6 dev eth3 self permanent
+33:33:00:00:00:01 dev eth4 self permanent
+01:00:5e:00:00:01 dev eth4 self permanent
+33:33:ff:fe:f8:c6 dev eth4 self permanent
+33:33:00:00:00:01 dev eth5 self permanent
+01:00:5e:00:00:01 dev eth5 self permanent
+33:33:ff:f2:87:aa dev eth5 self permanent
+01:80:c2:00:00:21 dev eth5 self permanent
+
+## ip -d link show
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00 promiscuity 0 allmulti 0 minmtu 0 maxmtu 0 netns-immutable addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+2: eth0@if459: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default 
+    link/ether 6e:1a:62:fc:87:16 brd ff:ff:ff:ff:ff:ff link-netnsid 0 promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    veth addrgenmode eui64 numtxqueues 8 numrxqueues 8 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+3: Vrf_T1: <NOARP,MASTER,UP,LOWER_UP> mtu 65575 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 06:7a:f5:9c:be:7f brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 1280 maxmtu 65575 netns-immutable 
+    vrf table 1001 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+4: br4001: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master Vrf_T1 state UP mode DEFAULT group default qlen 1000
+    link/ether 02:d0:00:04:01:ff brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 netns-immutable 
+    bridge forward_delay 1500 hello_time 200 max_age 2000 ageing_time 30000 stp_state 0 priority 32768 vlan_filtering 0 vlan_protocol 802.1Q bridge_id 8000.2:d0:0:4:1:ff designated_root 8000.2:d0:0:4:1:ff root_port 0 root_path_cost 0 topology_change 0 topology_change_detected 0 hello_timer    0.00 tcn_timer    0.00 topology_change_timer    0.00 gc_timer  268.50 fdb_n_learned 0 fdb_max_learned 0 vlan_default_pvid 1 vlan_stats_enabled 0 vlan_stats_per_port 0 group_fwd_mask 0 group_address 01:80:c2:00:00:00 mcast_snooping 1 no_linklocal_learn 0 mcast_vlan_snooping 0 mst_enabled 0 mdb_offload_fail_notification 0 fdb_local_vlan_0 0 mcast_router 1 mcast_query_use_ifaddr 0 mcast_querier 0 mcast_hash_elasticity 16 mcast_hash_max 4096 mcast_last_member_count 2 mcast_startup_query_count 2 mcast_last_member_interval 100 mcast_membership_interval 26000 mcast_querier_interval 25500 mcast_query_interval 12500 mcast_query_response_interval 1000 mcast_startup_query_interval 3125 mcast_stats_enabled 0 mcast_igmp_version 2 mcast_mld_version 1 nf_call_iptables 0 nf_call_ip6tables 0 nf_call_arptables 0 
+    vrf_slave table 1001 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+5: vxlan5001: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br4001 state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 62:65:6b:18:5f:72 brd ff:ff:ff:ff:ff:ff promiscuity 1 allmulti 1 minmtu 68 maxmtu 65535 
+    vxlan id 5001 local 10.255.0.14 srcport 0 0 dstport 4789 ttl auto ageing 300 reserved_bits 0xf7ffffff000000ff nolearning 
+    bridge_slave state forwarding priority 32 cost 100 hairpin off guard off root_block off fastleave off learning off flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.2:d0:0:4:1:ff designated_root 8000.2:d0:0:4:1:ff hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress on neigh_vlan_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off mab off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+6: br101: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master Vrf_T1 state UP mode DEFAULT group default qlen 1000
+    link/ether 02:d0:00:04:01:01 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 netns-immutable 
+    bridge forward_delay 1500 hello_time 200 max_age 2000 ageing_time 30000 stp_state 0 priority 32768 vlan_filtering 0 vlan_protocol 802.1Q bridge_id 8000.2:d0:0:4:1:1 designated_root 8000.2:d0:0:4:1:1 root_port 0 root_path_cost 0 topology_change 0 topology_change_detected 0 hello_timer    0.00 tcn_timer    0.00 topology_change_timer    0.00 gc_timer   39.12 fdb_n_learned 1 fdb_max_learned 0 vlan_default_pvid 1 vlan_stats_enabled 0 vlan_stats_per_port 0 group_fwd_mask 0 group_address 01:80:c2:00:00:00 mcast_snooping 1 no_linklocal_learn 0 mcast_vlan_snooping 0 mst_enabled 0 mdb_offload_fail_notification 0 fdb_local_vlan_0 0 mcast_router 1 mcast_query_use_ifaddr 0 mcast_querier 0 mcast_hash_elasticity 16 mcast_hash_max 4096 mcast_last_member_count 2 mcast_startup_query_count 2 mcast_last_member_interval 100 mcast_membership_interval 26000 mcast_querier_interval 25500 mcast_query_interval 12500 mcast_query_response_interval 1000 mcast_startup_query_interval 3125 mcast_stats_enabled 0 mcast_igmp_version 2 mcast_mld_version 1 nf_call_iptables 0 nf_call_ip6tables 0 nf_call_arptables 0 
+    vrf_slave table 1001 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+7: vxlan1001: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br101 state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether b6:2b:73:5f:47:84 brd ff:ff:ff:ff:ff:ff promiscuity 1 allmulti 1 minmtu 68 maxmtu 65535 
+    vxlan id 1001 local 10.255.0.14 srcport 0 0 dstport 4789 ttl auto ageing 300 reserved_bits 0xf7ffffff000000ff nolearning 
+    bridge_slave state forwarding priority 32 cost 100 hairpin off guard off root_block off fastleave off learning off flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.2:d0:0:4:1:1 designated_root 8000.2:d0:0:4:1:1 hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress on neigh_vlan_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off mab off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+8: eth5.101@eth5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br101 state UP mode DEFAULT group default qlen 1000
+    link/ether aa:c1:ab:f2:87:aa brd ff:ff:ff:ff:ff:ff promiscuity 1 allmulti 1 minmtu 0 maxmtu 65535 
+    vlan protocol 802.1Q id 101 <REORDER_HDR> 
+    bridge_slave state forwarding priority 32 cost 2 hairpin off guard off root_block off fastleave off learning on flood on port_id 0x8002 port_no 0x2 designated_port 32770 designated_cost 0 designated_bridge 8000.2:d0:0:4:1:1 designated_root 8000.2:d0:0:4:1:1 hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress off neigh_vlan_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off mab off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+9: Vrf_T2: <NOARP,MASTER,UP,LOWER_UP> mtu 65575 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether f2:75:a8:e8:f6:d7 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 1280 maxmtu 65575 netns-immutable 
+    vrf table 1002 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+10: br4002: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master Vrf_T2 state UP mode DEFAULT group default qlen 1000
+    link/ether 02:d0:00:04:02:ff brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 netns-immutable 
+    bridge forward_delay 1500 hello_time 200 max_age 2000 ageing_time 30000 stp_state 0 priority 32768 vlan_filtering 0 vlan_protocol 802.1Q bridge_id 8000.2:d0:0:4:2:ff designated_root 8000.2:d0:0:4:2:ff root_port 0 root_path_cost 0 topology_change 0 topology_change_detected 0 hello_timer    0.00 tcn_timer    0.00 topology_change_timer    0.00 gc_timer  268.50 fdb_n_learned 0 fdb_max_learned 0 vlan_default_pvid 1 vlan_stats_enabled 0 vlan_stats_per_port 0 group_fwd_mask 0 group_address 01:80:c2:00:00:00 mcast_snooping 1 no_linklocal_learn 0 mcast_vlan_snooping 0 mst_enabled 0 mdb_offload_fail_notification 0 fdb_local_vlan_0 0 mcast_router 1 mcast_query_use_ifaddr 0 mcast_querier 0 mcast_hash_elasticity 16 mcast_hash_max 4096 mcast_last_member_count 2 mcast_startup_query_count 2 mcast_last_member_interval 100 mcast_membership_interval 26000 mcast_querier_interval 25500 mcast_query_interval 12500 mcast_query_response_interval 1000 mcast_startup_query_interval 3125 mcast_stats_enabled 0 mcast_igmp_version 2 mcast_mld_version 1 nf_call_iptables 0 nf_call_ip6tables 0 nf_call_arptables 0 
+    vrf_slave table 1002 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+11: vxlan5002: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br4002 state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 9a:c2:f9:00:f6:dc brd ff:ff:ff:ff:ff:ff promiscuity 1 allmulti 1 minmtu 68 maxmtu 65535 
+    vxlan id 5002 local 10.255.0.14 srcport 0 0 dstport 4789 ttl auto ageing 300 reserved_bits 0xf7ffffff000000ff nolearning 
+    bridge_slave state forwarding priority 32 cost 100 hairpin off guard off root_block off fastleave off learning off flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.2:d0:0:4:2:ff designated_root 8000.2:d0:0:4:2:ff hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress on neigh_vlan_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off mab off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+12: br102: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master Vrf_T2 state UP mode DEFAULT group default qlen 1000
+    link/ether 02:d0:00:04:02:01 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 netns-immutable 
+    bridge forward_delay 1500 hello_time 200 max_age 2000 ageing_time 30000 stp_state 0 priority 32768 vlan_filtering 0 vlan_protocol 802.1Q bridge_id 8000.2:d0:0:4:2:1 designated_root 8000.2:d0:0:4:2:1 root_port 0 root_path_cost 0 topology_change 0 topology_change_detected 0 hello_timer    0.00 tcn_timer    0.00 topology_change_timer    0.00 gc_timer   92.37 fdb_n_learned 1 fdb_max_learned 0 vlan_default_pvid 1 vlan_stats_enabled 0 vlan_stats_per_port 0 group_fwd_mask 0 group_address 01:80:c2:00:00:00 mcast_snooping 1 no_linklocal_learn 0 mcast_vlan_snooping 0 mst_enabled 0 mdb_offload_fail_notification 0 fdb_local_vlan_0 0 mcast_router 1 mcast_query_use_ifaddr 0 mcast_querier 0 mcast_hash_elasticity 16 mcast_hash_max 4096 mcast_last_member_count 2 mcast_startup_query_count 2 mcast_last_member_interval 100 mcast_membership_interval 26000 mcast_querier_interval 25500 mcast_query_interval 12500 mcast_query_response_interval 1000 mcast_startup_query_interval 3125 mcast_stats_enabled 0 mcast_igmp_version 2 mcast_mld_version 1 nf_call_iptables 0 nf_call_ip6tables 0 nf_call_arptables 0 
+    vrf_slave table 1002 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+13: vxlan1002: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br102 state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 36:f7:f4:aa:92:59 brd ff:ff:ff:ff:ff:ff promiscuity 1 allmulti 1 minmtu 68 maxmtu 65535 
+    vxlan id 1002 local 10.255.0.14 srcport 0 0 dstport 4789 ttl auto ageing 300 reserved_bits 0xf7ffffff000000ff nolearning 
+    bridge_slave state forwarding priority 32 cost 100 hairpin off guard off root_block off fastleave off learning off flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.2:d0:0:4:2:1 designated_root 8000.2:d0:0:4:2:1 hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress on neigh_vlan_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off mab off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+14: eth5.102@eth5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br102 state UP mode DEFAULT group default qlen 1000
+    link/ether aa:c1:ab:f2:87:aa brd ff:ff:ff:ff:ff:ff promiscuity 1 allmulti 1 minmtu 0 maxmtu 65535 
+    vlan protocol 802.1Q id 102 <REORDER_HDR> 
+    bridge_slave state forwarding priority 32 cost 2 hairpin off guard off root_block off fastleave off learning on flood on port_id 0x8002 port_no 0x2 designated_port 32770 designated_cost 0 designated_bridge 8000.2:d0:0:4:2:1 designated_root 8000.2:d0:0:4:2:1 hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress off neigh_vlan_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off mab off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+15: Vrf_T3: <NOARP,MASTER,UP,LOWER_UP> mtu 65575 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 72:ff:60:bf:1d:91 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 1280 maxmtu 65575 netns-immutable 
+    vrf table 1003 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+16: br4003: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master Vrf_T3 state UP mode DEFAULT group default qlen 1000
+    link/ether 02:d0:00:04:03:ff brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 netns-immutable 
+    bridge forward_delay 1500 hello_time 200 max_age 2000 ageing_time 30000 stp_state 0 priority 32768 vlan_filtering 0 vlan_protocol 802.1Q bridge_id 8000.2:d0:0:4:3:ff designated_root 8000.2:d0:0:4:3:ff root_port 0 root_path_cost 0 topology_change 0 topology_change_detected 0 hello_timer    0.00 tcn_timer    0.00 topology_change_timer    0.00 gc_timer  268.50 fdb_n_learned 0 fdb_max_learned 0 vlan_default_pvid 1 vlan_stats_enabled 0 vlan_stats_per_port 0 group_fwd_mask 0 group_address 01:80:c2:00:00:00 mcast_snooping 1 no_linklocal_learn 0 mcast_vlan_snooping 0 mst_enabled 0 mdb_offload_fail_notification 0 fdb_local_vlan_0 0 mcast_router 1 mcast_query_use_ifaddr 0 mcast_querier 0 mcast_hash_elasticity 16 mcast_hash_max 4096 mcast_last_member_count 2 mcast_startup_query_count 2 mcast_last_member_interval 100 mcast_membership_interval 26000 mcast_querier_interval 25500 mcast_query_interval 12500 mcast_query_response_interval 1000 mcast_startup_query_interval 3125 mcast_stats_enabled 0 mcast_igmp_version 2 mcast_mld_version 1 nf_call_iptables 0 nf_call_ip6tables 0 nf_call_arptables 0 
+    vrf_slave table 1003 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+17: vxlan5003: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br4003 state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 32:8f:84:6f:0f:8f brd ff:ff:ff:ff:ff:ff promiscuity 1 allmulti 1 minmtu 68 maxmtu 65535 
+    vxlan id 5003 local 10.255.0.14 srcport 0 0 dstport 4789 ttl auto ageing 300 reserved_bits 0xf7ffffff000000ff nolearning 
+    bridge_slave state forwarding priority 32 cost 100 hairpin off guard off root_block off fastleave off learning off flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.2:d0:0:4:3:ff designated_root 8000.2:d0:0:4:3:ff hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress on neigh_vlan_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off mab off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+18: br103: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master Vrf_T3 state UP mode DEFAULT group default qlen 1000
+    link/ether 02:d0:00:04:03:01 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 netns-immutable 
+    bridge forward_delay 1500 hello_time 200 max_age 2000 ageing_time 30000 stp_state 0 priority 32768 vlan_filtering 0 vlan_protocol 802.1Q bridge_id 8000.2:d0:0:4:3:1 designated_root 8000.2:d0:0:4:3:1 root_port 0 root_path_cost 0 topology_change 0 topology_change_detected 0 hello_timer    0.00 tcn_timer    0.00 topology_change_timer    0.00 gc_timer   75.44 fdb_n_learned 1 fdb_max_learned 0 vlan_default_pvid 1 vlan_stats_enabled 0 vlan_stats_per_port 0 group_fwd_mask 0 group_address 01:80:c2:00:00:00 mcast_snooping 1 no_linklocal_learn 0 mcast_vlan_snooping 0 mst_enabled 0 mdb_offload_fail_notification 0 fdb_local_vlan_0 0 mcast_router 1 mcast_query_use_ifaddr 0 mcast_querier 0 mcast_hash_elasticity 16 mcast_hash_max 4096 mcast_last_member_count 2 mcast_startup_query_count 2 mcast_last_member_interval 100 mcast_membership_interval 26000 mcast_querier_interval 25500 mcast_query_interval 12500 mcast_query_response_interval 1000 mcast_startup_query_interval 3125 mcast_stats_enabled 0 mcast_igmp_version 2 mcast_mld_version 1 nf_call_iptables 0 nf_call_ip6tables 0 nf_call_arptables 0 
+    vrf_slave table 1003 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+19: vxlan1003: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br103 state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 5a:dd:f5:be:f9:c1 brd ff:ff:ff:ff:ff:ff promiscuity 1 allmulti 1 minmtu 68 maxmtu 65535 
+    vxlan id 1003 local 10.255.0.14 srcport 0 0 dstport 4789 ttl auto ageing 300 reserved_bits 0xf7ffffff000000ff nolearning 
+    bridge_slave state forwarding priority 32 cost 100 hairpin off guard off root_block off fastleave off learning off flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.2:d0:0:4:3:1 designated_root 8000.2:d0:0:4:3:1 hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress on neigh_vlan_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off mab off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+20: eth5.103@eth5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br103 state UP mode DEFAULT group default qlen 1000
+    link/ether aa:c1:ab:f2:87:aa brd ff:ff:ff:ff:ff:ff promiscuity 1 allmulti 1 minmtu 0 maxmtu 65535 
+    vlan protocol 802.1Q id 103 <REORDER_HDR> 
+    bridge_slave state forwarding priority 32 cost 2 hairpin off guard off root_block off fastleave off learning on flood on port_id 0x8002 port_no 0x2 designated_port 32770 designated_cost 0 designated_bridge 8000.2:d0:0:4:3:1 designated_root 8000.2:d0:0:4:3:1 hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress off neigh_vlan_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off mab off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+21: Vrf_T4: <NOARP,MASTER,UP,LOWER_UP> mtu 65575 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 8e:3f:b2:91:5a:c8 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 1280 maxmtu 65575 netns-immutable 
+    vrf table 1004 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+22: br4004: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master Vrf_T4 state UP mode DEFAULT group default qlen 1000
+    link/ether 02:d0:00:04:04:ff brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 netns-immutable 
+    bridge forward_delay 1500 hello_time 200 max_age 2000 ageing_time 30000 stp_state 0 priority 32768 vlan_filtering 0 vlan_protocol 802.1Q bridge_id 8000.2:d0:0:4:4:ff designated_root 8000.2:d0:0:4:4:ff root_port 0 root_path_cost 0 topology_change 0 topology_change_detected 0 hello_timer    0.00 tcn_timer    0.00 topology_change_timer    0.00 gc_timer  268.50 fdb_n_learned 0 fdb_max_learned 0 vlan_default_pvid 1 vlan_stats_enabled 0 vlan_stats_per_port 0 group_fwd_mask 0 group_address 01:80:c2:00:00:00 mcast_snooping 1 no_linklocal_learn 0 mcast_vlan_snooping 0 mst_enabled 0 mdb_offload_fail_notification 0 fdb_local_vlan_0 0 mcast_router 1 mcast_query_use_ifaddr 0 mcast_querier 0 mcast_hash_elasticity 16 mcast_hash_max 4096 mcast_last_member_count 2 mcast_startup_query_count 2 mcast_last_member_interval 100 mcast_membership_interval 26000 mcast_querier_interval 25500 mcast_query_interval 12500 mcast_query_response_interval 1000 mcast_startup_query_interval 3125 mcast_stats_enabled 0 mcast_igmp_version 2 mcast_mld_version 1 nf_call_iptables 0 nf_call_ip6tables 0 nf_call_arptables 0 
+    vrf_slave table 1004 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+23: vxlan5004: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br4004 state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether aa:e4:f4:fa:4d:85 brd ff:ff:ff:ff:ff:ff promiscuity 1 allmulti 1 minmtu 68 maxmtu 65535 
+    vxlan id 5004 local 10.255.0.14 srcport 0 0 dstport 4789 ttl auto ageing 300 reserved_bits 0xf7ffffff000000ff nolearning 
+    bridge_slave state forwarding priority 32 cost 100 hairpin off guard off root_block off fastleave off learning off flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.2:d0:0:4:4:ff designated_root 8000.2:d0:0:4:4:ff hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress on neigh_vlan_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off mab off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+24: br104: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master Vrf_T4 state UP mode DEFAULT group default qlen 1000
+    link/ether 02:d0:00:04:04:01 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 netns-immutable 
+    bridge forward_delay 1500 hello_time 200 max_age 2000 ageing_time 30000 stp_state 0 priority 32768 vlan_filtering 0 vlan_protocol 802.1Q bridge_id 8000.2:d0:0:4:4:1 designated_root 8000.2:d0:0:4:4:1 root_port 0 root_path_cost 0 topology_change 0 topology_change_detected 0 hello_timer    0.00 tcn_timer    0.00 topology_change_timer    0.00 gc_timer  144.08 fdb_n_learned 1 fdb_max_learned 0 vlan_default_pvid 1 vlan_stats_enabled 0 vlan_stats_per_port 0 group_fwd_mask 0 group_address 01:80:c2:00:00:00 mcast_snooping 1 no_linklocal_learn 0 mcast_vlan_snooping 0 mst_enabled 0 mdb_offload_fail_notification 0 fdb_local_vlan_0 0 mcast_router 1 mcast_query_use_ifaddr 0 mcast_querier 0 mcast_hash_elasticity 16 mcast_hash_max 4096 mcast_last_member_count 2 mcast_startup_query_count 2 mcast_last_member_interval 100 mcast_membership_interval 26000 mcast_querier_interval 25500 mcast_query_interval 12500 mcast_query_response_interval 1000 mcast_startup_query_interval 3125 mcast_stats_enabled 0 mcast_igmp_version 2 mcast_mld_version 1 nf_call_iptables 0 nf_call_ip6tables 0 nf_call_arptables 0 
+    vrf_slave table 1004 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+25: vxlan1004: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br104 state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether ca:06:4f:5f:1c:3a brd ff:ff:ff:ff:ff:ff promiscuity 1 allmulti 1 minmtu 68 maxmtu 65535 
+    vxlan id 1004 local 10.255.0.14 srcport 0 0 dstport 4789 ttl auto ageing 300 reserved_bits 0xf7ffffff000000ff nolearning 
+    bridge_slave state forwarding priority 32 cost 100 hairpin off guard off root_block off fastleave off learning off flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.2:d0:0:4:4:1 designated_root 8000.2:d0:0:4:4:1 hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress on neigh_vlan_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off mab off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+26: eth5.104@eth5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br104 state UP mode DEFAULT group default qlen 1000
+    link/ether aa:c1:ab:f2:87:aa brd ff:ff:ff:ff:ff:ff promiscuity 1 allmulti 1 minmtu 0 maxmtu 65535 
+    vlan protocol 802.1Q id 104 <REORDER_HDR> 
+    bridge_slave state forwarding priority 32 cost 2 hairpin off guard off root_block off fastleave off learning on flood on port_id 0x8002 port_no 0x2 designated_port 32770 designated_cost 0 designated_bridge 8000.2:d0:0:4:4:1 designated_root 8000.2:d0:0:4:4:1 hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress off neigh_vlan_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off mab off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+471: eth1@if470: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc noqueue state UP mode DEFAULT group default 
+    link/ether aa:c1:ab:d5:d1:79 brd ff:ff:ff:ff:ff:ff link-netns clab-dpg5-spine1 promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    veth addrgenmode eui64 numtxqueues 8 numrxqueues 8 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+    altname clab-o-0ef2dc716c87b27c
+474: eth2@if473: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc noqueue state UP mode DEFAULT group default 
+    link/ether aa:c1:ab:c0:5b:cc brd ff:ff:ff:ff:ff:ff link-netns clab-dpg5-spine2 promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    veth addrgenmode eui64 numtxqueues 8 numrxqueues 8 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+    altname clab-o-87e60e81bc1dc711
+477: eth3@if476: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc noqueue state UP mode DEFAULT group default 
+    link/ether aa:c1:ab:9f:9b:f6 brd ff:ff:ff:ff:ff:ff link-netns clab-dpg5-spine3 promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    veth addrgenmode eui64 numtxqueues 8 numrxqueues 8 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+    altname clab-o-40bf48e00e8327f7
+479: eth4@if478: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc noqueue state UP mode DEFAULT group default 
+    link/ether aa:c1:ab:fe:f8:c6 brd ff:ff:ff:ff:ff:ff link-netns clab-dpg5-spine4 promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    veth addrgenmode eui64 numtxqueues 8 numrxqueues 8 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+    altname clab-o-14c0485390f5bc55
+481: eth5@if480: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default 
+    link/ether aa:c1:ab:f2:87:aa brd ff:ff:ff:ff:ff:ff link-netns clab-dpg5-host4 promiscuity 4 allmulti 4 minmtu 68 maxmtu 65535 
+    veth addrgenmode eui64 numtxqueues 8 numrxqueues 8 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+    altname clab-o-50a185ad512f4482
+
+## vtysh show evpn mac vni all
+
+VNI 1001 #MACs (local and remote) 14
+
+Flags: N=sync-neighs, I=local-inactive, P=peer-active, X=peer-proxy
+MAC               Type   Flags Intf/Remote ES/VTEP                     VLAN  Seq #'s
+4e:42:0f:8f:a4:e7 remote       10.255.0.16                                   0/0
+02:d0:10:05:01:01 remote       10.255.0.15                                   0/0
+62:12:80:09:cd:49 remote       10.255.0.18                                   0/0
+02:d0:10:02:01:01 remote       10.255.0.12                                   0/0
+76:16:df:c1:14:69 remote       10.255.0.17                                   0/0
+9e:e0:79:9f:28:63 remote       10.255.0.15                                   0/0
+02:d0:00:03:01:01 remote       10.255.0.13                                   0/0
+02:d0:10:01:01:01 remote       10.255.0.11                                   0/0
+02:d0:10:06:01:01 remote       10.255.0.16                                   0/0
+02:d0:00:01:01:01 remote       10.255.0.11                                   0/0
+02:d0:10:07:01:01 remote       10.255.0.17                                   0/0
+02:d0:10:03:01:01 remote       10.255.0.13                                   0/0
+02:d0:10:04:01:01 local        eth5.101                                      0/0
+02:d0:10:08:01:01 remote       10.255.0.18                                   0/0
+
+VNI 1004 #MACs (local and remote) 14
+
+Flags: N=sync-neighs, I=local-inactive, P=peer-active, X=peer-proxy
+MAC               Type   Flags Intf/Remote ES/VTEP                     VLAN  Seq #'s
+4e:42:0f:8f:a4:e7 remote       10.255.0.16                                   0/0
+62:12:80:09:cd:49 remote       10.255.0.18                                   0/0
+02:d0:10:06:04:01 remote       10.255.0.16                                   0/0
+76:16:df:c1:14:69 remote       10.255.0.17                                   0/0
+9e:e0:79:9f:28:63 remote       10.255.0.15                                   0/0
+02:d0:10:05:04:01 remote       10.255.0.15                                   0/0
+02:d0:10:01:04:01 remote       10.255.0.11                                   0/0
+02:d0:10:07:04:01 remote       10.255.0.17                                   0/0
+02:d0:10:03:04:01 remote       10.255.0.13                                   0/0
+02:d0:10:02:04:01 remote       10.255.0.12                                   0/0
+02:d0:00:03:04:01 remote       10.255.0.13                                   0/0
+02:d0:00:01:04:01 remote       10.255.0.11                                   0/0
+02:d0:10:04:04:01 local        eth5.104                                      0/0
+02:d0:10:08:04:01 remote       10.255.0.18                                   0/0
+
+VNI 1003 #MACs (local and remote) 14
+
+Flags: N=sync-neighs, I=local-inactive, P=peer-active, X=peer-proxy
+MAC               Type   Flags Intf/Remote ES/VTEP                     VLAN  Seq #'s
+4e:42:0f:8f:a4:e7 remote       10.255.0.16                                   0/0
+02:d0:10:08:03:01 remote       10.255.0.18                                   0/0
+02:d0:10:05:03:01 remote       10.255.0.15                                   0/0
+02:d0:10:02:03:01 remote       10.255.0.12                                   0/0
+62:12:80:09:cd:49 remote       10.255.0.18                                   0/0
+02:d0:10:01:03:01 remote       10.255.0.11                                   0/0
+02:d0:10:06:03:01 remote       10.255.0.16                                   0/0
+76:16:df:c1:14:69 remote       10.255.0.17                                   0/0
+9e:e0:79:9f:28:63 remote       10.255.0.15                                   0/0
+02:d0:00:01:03:01 remote       10.255.0.11                                   0/0
+02:d0:10:04:03:01 local        eth5.103                                      0/0
+02:d0:10:07:03:01 remote       10.255.0.17                                   0/0
+02:d0:10:03:03:01 remote       10.255.0.13                                   0/0
+02:d0:00:03:03:01 remote       10.255.0.13                                   0/0
+
+VNI 1002 #MACs (local and remote) 14
+
+Flags: N=sync-neighs, I=local-inactive, P=peer-active, X=peer-proxy
+MAC               Type   Flags Intf/Remote ES/VTEP                     VLAN  Seq #'s
+4e:42:0f:8f:a4:e7 remote       10.255.0.16                                   0/0
+62:12:80:09:cd:49 remote       10.255.0.18                                   0/0
+02:d0:00:03:02:01 remote       10.255.0.13                                   0/0
+02:d0:10:05:02:01 remote       10.255.0.15                                   0/0
+02:d0:10:06:02:01 remote       10.255.0.16                                   0/0
+02:d0:10:03:02:01 remote       10.255.0.13                                   0/0
+02:d0:10:01:02:01 remote       10.255.0.11                                   0/0
+02:d0:10:04:02:01 local        eth5.102                                      0/0
+76:16:df:c1:14:69 remote       10.255.0.17                                   0/0
+9e:e0:79:9f:28:63 remote       10.255.0.15                                   0/0
+02:d0:10:08:02:01 remote       10.255.0.18                                   0/0
+02:d0:00:01:02:01 remote       10.255.0.11                                   0/0
+02:d0:10:02:02:01 remote       10.255.0.12                                   0/0
+02:d0:10:07:02:01 remote       10.255.0.17                                   0/0
+
+## vtysh show evpn arp-cache vni all
+
+VNI 1001 #ARP (IPv4 and IPv6, local and remote) 13
+
+Flags: I=local-inactive, P=peer-active, X=peer-proxy
+Neighbor                  Type   Flags State    MAC               Remote ES/VTEP                           Seq #'s
+fe80::d0:ff:fe03:101      remote       active   02:d0:00:03:01:01 10.255.0.13                              0/0
+fe80::7416:dfff:fec1:1469 remote       active   76:16:df:c1:14:69 10.255.0.17                              0/0
+10.101.0.1                remote       active   02:d0:00:01:01:01 10.255.0.11                              0/0
+10.101.0.7                remote       active   76:16:df:c1:14:69 10.255.0.17                              0/0
+fe80::d0:ff:fe01:101      remote       active   02:d0:00:01:01:01 10.255.0.11                              0/0
+10.101.0.3                remote       active   02:d0:00:03:01:01 10.255.0.13                              0/0
+10.101.0.8                remote       active   62:12:80:09:cd:49 10.255.0.18                              0/0
+fe80::4c42:fff:fe8f:a4e7  remote       active   4e:42:0f:8f:a4:e7 10.255.0.16                              0/0
+fe80::6012:80ff:fe09:cd49 remote       active   62:12:80:09:cd:49 10.255.0.18                              0/0
+fe80::9ce0:79ff:fe9f:2863 remote       active   9e:e0:79:9f:28:63 10.255.0.15                              0/0
+10.101.0.6                remote       active   4e:42:0f:8f:a4:e7 10.255.0.16                              0/0
+10.101.0.5                remote       active   9e:e0:79:9f:28:63 10.255.0.15                              0/0
+10.101.0.11               remote       active   02:d0:10:01:01:01 10.255.0.11                              0/0
+
+VNI 1004 #ARP (IPv4 and IPv6, local and remote) 13
+
+Flags: I=local-inactive, P=peer-active, X=peer-proxy
+Neighbor                  Type   Flags State    MAC               Remote ES/VTEP                           Seq #'s
+fe80::d0:ff:fe03:401      remote       active   02:d0:00:03:04:01 10.255.0.13                              0/0
+10.104.0.11               remote       active   02:d0:10:01:04:01 10.255.0.11                              0/0
+10.104.0.6                remote       active   4e:42:0f:8f:a4:e7 10.255.0.16                              0/0
+fe80::7416:dfff:fec1:1469 remote       active   76:16:df:c1:14:69 10.255.0.17                              0/0
+10.104.0.5                remote       active   9e:e0:79:9f:28:63 10.255.0.15                              0/0
+10.104.0.8                remote       active   62:12:80:09:cd:49 10.255.0.18                              0/0
+fe80::d0:ff:fe01:401      remote       active   02:d0:00:01:04:01 10.255.0.11                              0/0
+fe80::4c42:fff:fe8f:a4e7  remote       active   4e:42:0f:8f:a4:e7 10.255.0.16                              0/0
+10.104.0.7                remote       active   76:16:df:c1:14:69 10.255.0.17                              0/0
+10.104.0.3                remote       active   02:d0:00:03:04:01 10.255.0.13                              0/0
+fe80::6012:80ff:fe09:cd49 remote       active   62:12:80:09:cd:49 10.255.0.18                              0/0
+fe80::9ce0:79ff:fe9f:2863 remote       active   9e:e0:79:9f:28:63 10.255.0.15                              0/0
+10.104.0.1                remote       active   02:d0:00:01:04:01 10.255.0.11                              0/0
+
+VNI 1003 #ARP (IPv4 and IPv6, local and remote) 13
+
+Flags: I=local-inactive, P=peer-active, X=peer-proxy
+Neighbor                  Type   Flags State    MAC               Remote ES/VTEP                           Seq #'s
+fe80::7416:dfff:fec1:1469 remote       active   76:16:df:c1:14:69 10.255.0.17                              0/0
+10.103.0.1                remote       active   02:d0:00:01:03:01 10.255.0.11                              0/0
+10.103.0.7                remote       active   76:16:df:c1:14:69 10.255.0.17                              0/0
+10.103.0.3                remote       active   02:d0:00:03:03:01 10.255.0.13                              0/0
+fe80::4c42:fff:fe8f:a4e7  remote       active   4e:42:0f:8f:a4:e7 10.255.0.16                              0/0
+10.103.0.5                remote       active   9e:e0:79:9f:28:63 10.255.0.15                              0/0
+fe80::6012:80ff:fe09:cd49 remote       active   62:12:80:09:cd:49 10.255.0.18                              0/0
+fe80::9ce0:79ff:fe9f:2863 remote       active   9e:e0:79:9f:28:63 10.255.0.15                              0/0
+10.103.0.11               remote       active   02:d0:10:01:03:01 10.255.0.11                              0/0
+10.103.0.6                remote       active   4e:42:0f:8f:a4:e7 10.255.0.16                              0/0
+10.103.0.8                remote       active   62:12:80:09:cd:49 10.255.0.18                              0/0
+fe80::d0:ff:fe01:301      remote       active   02:d0:00:01:03:01 10.255.0.11                              0/0
+fe80::d0:ff:fe03:301      remote       active   02:d0:00:03:03:01 10.255.0.13                              0/0
+
+VNI 1002 #ARP (IPv4 and IPv6, local and remote) 13
+
+Flags: I=local-inactive, P=peer-active, X=peer-proxy
+Neighbor                  Type   Flags State    MAC               Remote ES/VTEP                           Seq #'s
+fe80::7416:dfff:fec1:1469 remote       active   76:16:df:c1:14:69 10.255.0.17                              0/0
+10.102.0.8                remote       active   62:12:80:09:cd:49 10.255.0.18                              0/0
+fe80::d0:ff:fe03:201      remote       active   02:d0:00:03:02:01 10.255.0.13                              0/0
+fe80::d0:ff:fe01:201      remote       active   02:d0:00:01:02:01 10.255.0.11                              0/0
+fe80::4c42:fff:fe8f:a4e7  remote       active   4e:42:0f:8f:a4:e7 10.255.0.16                              0/0
+10.102.0.5                remote       active   9e:e0:79:9f:28:63 10.255.0.15                              0/0
+10.102.0.6                remote       active   4e:42:0f:8f:a4:e7 10.255.0.16                              0/0
+fe80::6012:80ff:fe09:cd49 remote       active   62:12:80:09:cd:49 10.255.0.18                              0/0
+fe80::9ce0:79ff:fe9f:2863 remote       active   9e:e0:79:9f:28:63 10.255.0.15                              0/0
+10.102.0.11               remote       active   02:d0:10:01:02:01 10.255.0.11                              0/0
+10.102.0.7                remote       active   76:16:df:c1:14:69 10.255.0.17                              0/0
+10.102.0.1                remote       active   02:d0:00:01:02:01 10.255.0.11                              0/0
+10.102.0.3                remote       active   02:d0:00:03:02:01 10.255.0.13                              0/0
+
+## vtysh show bgp l2vpn evpn route type macip
+BGP table version is 371, local router ID is 10.255.0.14
+Status codes:  s suppressed, d damped, h history, u unsorted, * valid, > best, = multipath,
+               i internal, r RIB-failure, S Stale, R Removed
+Origin codes:  i - IGP, e - EGP, ? - incomplete
+EVPN type-1 prefix: [1]:[EthTag]:[ESI]:[IPlen]:[VTEP-IP]:[Frag-id]
+EVPN type-2 prefix: [2]:[EthTag]:[MAClen]:[MAC]:[IPlen]:[IP]
+EVPN type-3 prefix: [3]:[EthTag]:[IPlen]:[OrigIP]
+EVPN type-4 prefix: [4]:[ESI]:[IPlen]:[OrigIP]
+EVPN type-5 prefix: [5]:[EthTag]:[IPlen]:[IP]
+
+   Network          Next Hop            Metric LocPrf Weight Path
+                    Extended Community
+Route Distinguisher: 10.255.0.11:6
+ *>  [2]:[0]:[48]:[02:d0:00:01:01:01]:[32]:[10.101.0.1] RD 10.255.0.11:6
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1001 RT:65101:5001 ET:8 Rmac:02:d0:00:01:01:ff
+ *=  [2]:[0]:[48]:[02:d0:00:01:01:01]:[32]:[10.101.0.1] RD 10.255.0.11:6
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1001 RT:65101:5001 ET:8 Rmac:02:d0:00:01:01:ff
+ *=  [2]:[0]:[48]:[02:d0:00:01:01:01]:[32]:[10.101.0.1] RD 10.255.0.11:6
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1001 RT:65101:5001 ET:8 Rmac:02:d0:00:01:01:ff
+ *=  [2]:[0]:[48]:[02:d0:00:01:01:01]:[32]:[10.101.0.1] RD 10.255.0.11:6
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1001 RT:65101:5001 ET:8 Rmac:02:d0:00:01:01:ff
+ *>  [2]:[0]:[48]:[02:d0:00:01:01:01]:[128]:[fe80::d0:ff:fe01:101] RD 10.255.0.11:6
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:01:01:01]:[128]:[fe80::d0:ff:fe01:101] RD 10.255.0.11:6
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:01:01:01]:[128]:[fe80::d0:ff:fe01:101] RD 10.255.0.11:6
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:01:01:01]:[128]:[fe80::d0:ff:fe01:101] RD 10.255.0.11:6
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1001 ET:8
+ *>  [2]:[0]:[48]:[02:d0:10:01:01:01] RD 10.255.0.11:6
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:01:01:01] RD 10.255.0.11:6
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:01:01:01] RD 10.255.0.11:6
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:01:01:01] RD 10.255.0.11:6
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1001 ET:8
+ *>  [2]:[0]:[48]:[02:d0:10:01:01:01]:[32]:[10.101.0.11] RD 10.255.0.11:6
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1001 RT:65101:5001 ET:8 Rmac:02:d0:00:01:01:ff
+ *=  [2]:[0]:[48]:[02:d0:10:01:01:01]:[32]:[10.101.0.11] RD 10.255.0.11:6
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1001 RT:65101:5001 ET:8 Rmac:02:d0:00:01:01:ff
+ *=  [2]:[0]:[48]:[02:d0:10:01:01:01]:[32]:[10.101.0.11] RD 10.255.0.11:6
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1001 RT:65101:5001 ET:8 Rmac:02:d0:00:01:01:ff
+ *=  [2]:[0]:[48]:[02:d0:10:01:01:01]:[32]:[10.101.0.11] RD 10.255.0.11:6
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1001 RT:65101:5001 ET:8 Rmac:02:d0:00:01:01:ff
+Route Distinguisher: 10.255.0.11:7
+ *>  [2]:[0]:[48]:[02:d0:00:01:02:01]:[32]:[10.102.0.1] RD 10.255.0.11:7
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1002 RT:65101:5002 ET:8 Rmac:02:d0:00:01:02:ff
+ *=  [2]:[0]:[48]:[02:d0:00:01:02:01]:[32]:[10.102.0.1] RD 10.255.0.11:7
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1002 RT:65101:5002 ET:8 Rmac:02:d0:00:01:02:ff
+ *=  [2]:[0]:[48]:[02:d0:00:01:02:01]:[32]:[10.102.0.1] RD 10.255.0.11:7
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1002 RT:65101:5002 ET:8 Rmac:02:d0:00:01:02:ff
+ *=  [2]:[0]:[48]:[02:d0:00:01:02:01]:[32]:[10.102.0.1] RD 10.255.0.11:7
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1002 RT:65101:5002 ET:8 Rmac:02:d0:00:01:02:ff
+ *>  [2]:[0]:[48]:[02:d0:00:01:02:01]:[128]:[fe80::d0:ff:fe01:201] RD 10.255.0.11:7
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:01:02:01]:[128]:[fe80::d0:ff:fe01:201] RD 10.255.0.11:7
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:01:02:01]:[128]:[fe80::d0:ff:fe01:201] RD 10.255.0.11:7
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:01:02:01]:[128]:[fe80::d0:ff:fe01:201] RD 10.255.0.11:7
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1002 ET:8
+ *>  [2]:[0]:[48]:[02:d0:10:01:02:01] RD 10.255.0.11:7
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:01:02:01] RD 10.255.0.11:7
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:01:02:01] RD 10.255.0.11:7
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:01:02:01] RD 10.255.0.11:7
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1002 ET:8
+ *>  [2]:[0]:[48]:[02:d0:10:01:02:01]:[32]:[10.102.0.11] RD 10.255.0.11:7
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1002 RT:65101:5002 ET:8 Rmac:02:d0:00:01:02:ff
+ *=  [2]:[0]:[48]:[02:d0:10:01:02:01]:[32]:[10.102.0.11] RD 10.255.0.11:7
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1002 RT:65101:5002 ET:8 Rmac:02:d0:00:01:02:ff
+ *=  [2]:[0]:[48]:[02:d0:10:01:02:01]:[32]:[10.102.0.11] RD 10.255.0.11:7
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1002 RT:65101:5002 ET:8 Rmac:02:d0:00:01:02:ff
+ *=  [2]:[0]:[48]:[02:d0:10:01:02:01]:[32]:[10.102.0.11] RD 10.255.0.11:7
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1002 RT:65101:5002 ET:8 Rmac:02:d0:00:01:02:ff
+Route Distinguisher: 10.255.0.11:8
+ *>  [2]:[0]:[48]:[02:d0:00:01:03:01]:[32]:[10.103.0.1] RD 10.255.0.11:8
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1003 RT:65101:5003 ET:8 Rmac:02:d0:00:01:03:ff
+ *=  [2]:[0]:[48]:[02:d0:00:01:03:01]:[32]:[10.103.0.1] RD 10.255.0.11:8
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1003 RT:65101:5003 ET:8 Rmac:02:d0:00:01:03:ff
+ *=  [2]:[0]:[48]:[02:d0:00:01:03:01]:[32]:[10.103.0.1] RD 10.255.0.11:8
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1003 RT:65101:5003 ET:8 Rmac:02:d0:00:01:03:ff
+ *=  [2]:[0]:[48]:[02:d0:00:01:03:01]:[32]:[10.103.0.1] RD 10.255.0.11:8
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1003 RT:65101:5003 ET:8 Rmac:02:d0:00:01:03:ff
+ *>  [2]:[0]:[48]:[02:d0:00:01:03:01]:[128]:[fe80::d0:ff:fe01:301] RD 10.255.0.11:8
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:01:03:01]:[128]:[fe80::d0:ff:fe01:301] RD 10.255.0.11:8
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:01:03:01]:[128]:[fe80::d0:ff:fe01:301] RD 10.255.0.11:8
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:01:03:01]:[128]:[fe80::d0:ff:fe01:301] RD 10.255.0.11:8
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1003 ET:8
+ *>  [2]:[0]:[48]:[02:d0:10:01:03:01] RD 10.255.0.11:8
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:01:03:01] RD 10.255.0.11:8
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:01:03:01] RD 10.255.0.11:8
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:01:03:01] RD 10.255.0.11:8
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1003 ET:8
+ *>  [2]:[0]:[48]:[02:d0:10:01:03:01]:[32]:[10.103.0.11] RD 10.255.0.11:8
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1003 RT:65101:5003 ET:8 Rmac:02:d0:00:01:03:ff
+ *=  [2]:[0]:[48]:[02:d0:10:01:03:01]:[32]:[10.103.0.11] RD 10.255.0.11:8
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1003 RT:65101:5003 ET:8 Rmac:02:d0:00:01:03:ff
+ *=  [2]:[0]:[48]:[02:d0:10:01:03:01]:[32]:[10.103.0.11] RD 10.255.0.11:8
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1003 RT:65101:5003 ET:8 Rmac:02:d0:00:01:03:ff
+ *=  [2]:[0]:[48]:[02:d0:10:01:03:01]:[32]:[10.103.0.11] RD 10.255.0.11:8
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1003 RT:65101:5003 ET:8 Rmac:02:d0:00:01:03:ff
+Route Distinguisher: 10.255.0.11:9
+ *>  [2]:[0]:[48]:[02:d0:00:01:04:01]:[32]:[10.104.0.1] RD 10.255.0.11:9
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1004 RT:65101:5004 ET:8 Rmac:02:d0:00:01:04:ff
+ *=  [2]:[0]:[48]:[02:d0:00:01:04:01]:[32]:[10.104.0.1] RD 10.255.0.11:9
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1004 RT:65101:5004 ET:8 Rmac:02:d0:00:01:04:ff
+ *=  [2]:[0]:[48]:[02:d0:00:01:04:01]:[32]:[10.104.0.1] RD 10.255.0.11:9
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1004 RT:65101:5004 ET:8 Rmac:02:d0:00:01:04:ff
+ *=  [2]:[0]:[48]:[02:d0:00:01:04:01]:[32]:[10.104.0.1] RD 10.255.0.11:9
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1004 RT:65101:5004 ET:8 Rmac:02:d0:00:01:04:ff
+ *>  [2]:[0]:[48]:[02:d0:00:01:04:01]:[128]:[fe80::d0:ff:fe01:401] RD 10.255.0.11:9
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:01:04:01]:[128]:[fe80::d0:ff:fe01:401] RD 10.255.0.11:9
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:01:04:01]:[128]:[fe80::d0:ff:fe01:401] RD 10.255.0.11:9
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:01:04:01]:[128]:[fe80::d0:ff:fe01:401] RD 10.255.0.11:9
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1004 ET:8
+ *>  [2]:[0]:[48]:[02:d0:10:01:04:01] RD 10.255.0.11:9
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:01:04:01] RD 10.255.0.11:9
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:01:04:01] RD 10.255.0.11:9
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:01:04:01] RD 10.255.0.11:9
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1004 ET:8
+ *>  [2]:[0]:[48]:[02:d0:10:01:04:01]:[32]:[10.104.0.11] RD 10.255.0.11:9
+                    10.255.0.11(spine2)
+                                                             0 65000 65101 i
+                    RT:65101:1004 RT:65101:5004 ET:8 Rmac:02:d0:00:01:04:ff
+ *=  [2]:[0]:[48]:[02:d0:10:01:04:01]:[32]:[10.104.0.11] RD 10.255.0.11:9
+                    10.255.0.11(spine1)
+                                                             0 65000 65101 i
+                    RT:65101:1004 RT:65101:5004 ET:8 Rmac:02:d0:00:01:04:ff
+ *=  [2]:[0]:[48]:[02:d0:10:01:04:01]:[32]:[10.104.0.11] RD 10.255.0.11:9
+                    10.255.0.11(spine3)
+                                                             0 65000 65101 i
+                    RT:65101:1004 RT:65101:5004 ET:8 Rmac:02:d0:00:01:04:ff
+ *=  [2]:[0]:[48]:[02:d0:10:01:04:01]:[32]:[10.104.0.11] RD 10.255.0.11:9
+                    10.255.0.11(spine4)
+                                                             0 65000 65101 i
+                    RT:65101:1004 RT:65101:5004 ET:8 Rmac:02:d0:00:01:04:ff
+Route Distinguisher: 10.255.0.12:6
+ *>  [2]:[0]:[48]:[02:d0:10:02:01:01] RD 10.255.0.12:6
+                    10.255.0.12(spine2)
+                                                             0 65000 65102 i
+                    RT:65102:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:02:01:01] RD 10.255.0.12:6
+                    10.255.0.12(spine1)
+                                                             0 65000 65102 i
+                    RT:65102:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:02:01:01] RD 10.255.0.12:6
+                    10.255.0.12(spine3)
+                                                             0 65000 65102 i
+                    RT:65102:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:02:01:01] RD 10.255.0.12:6
+                    10.255.0.12(spine4)
+                                                             0 65000 65102 i
+                    RT:65102:1001 ET:8
+Route Distinguisher: 10.255.0.12:7
+ *>  [2]:[0]:[48]:[02:d0:10:02:02:01] RD 10.255.0.12:7
+                    10.255.0.12(spine2)
+                                                             0 65000 65102 i
+                    RT:65102:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:02:02:01] RD 10.255.0.12:7
+                    10.255.0.12(spine1)
+                                                             0 65000 65102 i
+                    RT:65102:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:02:02:01] RD 10.255.0.12:7
+                    10.255.0.12(spine3)
+                                                             0 65000 65102 i
+                    RT:65102:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:02:02:01] RD 10.255.0.12:7
+                    10.255.0.12(spine4)
+                                                             0 65000 65102 i
+                    RT:65102:1002 ET:8
+Route Distinguisher: 10.255.0.12:8
+ *>  [2]:[0]:[48]:[02:d0:10:02:03:01] RD 10.255.0.12:8
+                    10.255.0.12(spine2)
+                                                             0 65000 65102 i
+                    RT:65102:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:02:03:01] RD 10.255.0.12:8
+                    10.255.0.12(spine1)
+                                                             0 65000 65102 i
+                    RT:65102:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:02:03:01] RD 10.255.0.12:8
+                    10.255.0.12(spine3)
+                                                             0 65000 65102 i
+                    RT:65102:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:02:03:01] RD 10.255.0.12:8
+                    10.255.0.12(spine4)
+                                                             0 65000 65102 i
+                    RT:65102:1003 ET:8
+Route Distinguisher: 10.255.0.12:9
+ *>  [2]:[0]:[48]:[02:d0:10:02:04:01] RD 10.255.0.12:9
+                    10.255.0.12(spine2)
+                                                             0 65000 65102 i
+                    RT:65102:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:02:04:01] RD 10.255.0.12:9
+                    10.255.0.12(spine1)
+                                                             0 65000 65102 i
+                    RT:65102:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:02:04:01] RD 10.255.0.12:9
+                    10.255.0.12(spine3)
+                                                             0 65000 65102 i
+                    RT:65102:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:02:04:01] RD 10.255.0.12:9
+                    10.255.0.12(spine4)
+                                                             0 65000 65102 i
+                    RT:65102:1004 ET:8
+Route Distinguisher: 10.255.0.13:3
+ *>  [2]:[0]:[48]:[02:d0:00:03:01:01]:[32]:[10.101.0.3] RD 10.255.0.13:3
+                    10.255.0.13(spine2)
+                                                             0 65000 65103 i
+                    RT:65103:1001 RT:65103:5001 ET:8 Rmac:02:d0:00:03:01:ff
+ *=  [2]:[0]:[48]:[02:d0:00:03:01:01]:[32]:[10.101.0.3] RD 10.255.0.13:3
+                    10.255.0.13(spine1)
+                                                             0 65000 65103 i
+                    RT:65103:1001 RT:65103:5001 ET:8 Rmac:02:d0:00:03:01:ff
+ *=  [2]:[0]:[48]:[02:d0:00:03:01:01]:[32]:[10.101.0.3] RD 10.255.0.13:3
+                    10.255.0.13(spine3)
+                                                             0 65000 65103 i
+                    RT:65103:1001 RT:65103:5001 ET:8 Rmac:02:d0:00:03:01:ff
+ *=  [2]:[0]:[48]:[02:d0:00:03:01:01]:[32]:[10.101.0.3] RD 10.255.0.13:3
+                    10.255.0.13(spine4)
+                                                             0 65000 65103 i
+                    RT:65103:1001 RT:65103:5001 ET:8 Rmac:02:d0:00:03:01:ff
+ *>  [2]:[0]:[48]:[02:d0:00:03:01:01]:[128]:[fe80::d0:ff:fe03:101] RD 10.255.0.13:3
+                    10.255.0.13(spine2)
+                                                             0 65000 65103 i
+                    RT:65103:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:03:01:01]:[128]:[fe80::d0:ff:fe03:101] RD 10.255.0.13:3
+                    10.255.0.13(spine1)
+                                                             0 65000 65103 i
+                    RT:65103:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:03:01:01]:[128]:[fe80::d0:ff:fe03:101] RD 10.255.0.13:3
+                    10.255.0.13(spine3)
+                                                             0 65000 65103 i
+                    RT:65103:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:03:01:01]:[128]:[fe80::d0:ff:fe03:101] RD 10.255.0.13:3
+                    10.255.0.13(spine4)
+                                                             0 65000 65103 i
+                    RT:65103:1001 ET:8
+ *>  [2]:[0]:[48]:[02:d0:10:03:01:01] RD 10.255.0.13:3
+                    10.255.0.13(spine2)
+                                                             0 65000 65103 i
+                    RT:65103:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:03:01:01] RD 10.255.0.13:3
+                    10.255.0.13(spine1)
+                                                             0 65000 65103 i
+                    RT:65103:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:03:01:01] RD 10.255.0.13:3
+                    10.255.0.13(spine3)
+                                                             0 65000 65103 i
+                    RT:65103:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:03:01:01] RD 10.255.0.13:3
+                    10.255.0.13(spine4)
+                                                             0 65000 65103 i
+                    RT:65103:1001 ET:8
+Route Distinguisher: 10.255.0.13:5
+ *>  [2]:[0]:[48]:[02:d0:00:03:02:01]:[32]:[10.102.0.3] RD 10.255.0.13:5
+                    10.255.0.13(spine2)
+                                                             0 65000 65103 i
+                    RT:65103:1002 RT:65103:5002 ET:8 Rmac:02:d0:00:03:02:ff
+ *=  [2]:[0]:[48]:[02:d0:00:03:02:01]:[32]:[10.102.0.3] RD 10.255.0.13:5
+                    10.255.0.13(spine1)
+                                                             0 65000 65103 i
+                    RT:65103:1002 RT:65103:5002 ET:8 Rmac:02:d0:00:03:02:ff
+ *=  [2]:[0]:[48]:[02:d0:00:03:02:01]:[32]:[10.102.0.3] RD 10.255.0.13:5
+                    10.255.0.13(spine3)
+                                                             0 65000 65103 i
+                    RT:65103:1002 RT:65103:5002 ET:8 Rmac:02:d0:00:03:02:ff
+ *=  [2]:[0]:[48]:[02:d0:00:03:02:01]:[32]:[10.102.0.3] RD 10.255.0.13:5
+                    10.255.0.13(spine4)
+                                                             0 65000 65103 i
+                    RT:65103:1002 RT:65103:5002 ET:8 Rmac:02:d0:00:03:02:ff
+ *>  [2]:[0]:[48]:[02:d0:00:03:02:01]:[128]:[fe80::d0:ff:fe03:201] RD 10.255.0.13:5
+                    10.255.0.13(spine2)
+                                                             0 65000 65103 i
+                    RT:65103:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:03:02:01]:[128]:[fe80::d0:ff:fe03:201] RD 10.255.0.13:5
+                    10.255.0.13(spine1)
+                                                             0 65000 65103 i
+                    RT:65103:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:03:02:01]:[128]:[fe80::d0:ff:fe03:201] RD 10.255.0.13:5
+                    10.255.0.13(spine3)
+                                                             0 65000 65103 i
+                    RT:65103:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:03:02:01]:[128]:[fe80::d0:ff:fe03:201] RD 10.255.0.13:5
+                    10.255.0.13(spine4)
+                                                             0 65000 65103 i
+                    RT:65103:1002 ET:8
+ *>  [2]:[0]:[48]:[02:d0:10:03:02:01] RD 10.255.0.13:5
+                    10.255.0.13(spine2)
+                                                             0 65000 65103 i
+                    RT:65103:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:03:02:01] RD 10.255.0.13:5
+                    10.255.0.13(spine1)
+                                                             0 65000 65103 i
+                    RT:65103:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:03:02:01] RD 10.255.0.13:5
+                    10.255.0.13(spine3)
+                                                             0 65000 65103 i
+                    RT:65103:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:03:02:01] RD 10.255.0.13:5
+                    10.255.0.13(spine4)
+                                                             0 65000 65103 i
+                    RT:65103:1002 ET:8
+Route Distinguisher: 10.255.0.13:8
+ *>  [2]:[0]:[48]:[02:d0:00:03:03:01]:[32]:[10.103.0.3] RD 10.255.0.13:8
+                    10.255.0.13(spine2)
+                                                             0 65000 65103 i
+                    RT:65103:1003 RT:65103:5003 ET:8 Rmac:02:d0:00:03:03:ff
+ *=  [2]:[0]:[48]:[02:d0:00:03:03:01]:[32]:[10.103.0.3] RD 10.255.0.13:8
+                    10.255.0.13(spine1)
+                                                             0 65000 65103 i
+                    RT:65103:1003 RT:65103:5003 ET:8 Rmac:02:d0:00:03:03:ff
+ *=  [2]:[0]:[48]:[02:d0:00:03:03:01]:[32]:[10.103.0.3] RD 10.255.0.13:8
+                    10.255.0.13(spine3)
+                                                             0 65000 65103 i
+                    RT:65103:1003 RT:65103:5003 ET:8 Rmac:02:d0:00:03:03:ff
+ *=  [2]:[0]:[48]:[02:d0:00:03:03:01]:[32]:[10.103.0.3] RD 10.255.0.13:8
+                    10.255.0.13(spine4)
+                                                             0 65000 65103 i
+                    RT:65103:1003 RT:65103:5003 ET:8 Rmac:02:d0:00:03:03:ff
+ *>  [2]:[0]:[48]:[02:d0:00:03:03:01]:[128]:[fe80::d0:ff:fe03:301] RD 10.255.0.13:8
+                    10.255.0.13(spine2)
+                                                             0 65000 65103 i
+                    RT:65103:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:03:03:01]:[128]:[fe80::d0:ff:fe03:301] RD 10.255.0.13:8
+                    10.255.0.13(spine1)
+                                                             0 65000 65103 i
+                    RT:65103:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:03:03:01]:[128]:[fe80::d0:ff:fe03:301] RD 10.255.0.13:8
+                    10.255.0.13(spine3)
+                                                             0 65000 65103 i
+                    RT:65103:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:03:03:01]:[128]:[fe80::d0:ff:fe03:301] RD 10.255.0.13:8
+                    10.255.0.13(spine4)
+                                                             0 65000 65103 i
+                    RT:65103:1003 ET:8
+ *>  [2]:[0]:[48]:[02:d0:10:03:03:01] RD 10.255.0.13:8
+                    10.255.0.13(spine2)
+                                                             0 65000 65103 i
+                    RT:65103:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:03:03:01] RD 10.255.0.13:8
+                    10.255.0.13(spine1)
+                                                             0 65000 65103 i
+                    RT:65103:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:03:03:01] RD 10.255.0.13:8
+                    10.255.0.13(spine3)
+                                                             0 65000 65103 i
+                    RT:65103:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:03:03:01] RD 10.255.0.13:8
+                    10.255.0.13(spine4)
+                                                             0 65000 65103 i
+                    RT:65103:1003 ET:8
+Route Distinguisher: 10.255.0.13:9
+ *>  [2]:[0]:[48]:[02:d0:00:03:04:01]:[32]:[10.104.0.3] RD 10.255.0.13:9
+                    10.255.0.13(spine2)
+                                                             0 65000 65103 i
+                    RT:65103:1004 RT:65103:5004 ET:8 Rmac:02:d0:00:03:04:ff
+ *=  [2]:[0]:[48]:[02:d0:00:03:04:01]:[32]:[10.104.0.3] RD 10.255.0.13:9
+                    10.255.0.13(spine1)
+                                                             0 65000 65103 i
+                    RT:65103:1004 RT:65103:5004 ET:8 Rmac:02:d0:00:03:04:ff
+ *=  [2]:[0]:[48]:[02:d0:00:03:04:01]:[32]:[10.104.0.3] RD 10.255.0.13:9
+                    10.255.0.13(spine3)
+                                                             0 65000 65103 i
+                    RT:65103:1004 RT:65103:5004 ET:8 Rmac:02:d0:00:03:04:ff
+ *=  [2]:[0]:[48]:[02:d0:00:03:04:01]:[32]:[10.104.0.3] RD 10.255.0.13:9
+                    10.255.0.13(spine4)
+                                                             0 65000 65103 i
+                    RT:65103:1004 RT:65103:5004 ET:8 Rmac:02:d0:00:03:04:ff
+ *>  [2]:[0]:[48]:[02:d0:00:03:04:01]:[128]:[fe80::d0:ff:fe03:401] RD 10.255.0.13:9
+                    10.255.0.13(spine2)
+                                                             0 65000 65103 i
+                    RT:65103:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:03:04:01]:[128]:[fe80::d0:ff:fe03:401] RD 10.255.0.13:9
+                    10.255.0.13(spine1)
+                                                             0 65000 65103 i
+                    RT:65103:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:03:04:01]:[128]:[fe80::d0:ff:fe03:401] RD 10.255.0.13:9
+                    10.255.0.13(spine3)
+                                                             0 65000 65103 i
+                    RT:65103:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:00:03:04:01]:[128]:[fe80::d0:ff:fe03:401] RD 10.255.0.13:9
+                    10.255.0.13(spine4)
+                                                             0 65000 65103 i
+                    RT:65103:1004 ET:8
+ *>  [2]:[0]:[48]:[02:d0:10:03:04:01] RD 10.255.0.13:9
+                    10.255.0.13(spine2)
+                                                             0 65000 65103 i
+                    RT:65103:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:03:04:01] RD 10.255.0.13:9
+                    10.255.0.13(spine1)
+                                                             0 65000 65103 i
+                    RT:65103:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:03:04:01] RD 10.255.0.13:9
+                    10.255.0.13(spine3)
+                                                             0 65000 65103 i
+                    RT:65103:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:03:04:01] RD 10.255.0.13:9
+                    10.255.0.13(spine4)
+                                                             0 65000 65103 i
+                    RT:65103:1004 ET:8
+Route Distinguisher: 10.255.0.14:6
+ *>  [2]:[0]:[48]:[02:d0:10:04:01:01] RD 10.255.0.14:6
+                    10.255.0.14(leaf-frr4)
+                                                         32768 i
+                    ET:8 RT:65104:1001
+Route Distinguisher: 10.255.0.14:7
+ *>  [2]:[0]:[48]:[02:d0:10:04:02:01] RD 10.255.0.14:7
+                    10.255.0.14(leaf-frr4)
+                                                         32768 i
+                    ET:8 RT:65104:1002
+Route Distinguisher: 10.255.0.14:8
+ *>  [2]:[0]:[48]:[02:d0:10:04:03:01] RD 10.255.0.14:8
+                    10.255.0.14(leaf-frr4)
+                                                         32768 i
+                    ET:8 RT:65104:1003
+Route Distinguisher: 10.255.0.14:9
+ *>  [2]:[0]:[48]:[02:d0:10:04:04:01] RD 10.255.0.14:9
+                    10.255.0.14(leaf-frr4)
+                                                         32768 i
+                    ET:8 RT:65104:1004
+Route Distinguisher: 10.255.0.15:2
+ *>  [2]:[0]:[48]:[02:d0:10:05:01:01] RD 10.255.0.15:2
+                    10.255.0.15(spine2)
+                                                             0 65000 65105 i
+                    RT:65105:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:05:01:01] RD 10.255.0.15:2
+                    10.255.0.15(spine1)
+                                                             0 65000 65105 i
+                    RT:65105:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:05:01:01] RD 10.255.0.15:2
+                    10.255.0.15(spine3)
+                                                             0 65000 65105 i
+                    RT:65105:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:05:01:01] RD 10.255.0.15:2
+                    10.255.0.15(spine4)
+                                                             0 65000 65105 i
+                    RT:65105:1001 ET:8
+ *>  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.101.0.5] RD 10.255.0.15:2
+                    10.255.0.15(spine2)
+                                                             0 65000 65105 i
+                    RT:65105:1001 RT:65105:5001 ET:8 Rmac:9e:e0:79:9f:28:63
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.101.0.5] RD 10.255.0.15:2
+                    10.255.0.15(spine1)
+                                                             0 65000 65105 i
+                    RT:65105:1001 RT:65105:5001 ET:8 Rmac:9e:e0:79:9f:28:63
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.101.0.5] RD 10.255.0.15:2
+                    10.255.0.15(spine3)
+                                                             0 65000 65105 i
+                    RT:65105:1001 RT:65105:5001 ET:8 Rmac:9e:e0:79:9f:28:63
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.101.0.5] RD 10.255.0.15:2
+                    10.255.0.15(spine4)
+                                                             0 65000 65105 i
+                    RT:65105:1001 RT:65105:5001 ET:8 Rmac:9e:e0:79:9f:28:63
+ *>  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:2
+                    10.255.0.15(spine2)
+                                                             0 65000 65105 i
+                    RT:65105:1001 ET:8
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:2
+                    10.255.0.15(spine1)
+                                                             0 65000 65105 i
+                    RT:65105:1001 ET:8
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:2
+                    10.255.0.15(spine3)
+                                                             0 65000 65105 i
+                    RT:65105:1001 ET:8
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:2
+                    10.255.0.15(spine4)
+                                                             0 65000 65105 i
+                    RT:65105:1001 ET:8
+Route Distinguisher: 10.255.0.15:3
+ *>  [2]:[0]:[48]:[02:d0:10:05:02:01] RD 10.255.0.15:3
+                    10.255.0.15(spine2)
+                                                             0 65000 65105 i
+                    RT:65105:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:05:02:01] RD 10.255.0.15:3
+                    10.255.0.15(spine1)
+                                                             0 65000 65105 i
+                    RT:65105:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:05:02:01] RD 10.255.0.15:3
+                    10.255.0.15(spine3)
+                                                             0 65000 65105 i
+                    RT:65105:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:05:02:01] RD 10.255.0.15:3
+                    10.255.0.15(spine4)
+                                                             0 65000 65105 i
+                    RT:65105:1002 ET:8
+ *>  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.102.0.5] RD 10.255.0.15:3
+                    10.255.0.15(spine2)
+                                                             0 65000 65105 i
+                    RT:65105:1002 RT:65105:5002 ET:8 Rmac:9e:e0:79:9f:28:63
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.102.0.5] RD 10.255.0.15:3
+                    10.255.0.15(spine1)
+                                                             0 65000 65105 i
+                    RT:65105:1002 RT:65105:5002 ET:8 Rmac:9e:e0:79:9f:28:63
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.102.0.5] RD 10.255.0.15:3
+                    10.255.0.15(spine3)
+                                                             0 65000 65105 i
+                    RT:65105:1002 RT:65105:5002 ET:8 Rmac:9e:e0:79:9f:28:63
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.102.0.5] RD 10.255.0.15:3
+                    10.255.0.15(spine4)
+                                                             0 65000 65105 i
+                    RT:65105:1002 RT:65105:5002 ET:8 Rmac:9e:e0:79:9f:28:63
+ *>  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:3
+                    10.255.0.15(spine2)
+                                                             0 65000 65105 i
+                    RT:65105:1002 ET:8
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:3
+                    10.255.0.15(spine1)
+                                                             0 65000 65105 i
+                    RT:65105:1002 ET:8
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:3
+                    10.255.0.15(spine3)
+                                                             0 65000 65105 i
+                    RT:65105:1002 ET:8
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:3
+                    10.255.0.15(spine4)
+                                                             0 65000 65105 i
+                    RT:65105:1002 ET:8
+Route Distinguisher: 10.255.0.15:4
+ *>  [2]:[0]:[48]:[02:d0:10:05:03:01] RD 10.255.0.15:4
+                    10.255.0.15(spine2)
+                                                             0 65000 65105 i
+                    RT:65105:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:05:03:01] RD 10.255.0.15:4
+                    10.255.0.15(spine1)
+                                                             0 65000 65105 i
+                    RT:65105:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:05:03:01] RD 10.255.0.15:4
+                    10.255.0.15(spine3)
+                                                             0 65000 65105 i
+                    RT:65105:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:05:03:01] RD 10.255.0.15:4
+                    10.255.0.15(spine4)
+                                                             0 65000 65105 i
+                    RT:65105:1003 ET:8
+ *>  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.103.0.5] RD 10.255.0.15:4
+                    10.255.0.15(spine2)
+                                                             0 65000 65105 i
+                    RT:65105:1003 RT:65105:5003 ET:8 Rmac:9e:e0:79:9f:28:63
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.103.0.5] RD 10.255.0.15:4
+                    10.255.0.15(spine1)
+                                                             0 65000 65105 i
+                    RT:65105:1003 RT:65105:5003 ET:8 Rmac:9e:e0:79:9f:28:63
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.103.0.5] RD 10.255.0.15:4
+                    10.255.0.15(spine3)
+                                                             0 65000 65105 i
+                    RT:65105:1003 RT:65105:5003 ET:8 Rmac:9e:e0:79:9f:28:63
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.103.0.5] RD 10.255.0.15:4
+                    10.255.0.15(spine4)
+                                                             0 65000 65105 i
+                    RT:65105:1003 RT:65105:5003 ET:8 Rmac:9e:e0:79:9f:28:63
+ *>  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:4
+                    10.255.0.15(spine2)
+                                                             0 65000 65105 i
+                    RT:65105:1003 ET:8
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:4
+                    10.255.0.15(spine1)
+                                                             0 65000 65105 i
+                    RT:65105:1003 ET:8
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:4
+                    10.255.0.15(spine3)
+                                                             0 65000 65105 i
+                    RT:65105:1003 ET:8
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:4
+                    10.255.0.15(spine4)
+                                                             0 65000 65105 i
+                    RT:65105:1003 ET:8
+Route Distinguisher: 10.255.0.15:5
+ *>  [2]:[0]:[48]:[02:d0:10:05:04:01] RD 10.255.0.15:5
+                    10.255.0.15(spine2)
+                                                             0 65000 65105 i
+                    RT:65105:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:05:04:01] RD 10.255.0.15:5
+                    10.255.0.15(spine1)
+                                                             0 65000 65105 i
+                    RT:65105:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:05:04:01] RD 10.255.0.15:5
+                    10.255.0.15(spine3)
+                                                             0 65000 65105 i
+                    RT:65105:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:05:04:01] RD 10.255.0.15:5
+                    10.255.0.15(spine4)
+                                                             0 65000 65105 i
+                    RT:65105:1004 ET:8
+ *>  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.104.0.5] RD 10.255.0.15:5
+                    10.255.0.15(spine2)
+                                                             0 65000 65105 i
+                    RT:65105:1004 RT:65105:5004 ET:8 Rmac:9e:e0:79:9f:28:63
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.104.0.5] RD 10.255.0.15:5
+                    10.255.0.15(spine1)
+                                                             0 65000 65105 i
+                    RT:65105:1004 RT:65105:5004 ET:8 Rmac:9e:e0:79:9f:28:63
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.104.0.5] RD 10.255.0.15:5
+                    10.255.0.15(spine3)
+                                                             0 65000 65105 i
+                    RT:65105:1004 RT:65105:5004 ET:8 Rmac:9e:e0:79:9f:28:63
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[32]:[10.104.0.5] RD 10.255.0.15:5
+                    10.255.0.15(spine4)
+                                                             0 65000 65105 i
+                    RT:65105:1004 RT:65105:5004 ET:8 Rmac:9e:e0:79:9f:28:63
+ *>  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:5
+                    10.255.0.15(spine2)
+                                                             0 65000 65105 i
+                    RT:65105:1004 ET:8
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:5
+                    10.255.0.15(spine1)
+                                                             0 65000 65105 i
+                    RT:65105:1004 ET:8
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:5
+                    10.255.0.15(spine3)
+                                                             0 65000 65105 i
+                    RT:65105:1004 ET:8
+ *=  [2]:[0]:[48]:[9e:e0:79:9f:28:63]:[128]:[fe80::9ce0:79ff:fe9f:2863] RD 10.255.0.15:5
+                    10.255.0.15(spine4)
+                                                             0 65000 65105 i
+                    RT:65105:1004 ET:8
+Route Distinguisher: 10.255.0.16:3
+ *>  [2]:[0]:[48]:[02:d0:10:06:01:01] RD 10.255.0.16:3
+                    10.255.0.16(spine2)
+                                                             0 65000 65106 i
+                    RT:65106:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:06:01:01] RD 10.255.0.16:3
+                    10.255.0.16(spine1)
+                                                             0 65000 65106 i
+                    RT:65106:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:06:01:01] RD 10.255.0.16:3
+                    10.255.0.16(spine3)
+                                                             0 65000 65106 i
+                    RT:65106:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:06:01:01] RD 10.255.0.16:3
+                    10.255.0.16(spine4)
+                                                             0 65000 65106 i
+                    RT:65106:1001 ET:8
+ *>  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.101.0.6] RD 10.255.0.16:3
+                    10.255.0.16(spine2)
+                                                             0 65000 65106 i
+                    RT:65106:1001 RT:65106:5001 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.101.0.6] RD 10.255.0.16:3
+                    10.255.0.16(spine1)
+                                                             0 65000 65106 i
+                    RT:65106:1001 RT:65106:5001 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.101.0.6] RD 10.255.0.16:3
+                    10.255.0.16(spine3)
+                                                             0 65000 65106 i
+                    RT:65106:1001 RT:65106:5001 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.101.0.6] RD 10.255.0.16:3
+                    10.255.0.16(spine4)
+                                                             0 65000 65106 i
+                    RT:65106:1001 RT:65106:5001 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *>  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:3
+                    10.255.0.16(spine2)
+                                                             0 65000 65106 i
+                    RT:65106:1001 ET:8
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:3
+                    10.255.0.16(spine1)
+                                                             0 65000 65106 i
+                    RT:65106:1001 ET:8
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:3
+                    10.255.0.16(spine3)
+                                                             0 65000 65106 i
+                    RT:65106:1001 ET:8
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:3
+                    10.255.0.16(spine4)
+                                                             0 65000 65106 i
+                    RT:65106:1001 ET:8
+Route Distinguisher: 10.255.0.16:4
+ *>  [2]:[0]:[48]:[02:d0:10:06:02:01] RD 10.255.0.16:4
+                    10.255.0.16(spine2)
+                                                             0 65000 65106 i
+                    RT:65106:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:06:02:01] RD 10.255.0.16:4
+                    10.255.0.16(spine1)
+                                                             0 65000 65106 i
+                    RT:65106:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:06:02:01] RD 10.255.0.16:4
+                    10.255.0.16(spine3)
+                                                             0 65000 65106 i
+                    RT:65106:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:06:02:01] RD 10.255.0.16:4
+                    10.255.0.16(spine4)
+                                                             0 65000 65106 i
+                    RT:65106:1002 ET:8
+ *>  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.102.0.6] RD 10.255.0.16:4
+                    10.255.0.16(spine2)
+                                                             0 65000 65106 i
+                    RT:65106:1002 RT:65106:5002 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.102.0.6] RD 10.255.0.16:4
+                    10.255.0.16(spine1)
+                                                             0 65000 65106 i
+                    RT:65106:1002 RT:65106:5002 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.102.0.6] RD 10.255.0.16:4
+                    10.255.0.16(spine3)
+                                                             0 65000 65106 i
+                    RT:65106:1002 RT:65106:5002 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.102.0.6] RD 10.255.0.16:4
+                    10.255.0.16(spine4)
+                                                             0 65000 65106 i
+                    RT:65106:1002 RT:65106:5002 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *>  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:4
+                    10.255.0.16(spine2)
+                                                             0 65000 65106 i
+                    RT:65106:1002 ET:8
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:4
+                    10.255.0.16(spine1)
+                                                             0 65000 65106 i
+                    RT:65106:1002 ET:8
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:4
+                    10.255.0.16(spine3)
+                                                             0 65000 65106 i
+                    RT:65106:1002 ET:8
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:4
+                    10.255.0.16(spine4)
+                                                             0 65000 65106 i
+                    RT:65106:1002 ET:8
+Route Distinguisher: 10.255.0.16:5
+ *>  [2]:[0]:[48]:[02:d0:10:06:03:01] RD 10.255.0.16:5
+                    10.255.0.16(spine2)
+                                                             0 65000 65106 i
+                    RT:65106:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:06:03:01] RD 10.255.0.16:5
+                    10.255.0.16(spine1)
+                                                             0 65000 65106 i
+                    RT:65106:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:06:03:01] RD 10.255.0.16:5
+                    10.255.0.16(spine3)
+                                                             0 65000 65106 i
+                    RT:65106:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:06:03:01] RD 10.255.0.16:5
+                    10.255.0.16(spine4)
+                                                             0 65000 65106 i
+                    RT:65106:1003 ET:8
+ *>  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.103.0.6] RD 10.255.0.16:5
+                    10.255.0.16(spine2)
+                                                             0 65000 65106 i
+                    RT:65106:1003 RT:65106:5003 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.103.0.6] RD 10.255.0.16:5
+                    10.255.0.16(spine1)
+                                                             0 65000 65106 i
+                    RT:65106:1003 RT:65106:5003 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.103.0.6] RD 10.255.0.16:5
+                    10.255.0.16(spine3)
+                                                             0 65000 65106 i
+                    RT:65106:1003 RT:65106:5003 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.103.0.6] RD 10.255.0.16:5
+                    10.255.0.16(spine4)
+                                                             0 65000 65106 i
+                    RT:65106:1003 RT:65106:5003 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *>  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:5
+                    10.255.0.16(spine2)
+                                                             0 65000 65106 i
+                    RT:65106:1003 ET:8
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:5
+                    10.255.0.16(spine1)
+                                                             0 65000 65106 i
+                    RT:65106:1003 ET:8
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:5
+                    10.255.0.16(spine3)
+                                                             0 65000 65106 i
+                    RT:65106:1003 ET:8
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:5
+                    10.255.0.16(spine4)
+                                                             0 65000 65106 i
+                    RT:65106:1003 ET:8
+Route Distinguisher: 10.255.0.16:6
+ *>  [2]:[0]:[48]:[02:d0:10:06:04:01] RD 10.255.0.16:6
+                    10.255.0.16(spine2)
+                                                             0 65000 65106 i
+                    RT:65106:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:06:04:01] RD 10.255.0.16:6
+                    10.255.0.16(spine1)
+                                                             0 65000 65106 i
+                    RT:65106:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:06:04:01] RD 10.255.0.16:6
+                    10.255.0.16(spine3)
+                                                             0 65000 65106 i
+                    RT:65106:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:06:04:01] RD 10.255.0.16:6
+                    10.255.0.16(spine4)
+                                                             0 65000 65106 i
+                    RT:65106:1004 ET:8
+ *>  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.104.0.6] RD 10.255.0.16:6
+                    10.255.0.16(spine2)
+                                                             0 65000 65106 i
+                    RT:65106:1004 RT:65106:5004 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.104.0.6] RD 10.255.0.16:6
+                    10.255.0.16(spine1)
+                                                             0 65000 65106 i
+                    RT:65106:1004 RT:65106:5004 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.104.0.6] RD 10.255.0.16:6
+                    10.255.0.16(spine3)
+                                                             0 65000 65106 i
+                    RT:65106:1004 RT:65106:5004 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[32]:[10.104.0.6] RD 10.255.0.16:6
+                    10.255.0.16(spine4)
+                                                             0 65000 65106 i
+                    RT:65106:1004 RT:65106:5004 ET:8 Rmac:4e:42:0f:8f:a4:e7
+ *>  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:6
+                    10.255.0.16(spine2)
+                                                             0 65000 65106 i
+                    RT:65106:1004 ET:8
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:6
+                    10.255.0.16(spine1)
+                                                             0 65000 65106 i
+                    RT:65106:1004 ET:8
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:6
+                    10.255.0.16(spine3)
+                                                             0 65000 65106 i
+                    RT:65106:1004 ET:8
+ *=  [2]:[0]:[48]:[4e:42:0f:8f:a4:e7]:[128]:[fe80::4c42:fff:fe8f:a4e7] RD 10.255.0.16:6
+                    10.255.0.16(spine4)
+                                                             0 65000 65106 i
+                    RT:65106:1004 ET:8
+Route Distinguisher: 10.255.0.17:3
+ *>  [2]:[0]:[48]:[02:d0:10:07:01:01] RD 10.255.0.17:3
+                    10.255.0.17(spine2)
+                                                             0 65000 65107 i
+                    RT:65107:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:07:01:01] RD 10.255.0.17:3
+                    10.255.0.17(spine1)
+                                                             0 65000 65107 i
+                    RT:65107:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:07:01:01] RD 10.255.0.17:3
+                    10.255.0.17(spine3)
+                                                             0 65000 65107 i
+                    RT:65107:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:07:01:01] RD 10.255.0.17:3
+                    10.255.0.17(spine4)
+                                                             0 65000 65107 i
+                    RT:65107:1001 ET:8
+ *>  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.101.0.7] RD 10.255.0.17:3
+                    10.255.0.17(spine2)
+                                                             0 65000 65107 i
+                    RT:65107:1001 RT:65107:5001 ET:8 Rmac:76:16:df:c1:14:69
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.101.0.7] RD 10.255.0.17:3
+                    10.255.0.17(spine1)
+                                                             0 65000 65107 i
+                    RT:65107:1001 RT:65107:5001 ET:8 Rmac:76:16:df:c1:14:69
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.101.0.7] RD 10.255.0.17:3
+                    10.255.0.17(spine3)
+                                                             0 65000 65107 i
+                    RT:65107:1001 RT:65107:5001 ET:8 Rmac:76:16:df:c1:14:69
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.101.0.7] RD 10.255.0.17:3
+                    10.255.0.17(spine4)
+                                                             0 65000 65107 i
+                    RT:65107:1001 RT:65107:5001 ET:8 Rmac:76:16:df:c1:14:69
+ *>  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:3
+                    10.255.0.17(spine2)
+                                                             0 65000 65107 i
+                    RT:65107:1001 ET:8
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:3
+                    10.255.0.17(spine1)
+                                                             0 65000 65107 i
+                    RT:65107:1001 ET:8
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:3
+                    10.255.0.17(spine3)
+                                                             0 65000 65107 i
+                    RT:65107:1001 ET:8
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:3
+                    10.255.0.17(spine4)
+                                                             0 65000 65107 i
+                    RT:65107:1001 ET:8
+Route Distinguisher: 10.255.0.17:4
+ *>  [2]:[0]:[48]:[02:d0:10:07:02:01] RD 10.255.0.17:4
+                    10.255.0.17(spine2)
+                                                             0 65000 65107 i
+                    RT:65107:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:07:02:01] RD 10.255.0.17:4
+                    10.255.0.17(spine1)
+                                                             0 65000 65107 i
+                    RT:65107:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:07:02:01] RD 10.255.0.17:4
+                    10.255.0.17(spine3)
+                                                             0 65000 65107 i
+                    RT:65107:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:07:02:01] RD 10.255.0.17:4
+                    10.255.0.17(spine4)
+                                                             0 65000 65107 i
+                    RT:65107:1002 ET:8
+ *>  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.102.0.7] RD 10.255.0.17:4
+                    10.255.0.17(spine2)
+                                                             0 65000 65107 i
+                    RT:65107:1002 RT:65107:5002 ET:8 Rmac:76:16:df:c1:14:69
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.102.0.7] RD 10.255.0.17:4
+                    10.255.0.17(spine1)
+                                                             0 65000 65107 i
+                    RT:65107:1002 RT:65107:5002 ET:8 Rmac:76:16:df:c1:14:69
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.102.0.7] RD 10.255.0.17:4
+                    10.255.0.17(spine3)
+                                                             0 65000 65107 i
+                    RT:65107:1002 RT:65107:5002 ET:8 Rmac:76:16:df:c1:14:69
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.102.0.7] RD 10.255.0.17:4
+                    10.255.0.17(spine4)
+                                                             0 65000 65107 i
+                    RT:65107:1002 RT:65107:5002 ET:8 Rmac:76:16:df:c1:14:69
+ *>  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:4
+                    10.255.0.17(spine2)
+                                                             0 65000 65107 i
+                    RT:65107:1002 ET:8
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:4
+                    10.255.0.17(spine1)
+                                                             0 65000 65107 i
+                    RT:65107:1002 ET:8
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:4
+                    10.255.0.17(spine3)
+                                                             0 65000 65107 i
+                    RT:65107:1002 ET:8
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:4
+                    10.255.0.17(spine4)
+                                                             0 65000 65107 i
+                    RT:65107:1002 ET:8
+Route Distinguisher: 10.255.0.17:5
+ *>  [2]:[0]:[48]:[02:d0:10:07:03:01] RD 10.255.0.17:5
+                    10.255.0.17(spine2)
+                                                             0 65000 65107 i
+                    RT:65107:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:07:03:01] RD 10.255.0.17:5
+                    10.255.0.17(spine1)
+                                                             0 65000 65107 i
+                    RT:65107:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:07:03:01] RD 10.255.0.17:5
+                    10.255.0.17(spine3)
+                                                             0 65000 65107 i
+                    RT:65107:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:07:03:01] RD 10.255.0.17:5
+                    10.255.0.17(spine4)
+                                                             0 65000 65107 i
+                    RT:65107:1003 ET:8
+ *>  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.103.0.7] RD 10.255.0.17:5
+                    10.255.0.17(spine2)
+                                                             0 65000 65107 i
+                    RT:65107:1003 RT:65107:5003 ET:8 Rmac:76:16:df:c1:14:69
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.103.0.7] RD 10.255.0.17:5
+                    10.255.0.17(spine1)
+                                                             0 65000 65107 i
+                    RT:65107:1003 RT:65107:5003 ET:8 Rmac:76:16:df:c1:14:69
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.103.0.7] RD 10.255.0.17:5
+                    10.255.0.17(spine3)
+                                                             0 65000 65107 i
+                    RT:65107:1003 RT:65107:5003 ET:8 Rmac:76:16:df:c1:14:69
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.103.0.7] RD 10.255.0.17:5
+                    10.255.0.17(spine4)
+                                                             0 65000 65107 i
+                    RT:65107:1003 RT:65107:5003 ET:8 Rmac:76:16:df:c1:14:69
+ *>  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:5
+                    10.255.0.17(spine2)
+                                                             0 65000 65107 i
+                    RT:65107:1003 ET:8
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:5
+                    10.255.0.17(spine1)
+                                                             0 65000 65107 i
+                    RT:65107:1003 ET:8
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:5
+                    10.255.0.17(spine3)
+                                                             0 65000 65107 i
+                    RT:65107:1003 ET:8
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:5
+                    10.255.0.17(spine4)
+                                                             0 65000 65107 i
+                    RT:65107:1003 ET:8
+Route Distinguisher: 10.255.0.17:6
+ *>  [2]:[0]:[48]:[02:d0:10:07:04:01] RD 10.255.0.17:6
+                    10.255.0.17(spine2)
+                                                             0 65000 65107 i
+                    RT:65107:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:07:04:01] RD 10.255.0.17:6
+                    10.255.0.17(spine1)
+                                                             0 65000 65107 i
+                    RT:65107:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:07:04:01] RD 10.255.0.17:6
+                    10.255.0.17(spine3)
+                                                             0 65000 65107 i
+                    RT:65107:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:07:04:01] RD 10.255.0.17:6
+                    10.255.0.17(spine4)
+                                                             0 65000 65107 i
+                    RT:65107:1004 ET:8
+ *>  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.104.0.7] RD 10.255.0.17:6
+                    10.255.0.17(spine2)
+                                                             0 65000 65107 i
+                    RT:65107:1004 RT:65107:5004 ET:8 Rmac:76:16:df:c1:14:69
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.104.0.7] RD 10.255.0.17:6
+                    10.255.0.17(spine1)
+                                                             0 65000 65107 i
+                    RT:65107:1004 RT:65107:5004 ET:8 Rmac:76:16:df:c1:14:69
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.104.0.7] RD 10.255.0.17:6
+                    10.255.0.17(spine3)
+                                                             0 65000 65107 i
+                    RT:65107:1004 RT:65107:5004 ET:8 Rmac:76:16:df:c1:14:69
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[32]:[10.104.0.7] RD 10.255.0.17:6
+                    10.255.0.17(spine4)
+                                                             0 65000 65107 i
+                    RT:65107:1004 RT:65107:5004 ET:8 Rmac:76:16:df:c1:14:69
+ *>  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:6
+                    10.255.0.17(spine2)
+                                                             0 65000 65107 i
+                    RT:65107:1004 ET:8
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:6
+                    10.255.0.17(spine1)
+                                                             0 65000 65107 i
+                    RT:65107:1004 ET:8
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:6
+                    10.255.0.17(spine3)
+                                                             0 65000 65107 i
+                    RT:65107:1004 ET:8
+ *=  [2]:[0]:[48]:[76:16:df:c1:14:69]:[128]:[fe80::7416:dfff:fec1:1469] RD 10.255.0.17:6
+                    10.255.0.17(spine4)
+                                                             0 65000 65107 i
+                    RT:65107:1004 ET:8
+Route Distinguisher: 10.255.0.18:2
+ *>  [2]:[0]:[48]:[02:d0:10:08:01:01] RD 10.255.0.18:2
+                    10.255.0.18(spine2)
+                                                             0 65000 65108 i
+                    RT:65108:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:08:01:01] RD 10.255.0.18:2
+                    10.255.0.18(spine1)
+                                                             0 65000 65108 i
+                    RT:65108:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:08:01:01] RD 10.255.0.18:2
+                    10.255.0.18(spine3)
+                                                             0 65000 65108 i
+                    RT:65108:1001 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:08:01:01] RD 10.255.0.18:2
+                    10.255.0.18(spine4)
+                                                             0 65000 65108 i
+                    RT:65108:1001 ET:8
+ *>  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.101.0.8] RD 10.255.0.18:2
+                    10.255.0.18(spine2)
+                                                             0 65000 65108 i
+                    RT:65108:1001 RT:65108:5001 ET:8 Rmac:62:12:80:09:cd:49
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.101.0.8] RD 10.255.0.18:2
+                    10.255.0.18(spine1)
+                                                             0 65000 65108 i
+                    RT:65108:1001 RT:65108:5001 ET:8 Rmac:62:12:80:09:cd:49
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.101.0.8] RD 10.255.0.18:2
+                    10.255.0.18(spine3)
+                                                             0 65000 65108 i
+                    RT:65108:1001 RT:65108:5001 ET:8 Rmac:62:12:80:09:cd:49
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.101.0.8] RD 10.255.0.18:2
+                    10.255.0.18(spine4)
+                                                             0 65000 65108 i
+                    RT:65108:1001 RT:65108:5001 ET:8 Rmac:62:12:80:09:cd:49
+ *>  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:2
+                    10.255.0.18(spine2)
+                                                             0 65000 65108 i
+                    RT:65108:1001 ET:8
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:2
+                    10.255.0.18(spine1)
+                                                             0 65000 65108 i
+                    RT:65108:1001 ET:8
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:2
+                    10.255.0.18(spine3)
+                                                             0 65000 65108 i
+                    RT:65108:1001 ET:8
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:2
+                    10.255.0.18(spine4)
+                                                             0 65000 65108 i
+                    RT:65108:1001 ET:8
+Route Distinguisher: 10.255.0.18:3
+ *>  [2]:[0]:[48]:[02:d0:10:08:02:01] RD 10.255.0.18:3
+                    10.255.0.18(spine2)
+                                                             0 65000 65108 i
+                    RT:65108:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:08:02:01] RD 10.255.0.18:3
+                    10.255.0.18(spine1)
+                                                             0 65000 65108 i
+                    RT:65108:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:08:02:01] RD 10.255.0.18:3
+                    10.255.0.18(spine3)
+                                                             0 65000 65108 i
+                    RT:65108:1002 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:08:02:01] RD 10.255.0.18:3
+                    10.255.0.18(spine4)
+                                                             0 65000 65108 i
+                    RT:65108:1002 ET:8
+ *>  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.102.0.8] RD 10.255.0.18:3
+                    10.255.0.18(spine2)
+                                                             0 65000 65108 i
+                    RT:65108:1002 RT:65108:5002 ET:8 Rmac:62:12:80:09:cd:49
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.102.0.8] RD 10.255.0.18:3
+                    10.255.0.18(spine1)
+                                                             0 65000 65108 i
+                    RT:65108:1002 RT:65108:5002 ET:8 Rmac:62:12:80:09:cd:49
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.102.0.8] RD 10.255.0.18:3
+                    10.255.0.18(spine3)
+                                                             0 65000 65108 i
+                    RT:65108:1002 RT:65108:5002 ET:8 Rmac:62:12:80:09:cd:49
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.102.0.8] RD 10.255.0.18:3
+                    10.255.0.18(spine4)
+                                                             0 65000 65108 i
+                    RT:65108:1002 RT:65108:5002 ET:8 Rmac:62:12:80:09:cd:49
+ *>  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:3
+                    10.255.0.18(spine2)
+                                                             0 65000 65108 i
+                    RT:65108:1002 ET:8
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:3
+                    10.255.0.18(spine1)
+                                                             0 65000 65108 i
+                    RT:65108:1002 ET:8
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:3
+                    10.255.0.18(spine3)
+                                                             0 65000 65108 i
+                    RT:65108:1002 ET:8
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:3
+                    10.255.0.18(spine4)
+                                                             0 65000 65108 i
+                    RT:65108:1002 ET:8
+Route Distinguisher: 10.255.0.18:4
+ *>  [2]:[0]:[48]:[02:d0:10:08:03:01] RD 10.255.0.18:4
+                    10.255.0.18(spine2)
+                                                             0 65000 65108 i
+                    RT:65108:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:08:03:01] RD 10.255.0.18:4
+                    10.255.0.18(spine1)
+                                                             0 65000 65108 i
+                    RT:65108:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:08:03:01] RD 10.255.0.18:4
+                    10.255.0.18(spine3)
+                                                             0 65000 65108 i
+                    RT:65108:1003 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:08:03:01] RD 10.255.0.18:4
+                    10.255.0.18(spine4)
+                                                             0 65000 65108 i
+                    RT:65108:1003 ET:8
+ *>  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.103.0.8] RD 10.255.0.18:4
+                    10.255.0.18(spine2)
+                                                             0 65000 65108 i
+                    RT:65108:1003 RT:65108:5003 ET:8 Rmac:62:12:80:09:cd:49
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.103.0.8] RD 10.255.0.18:4
+                    10.255.0.18(spine1)
+                                                             0 65000 65108 i
+                    RT:65108:1003 RT:65108:5003 ET:8 Rmac:62:12:80:09:cd:49
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.103.0.8] RD 10.255.0.18:4
+                    10.255.0.18(spine3)
+                                                             0 65000 65108 i
+                    RT:65108:1003 RT:65108:5003 ET:8 Rmac:62:12:80:09:cd:49
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.103.0.8] RD 10.255.0.18:4
+                    10.255.0.18(spine4)
+                                                             0 65000 65108 i
+                    RT:65108:1003 RT:65108:5003 ET:8 Rmac:62:12:80:09:cd:49
+ *>  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:4
+                    10.255.0.18(spine2)
+                                                             0 65000 65108 i
+                    RT:65108:1003 ET:8
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:4
+                    10.255.0.18(spine1)
+                                                             0 65000 65108 i
+                    RT:65108:1003 ET:8
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:4
+                    10.255.0.18(spine3)
+                                                             0 65000 65108 i
+                    RT:65108:1003 ET:8
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:4
+                    10.255.0.18(spine4)
+                                                             0 65000 65108 i
+                    RT:65108:1003 ET:8
+Route Distinguisher: 10.255.0.18:5
+ *>  [2]:[0]:[48]:[02:d0:10:08:04:01] RD 10.255.0.18:5
+                    10.255.0.18(spine2)
+                                                             0 65000 65108 i
+                    RT:65108:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:08:04:01] RD 10.255.0.18:5
+                    10.255.0.18(spine1)
+                                                             0 65000 65108 i
+                    RT:65108:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:08:04:01] RD 10.255.0.18:5
+                    10.255.0.18(spine3)
+                                                             0 65000 65108 i
+                    RT:65108:1004 ET:8
+ *=  [2]:[0]:[48]:[02:d0:10:08:04:01] RD 10.255.0.18:5
+                    10.255.0.18(spine4)
+                                                             0 65000 65108 i
+                    RT:65108:1004 ET:8
+ *>  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.104.0.8] RD 10.255.0.18:5
+                    10.255.0.18(spine2)
+                                                             0 65000 65108 i
+                    RT:65108:1004 RT:65108:5004 ET:8 Rmac:62:12:80:09:cd:49
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.104.0.8] RD 10.255.0.18:5
+                    10.255.0.18(spine1)
+                                                             0 65000 65108 i
+                    RT:65108:1004 RT:65108:5004 ET:8 Rmac:62:12:80:09:cd:49
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.104.0.8] RD 10.255.0.18:5
+                    10.255.0.18(spine3)
+                                                             0 65000 65108 i
+                    RT:65108:1004 RT:65108:5004 ET:8 Rmac:62:12:80:09:cd:49
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[32]:[10.104.0.8] RD 10.255.0.18:5
+                    10.255.0.18(spine4)
+                                                             0 65000 65108 i
+                    RT:65108:1004 RT:65108:5004 ET:8 Rmac:62:12:80:09:cd:49
+ *>  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:5
+                    10.255.0.18(spine2)
+                                                             0 65000 65108 i
+                    RT:65108:1004 ET:8
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:5
+                    10.255.0.18(spine1)
+                                                             0 65000 65108 i
+                    RT:65108:1004 ET:8
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:5
+                    10.255.0.18(spine3)
+                                                             0 65000 65108 i
+                    RT:65108:1004 ET:8
+ *=  [2]:[0]:[48]:[62:12:80:09:cd:49]:[128]:[fe80::6012:80ff:fe09:cd49] RD 10.255.0.18:5
+                    10.255.0.18(spine4)
+                                                             0 65000 65108 i
+                    RT:65108:1004 ET:8
+
+Displayed 84 prefixes (324 paths) (of requested type)

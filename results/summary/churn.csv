@@ -1,0 +1,6 @@
+detector,alert_episodes,distinct_leaf_keys,cleared_after_median_s,cleared_after_max_s,never_cleared,episodes_by_kind_reason,leaf_polls_with_alert
+full,71,65,39.04,211.70,43,"{""fdb:orphan"": 71}",
+no_history,71,65,40.37,212.90,43,"{""fdb:orphan"": 71}",
+no_liveness,71,65,39.04,211.70,43,"{""fdb:orphan"": 71}",
+poller (10 s snapshot),132,124,,,,"{""fdb"": 91, ""neigh"": 2, ""route"": 25, ""underlay"": 14}",458/960
+"poller, 2 consecutive polls",70,64,,,,"{""fdb"": 70}",429/960

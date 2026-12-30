@@ -1,0 +1,2 @@
+class,category,trials,excluded,unconfirmed_pos,unconfirmed_neg,negative_kind,full_detected,no_history_detected,no_liveness_detected,poller_detected,full_neg_with_alert,no_history_neg_with_alert,no_liveness_neg_with_alert,poller_neg_with_alert
+b3_fpm_use_nhg,upstream_bug,40,0,0,0,event-driven,20/20,20/20,20/20,20/20,0/20,0/20,0/20,0/20

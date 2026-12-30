@@ -1,0 +1,121 @@
+{
+ "taken_wall": 1798614442.4389904,
+ "leaves": {
+  "leaf-sonic1": {
+   "crm_nexthop_group_used": "5",
+   "asic_next_hop_groups": 5,
+   "asic_groups_referenced_by_no_route": [
+    {
+     "oid": "oid:0x5000000000304",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x5000000000340",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x5000000000372",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x5000000000215",
+     "members": 3
+    }
+   ]
+  },
+  "leaf-sonic2": {
+   "crm_nexthop_group_used": "10",
+   "asic_next_hop_groups": 11,
+   "asic_groups_referenced_by_no_route": [
+    {
+     "oid": "oid:0x5000000000423",
+     "members": 0
+    },
+    {
+     "oid": "oid:0x500000000025f",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x5000000000338",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x50000000002a1",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x500000000034f",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x5000000000321",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x5000000000300",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x50000000002bc",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x50000000003ad",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x50000000001fd",
+     "members": 3
+    }
+   ]
+  },
+  "leaf-sonic3": {
+   "crm_nexthop_group_used": "3",
+   "asic_next_hop_groups": 3,
+   "asic_groups_referenced_by_no_route": [
+    {
+     "oid": "oid:0x50000000001fa",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x500000000028d",
+     "members": 3
+    }
+   ]
+  },
+  "leaf-sonic4": {
+   "crm_nexthop_group_used": "7",
+   "asic_next_hop_groups": 8,
+   "asic_groups_referenced_by_no_route": [
+    {
+     "oid": "oid:0x50000000003aa",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x5000000000344",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x5000000000238",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x50000000003cc",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x50000000002ec",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x500000000026c",
+     "members": 3
+    },
+    {
+     "oid": "oid:0x50000000002c5",
+     "members": 3
+    }
+   ]
+  }
+ }
+}

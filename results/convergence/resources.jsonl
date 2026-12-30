@@ -1,0 +1,30 @@
+{"phase": "idle", "block": 0, "daemon": true, "wall_s": 30.001, "bgpd_cpu_s": 3.05, "daemon_cpu_s": 10.64, "daemon_rss_mib": 550.7}
+{"phase": "churn", "block": 0, "daemon": true, "wall_s": 46.303, "bgpd_cpu_s": 20.67, "daemon_cpu_s": 72.32, "daemon_rss_mib": 569.8}
+{"phase": "idle", "block": 1, "daemon": false, "wall_s": 30.001, "bgpd_cpu_s": 0.11}
+{"phase": "churn", "block": 1, "daemon": false, "wall_s": 44.857, "bgpd_cpu_s": 0.47}
+{"phase": "idle", "block": 2, "daemon": false, "wall_s": 30.001, "bgpd_cpu_s": 0.14}
+{"phase": "churn", "block": 2, "daemon": false, "wall_s": 44.91, "bgpd_cpu_s": 0.44}
+{"phase": "idle", "block": 3, "daemon": true, "wall_s": 30.001, "bgpd_cpu_s": 2.54, "daemon_cpu_s": 8.1, "daemon_rss_mib": 545.7}
+{"phase": "churn", "block": 3, "daemon": true, "wall_s": 45.794, "bgpd_cpu_s": 18.8, "daemon_cpu_s": 61.1, "daemon_rss_mib": 570.3}
+{"phase": "idle", "block": 4, "daemon": false, "wall_s": 30.0, "bgpd_cpu_s": 0.13}
+{"phase": "churn", "block": 4, "daemon": false, "wall_s": 46.722, "bgpd_cpu_s": 0.44}
+{"phase": "idle", "block": 5, "daemon": false, "wall_s": 30.0, "bgpd_cpu_s": 0.12}
+{"phase": "churn", "block": 5, "daemon": false, "wall_s": 46.78, "bgpd_cpu_s": 0.95}
+{"phase": "idle", "block": 6, "daemon": false, "wall_s": 30.001, "bgpd_cpu_s": 0.23}
+{"phase": "churn", "block": 6, "daemon": false, "wall_s": 48.352, "bgpd_cpu_s": 0.98}
+{"phase": "churn", "block": 7, "daemon": false, "wall_s": 46.569, "bgpd_cpu_s": 0.97}
+{"phase": "idle", "block": 8, "daemon": true, "wall_s": 30.003, "bgpd_cpu_s": 3.12, "daemon_cpu_s": 8.63, "daemon_rss_mib": 543.8}
+{"phase": "churn", "block": 8, "daemon": true, "wall_s": 45.508, "bgpd_cpu_s": 20.04, "daemon_cpu_s": 58.15, "daemon_rss_mib": 566.3}
+{"phase": "churn", "block": 9, "daemon": false, "wall_s": 49.02, "bgpd_cpu_s": 1.02}
+{"phase": "idle", "block": 10, "daemon": true, "wall_s": 30.002, "bgpd_cpu_s": 2.93, "daemon_cpu_s": 7.97, "daemon_rss_mib": 544.5}
+{"phase": "churn", "block": 10, "daemon": true, "wall_s": 46.618, "bgpd_cpu_s": 20.12, "daemon_cpu_s": 58.17, "daemon_rss_mib": 573.4}
+{"phase": "churn", "block": 11, "daemon": false, "wall_s": 44.816, "bgpd_cpu_s": 0.88}
+{"phase": "idle", "block": 12, "daemon": true, "wall_s": 30.002, "bgpd_cpu_s": 3.0, "daemon_cpu_s": 7.76, "daemon_rss_mib": 545.1}
+{"phase": "churn", "block": 12, "daemon": true, "wall_s": 46.044, "bgpd_cpu_s": 19.47, "daemon_cpu_s": 56.84, "daemon_rss_mib": 572.0}
+{"phase": "churn", "block": 13, "daemon": true, "wall_s": 46.333, "bgpd_cpu_s": 21.66, "daemon_cpu_s": 66.04, "daemon_rss_mib": 566.2}
+{"phase": "churn", "block": 14, "daemon": true, "wall_s": 45.959, "bgpd_cpu_s": 21.21, "daemon_cpu_s": 63.61, "daemon_rss_mib": 569.4}
+{"phase": "churn", "block": 15, "daemon": true, "wall_s": 47.136, "bgpd_cpu_s": 21.27, "daemon_cpu_s": 59.98, "daemon_rss_mib": 570.0}
+{"phase": "churn", "block": 16, "daemon": true, "wall_s": 46.521, "bgpd_cpu_s": 19.88, "daemon_cpu_s": 57.13, "daemon_rss_mib": 570.2}
+{"phase": "churn", "block": 17, "daemon": false, "wall_s": 45.881, "bgpd_cpu_s": 0.88}
+{"phase": "churn", "block": 18, "daemon": false, "wall_s": 44.727, "bgpd_cpu_s": 0.98}
+{"phase": "churn", "block": 19, "daemon": true, "wall_s": 45.387, "bgpd_cpu_s": 20.44, "daemon_cpu_s": 58.06, "daemon_rss_mib": 566.8}

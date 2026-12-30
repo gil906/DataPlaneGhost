@@ -1,0 +1,70 @@
+{
+ "seed": 1,
+ "trials_per_polarity": 20,
+ "planned": 580,
+ "poll_period_s": 10.0,
+ "variants": "full,no_history,no_liveness",
+ "started_wall": 1798603246.9954586,
+ "classes": {
+  "frr_blackhole": {
+   "description": "rogue blackhole route on a BGP-learned prefix; negative: same command on a prefix no BGP route uses (any kernel route on the prefix, even high-metric, makes zebra withdraw its BGP route)",
+   "category": "tamper"
+  },
+  "frr_nexthop_rewrite": {
+   "description": "kernel route rewritten to a wrong VTEP; negative: rewritten with the correct VTEP",
+   "category": "tamper"
+  },
+  "frr_fdb_rewrite": {
+   "description": "remote host MAC FDB entry points to a wrong VTEP; negative: rewritten with the correct VTEP",
+   "category": "tamper"
+  },
+  "frr_rmac_rewrite": {
+   "description": "router-MAC neighbour of a remote VTEP rewritten (bogus MAC); negative: rewritten with the same MAC",
+   "category": "tamper"
+  },
+  "frr_partial_ecmp": {
+   "description": "underlay route to a VTEP rewritten with 3 of 4 spine next hops; negative: all 4",
+   "category": "tamper"
+  },
+  "frr_vrf_leak": {
+   "description": "tenant prefix installed into another tenant's VRF; negative: same route rewritten in its own VRF",
+   "category": "tamper"
+  },
+  "frr_selfheal_delete": {
+   "description": "external deletion of a zebra route, which zebra reinstalls by itself (expected: no alert)",
+   "category": "transient"
+  },
+  "frr_stall_advertise": {
+   "description": "zebra stopped while a peer advertises a new prefix (missing FIB entry)",
+   "category": "fib_stall"
+  },
+  "frr_stall_withdraw": {
+   "description": "zebra stopped while a peer withdraws a prefix (stale FIB entry)",
+   "category": "fib_stall"
+  },
+  "frr_stall_move": {
+   "description": "zebra stopped while a prefix moves to another VTEP (stale next hop)",
+   "category": "fib_stall"
+  },
+  "sonic_sai_route": {
+   "description": "SAI TABLE_FULL on create of an advertised route; negative: wrapper armed for another prefix",
+   "category": "sai_failure"
+  },
+  "sonic_sai_fdb": {
+   "description": "SAI TABLE_FULL on create of a newly advertised remote MAC; negative: armed for another MAC",
+   "category": "sai_failure"
+  },
+  "sonic_sai_nhg": {
+   "description": "underlay BGP session flap while SAI fails one NHG-member create (orchagent may or may not recover; only persistent divergence is scored); negative: same flap with the wrapper armed for a route nobody advertises",
+   "category": "sai_failure"
+  },
+  "sonic_stall_advertise": {
+   "description": "orchagent stopped while a peer advertises a new prefix (missing ASIC entry)",
+   "category": "pipeline_stall"
+  },
+  "sonic_stall_withdraw": {
+   "description": "orchagent stopped while a peer withdraws a prefix (stale ASIC entry)",
+   "category": "pipeline_stall"
+  }
+ }
+}

@@ -1,0 +1,5 @@
+detector,detected,recall_wilson95,pooled_from_command_median_s,pooled_p95_s,pooled_max_s,event_neg_with_alert,event_neg_wilson95,noop_neg_with_alert,noop_neg_wilson95,all_neg_with_alert,all_neg_wilson95,other_key_alerts_in_pos_windows
+full,20/20,"[0.839, 1.000]",2.036,2.154,2.216,0/20,"[0.000, 0.161]",0/0,-,0/20,"[0.000, 0.161]",1040
+no_history,20/20,"[0.839, 1.000]",1.002,1.079,1.092,0/20,"[0.000, 0.161]",0/0,-,0/20,"[0.000, 0.161]",1040
+no_liveness,20/20,"[0.839, 1.000]",2.036,2.154,2.216,0/20,"[0.000, 0.161]",0/0,-,0/20,"[0.000, 0.161]",1040
+poller,20/20,"[0.839, 1.000]",5.571,8.547,9.063,0/20,"[0.000, 0.161]",0/0,-,0/20,"[0.000, 0.161]",832

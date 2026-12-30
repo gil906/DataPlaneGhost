@@ -1,7 +1,7 @@
-name: scale-clos
+name: dpg5s
 
 mgmt:
-  network: clab-scale-clos
+  network: clab-dpg5s
   ipv4-subnet: 172.31.102.0/24
 
 topology:
@@ -11,10 +11,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.101
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine1/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine1/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine1/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine1/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/spine1/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/spine1/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/spine1/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/spine1/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     spine2:
@@ -22,10 +22,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.102
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine2/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine2/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine2/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine2/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/spine2/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/spine2/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/spine2/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/spine2/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     spine3:
@@ -33,10 +33,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.103
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine3/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine3/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine3/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine3/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/spine3/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/spine3/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/spine3/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/spine3/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     spine4:
@@ -44,10 +44,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.104
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine4/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine4/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine4/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/spine4/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/spine4/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/spine4/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/spine4/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/spine4/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr1:
@@ -55,10 +55,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.111
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr1/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr1/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr1/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr1/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/leaf-frr1/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/leaf-frr1/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/leaf-frr1/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/leaf-frr1/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr2:
@@ -66,10 +66,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.112
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr2/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr2/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr2/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr2/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/leaf-frr2/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/leaf-frr2/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/leaf-frr2/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/leaf-frr2/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr3:
@@ -77,10 +77,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.113
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr3/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr3/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr3/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr3/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/leaf-frr3/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/leaf-frr3/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/leaf-frr3/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/leaf-frr3/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr4:
@@ -88,10 +88,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.114
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr4/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr4/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr4/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr4/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/leaf-frr4/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/leaf-frr4/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/leaf-frr4/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/leaf-frr4/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr5:
@@ -99,10 +99,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.115
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr5/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr5/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr5/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr5/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/leaf-frr5/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/leaf-frr5/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/leaf-frr5/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/leaf-frr5/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr6:
@@ -110,10 +110,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.116
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr6/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr6/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr6/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr6/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/leaf-frr6/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/leaf-frr6/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/leaf-frr6/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/leaf-frr6/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr7:
@@ -121,10 +121,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.117
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr7/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr7/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr7/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr7/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/leaf-frr7/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/leaf-frr7/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/leaf-frr7/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/leaf-frr7/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr8:
@@ -132,10 +132,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.118
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr8/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr8/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr8/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr8/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/leaf-frr8/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/leaf-frr8/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/leaf-frr8/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/leaf-frr8/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr9:
@@ -143,10 +143,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.119
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr9/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr9/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr9/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr9/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/leaf-frr9/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/leaf-frr9/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/leaf-frr9/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/leaf-frr9/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr10:
@@ -154,10 +154,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.120
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr10/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr10/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr10/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr10/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/leaf-frr10/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/leaf-frr10/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/leaf-frr10/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/leaf-frr10/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr11:
@@ -165,10 +165,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.121
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr11/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr11/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr11/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr11/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/leaf-frr11/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/leaf-frr11/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/leaf-frr11/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/leaf-frr11/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr12:
@@ -176,10 +176,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.102.122
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr12/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr12/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr12/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/leaf-frr12/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/scale-clos/leaf-frr12/daemons:/etc/frr/daemons:ro
+        - configs/scale-clos/leaf-frr12/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/scale-clos/leaf-frr12/frr.conf:/etc/frr/frr.conf:ro
+        - configs/scale-clos/leaf-frr12/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     host1:
@@ -187,7 +187,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.102.131
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host1/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/scale-clos/host1/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
     host2:
@@ -195,7 +195,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.102.132
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host2/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/scale-clos/host2/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
     host3:
@@ -203,7 +203,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.102.133
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host3/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/scale-clos/host3/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
     host4:
@@ -211,7 +211,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.102.134
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host4/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/scale-clos/host4/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
     host5:
@@ -219,7 +219,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.102.135
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host5/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/scale-clos/host5/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
     host6:
@@ -227,7 +227,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.102.136
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host6/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/scale-clos/host6/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
     host7:
@@ -235,7 +235,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.102.137
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host7/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/scale-clos/host7/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
     host8:
@@ -243,7 +243,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.102.138
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/scale-clos/host8/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/scale-clos/host8/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
 

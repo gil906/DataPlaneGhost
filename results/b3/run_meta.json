@@ -1,0 +1,14 @@
+{
+ "seed": 2,
+ "trials_per_polarity": 20,
+ "planned": 40,
+ "poll_period_s": 10.0,
+ "variants": "full,no_history,no_liveness",
+ "started_wall": 1798618660.0971684,
+ "classes": {
+  "b3_fpm_use_nhg": {
+   "description": "runtime `fpm use-next-hop-groups` (pre-fix config line) then a peer advertises a prefix; negative: `no fpm use-next-hop-groups` then the same advertisement",
+   "category": "upstream_bug"
+  }
+ }
+}

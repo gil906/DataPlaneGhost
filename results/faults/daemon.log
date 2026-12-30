@@ -1,0 +1,24 @@
+04:00:47 leaf-frr1: started (frr/netlink), vtep 10.255.0.11
+04:00:47 leaf-frr3: started (frr/netlink), vtep 10.255.0.13
+04:00:47 leaf-frr2: started (frr/netlink), vtep 10.255.0.12
+04:00:47 leaf-sonic4: started (sonic/ASIC_DB), vtep 10.255.0.18
+04:00:47 leaf-frr4: started (frr/netlink), vtep 10.255.0.14
+04:00:47 leaf-sonic3: started (sonic/ASIC_DB), vtep 10.255.0.17
+04:00:47 leaf-sonic2: started (sonic/ASIC_DB), vtep 10.255.0.16
+04:00:47 leaf-sonic1: started (sonic/ASIC_DB), vtep 10.255.0.15
+04:00:48 leaf-frr2: BMP session up (change trigger)
+04:00:49 leaf-frr4: BMP session up (change trigger)
+04:00:49 leaf-sonic3: BMP session up (change trigger)
+04:00:49 leaf-frr1: BMP session up (change trigger)
+04:00:49 leaf-sonic2: BMP session up (change trigger)
+04:00:49 leaf-sonic4: BMP session up (change trigger)
+04:00:49 leaf-frr3: BMP session up (change trigger)
+04:00:49 leaf-sonic1: BMP session up (change trigger)
+07:05:25 leaf-frr1: stopped
+07:05:25 leaf-sonic4: stopped
+07:05:25 leaf-sonic2: stopped
+07:05:25 leaf-sonic1: stopped
+07:05:25 leaf-sonic3: stopped
+07:05:25 leaf-frr2: stopped
+07:05:25 leaf-frr4: stopped
+07:05:25 leaf-frr3: stopped

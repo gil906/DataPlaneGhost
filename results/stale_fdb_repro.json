@@ -1,0 +1,415 @@
+{
+ "observer": "clab-dpg5-leaf-frr4",
+ "runs": [
+  {
+   "scenario": "move_local",
+   "rep": 0,
+   "mac": "02:cc:00:00:00:01",
+   "steps": {
+    "remote_learned": {
+     "fdb": [
+      "02:cc:00:00:00:01 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:00:01 dev vxlan1001 extern_learn master br101",
+      "02:cc:00:00:00:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+     ],
+     "bridge_get": "02:cc:00:00:00:01 dev vxlan1001 extern_learn master br101",
+     "zebra": [
+      "02:cc:00:00:00:01 remote       10.255.0.12                                   0/0"
+     ],
+     "bgp_type2_lines": 4
+    },
+    "now_local": {
+     "fdb": [
+      "02:cc:00:00:00:01 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:00:01 dev vxlan1001 dst 10.255.0.12 self extern_learn",
+      "02:cc:00:00:00:01 dev eth5.101 master br101"
+     ],
+     "bridge_get": "02:cc:00:00:00:01 dev eth5.101 master br101",
+     "zebra": [
+      "02:cc:00:00:00:01 local        eth5.101                                      1/0"
+     ],
+     "bgp_type2_lines": 1
+    },
+    "after_removal": {
+     "fdb": [
+      "02:cc:00:00:00:01 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:00:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+     ],
+     "bridge_get": "",
+     "zebra": [],
+     "bgp_type2_lines": 0
+    }
+   },
+   "monitor": [
+    "02:cc:00:00:00:01 dev vxlan1001 extern_learn master br101",
+    "02:cc:00:00:00:01 dev vxlan1001 vlan 1 extern_learn master br101",
+    "02:cc:00:00:00:01 dev vxlan1001 dst 10.255.0.12 self extern_learn",
+    "02:cc:00:00:00:01 dev eth5.101 master br101",
+    "Deleted 02:cc:00:00:00:01 dev eth5.101 master br101"
+   ],
+   "residue": true
+  },
+  {
+   "scenario": "remote_only",
+   "rep": 0,
+   "mac": "02:cc:00:00:00:02",
+   "steps": {
+    "remote_learned": {
+     "fdb": [
+      "02:cc:00:00:00:02 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:00:02 dev vxlan1001 extern_learn master br101",
+      "02:cc:00:00:00:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+     ],
+     "bridge_get": "02:cc:00:00:00:02 dev vxlan1001 extern_learn master br101",
+     "zebra": [
+      "02:cc:00:00:00:02 remote       10.255.0.12                                   0/0"
+     ],
+     "bgp_type2_lines": 4
+    },
+    "after_removal": {
+     "fdb": [],
+     "bridge_get": "",
+     "zebra": [],
+     "bgp_type2_lines": 0
+    }
+   },
+   "monitor": [
+    "02:cc:00:00:00:02 dev vxlan1001 extern_learn master br101",
+    "02:cc:00:00:00:02 dev vxlan1001 vlan 1 extern_learn master br101",
+    "02:cc:00:00:00:02 dev vxlan1001 dst 10.255.0.12 self extern_learn",
+    "Deleted 02:cc:00:00:00:02 dev vxlan1001 extern_learn master br101",
+    "Deleted 02:cc:00:00:00:02 dev vxlan1001 vlan 1 extern_learn master br101",
+    "Deleted 02:cc:00:00:00:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+   ],
+   "residue": false
+  },
+  {
+   "scenario": "move_local",
+   "rep": 1,
+   "mac": "02:cc:00:00:01:01",
+   "steps": {
+    "remote_learned": {
+     "fdb": [
+      "02:cc:00:00:01:01 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:01:01 dev vxlan1001 extern_learn master br101",
+      "02:cc:00:00:01:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+     ],
+     "bridge_get": "02:cc:00:00:01:01 dev vxlan1001 extern_learn master br101",
+     "zebra": [
+      "02:cc:00:00:01:01 remote       10.255.0.12                                   0/0"
+     ],
+     "bgp_type2_lines": 4
+    },
+    "now_local": {
+     "fdb": [
+      "02:cc:00:00:01:01 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:01:01 dev vxlan1001 dst 10.255.0.12 self extern_learn",
+      "02:cc:00:00:01:01 dev eth5.101 master br101"
+     ],
+     "bridge_get": "02:cc:00:00:01:01 dev eth5.101 master br101",
+     "zebra": [
+      "02:cc:00:00:01:01 local        eth5.101                                      1/0"
+     ],
+     "bgp_type2_lines": 1
+    },
+    "after_removal": {
+     "fdb": [
+      "02:cc:00:00:01:01 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:01:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+     ],
+     "bridge_get": "",
+     "zebra": [],
+     "bgp_type2_lines": 0
+    }
+   },
+   "monitor": [
+    "02:cc:00:00:01:01 dev vxlan1001 extern_learn master br101",
+    "02:cc:00:00:01:01 dev vxlan1001 vlan 1 extern_learn master br101",
+    "02:cc:00:00:01:01 dev vxlan1001 dst 10.255.0.12 self extern_learn",
+    "02:cc:00:00:01:01 dev eth5.101 master br101",
+    "Deleted 02:cc:00:00:01:01 dev eth5.101 master br101"
+   ],
+   "residue": true
+  },
+  {
+   "scenario": "remote_only",
+   "rep": 1,
+   "mac": "02:cc:00:00:01:02",
+   "steps": {
+    "remote_learned": {
+     "fdb": [
+      "02:cc:00:00:01:02 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:01:02 dev vxlan1001 extern_learn master br101",
+      "02:cc:00:00:01:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+     ],
+     "bridge_get": "02:cc:00:00:01:02 dev vxlan1001 extern_learn master br101",
+     "zebra": [
+      "02:cc:00:00:01:02 remote       10.255.0.12                                   0/0"
+     ],
+     "bgp_type2_lines": 4
+    },
+    "after_removal": {
+     "fdb": [],
+     "bridge_get": "",
+     "zebra": [],
+     "bgp_type2_lines": 0
+    }
+   },
+   "monitor": [
+    "02:cc:00:00:01:02 dev vxlan1001 extern_learn master br101",
+    "02:cc:00:00:01:02 dev vxlan1001 vlan 1 extern_learn master br101",
+    "02:cc:00:00:01:02 dev vxlan1001 dst 10.255.0.12 self extern_learn",
+    "Deleted 02:cc:00:00:01:02 dev vxlan1001 extern_learn master br101",
+    "Deleted 02:cc:00:00:01:02 dev vxlan1001 vlan 1 extern_learn master br101",
+    "Deleted 02:cc:00:00:01:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+   ],
+   "residue": false
+  },
+  {
+   "scenario": "move_local",
+   "rep": 2,
+   "mac": "02:cc:00:00:02:01",
+   "steps": {
+    "remote_learned": {
+     "fdb": [
+      "02:cc:00:00:02:01 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:02:01 dev vxlan1001 extern_learn master br101",
+      "02:cc:00:00:02:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+     ],
+     "bridge_get": "02:cc:00:00:02:01 dev vxlan1001 extern_learn master br101",
+     "zebra": [
+      "02:cc:00:00:02:01 remote       10.255.0.12                                   0/0"
+     ],
+     "bgp_type2_lines": 4
+    },
+    "now_local": {
+     "fdb": [
+      "02:cc:00:00:02:01 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:02:01 dev vxlan1001 dst 10.255.0.12 self extern_learn",
+      "02:cc:00:00:02:01 dev eth5.101 master br101"
+     ],
+     "bridge_get": "02:cc:00:00:02:01 dev eth5.101 master br101",
+     "zebra": [
+      "02:cc:00:00:02:01 local        eth5.101                                      1/0"
+     ],
+     "bgp_type2_lines": 1
+    },
+    "after_removal": {
+     "fdb": [
+      "02:cc:00:00:02:01 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:02:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+     ],
+     "bridge_get": "",
+     "zebra": [],
+     "bgp_type2_lines": 0
+    }
+   },
+   "monitor": [
+    "02:cc:00:00:02:01 dev vxlan1001 extern_learn master br101",
+    "02:cc:00:00:02:01 dev vxlan1001 vlan 1 extern_learn master br101",
+    "02:cc:00:00:02:01 dev vxlan1001 dst 10.255.0.12 self extern_learn",
+    "02:cc:00:00:02:01 dev eth5.101 master br101",
+    "Deleted 02:cc:00:00:02:01 dev eth5.101 master br101"
+   ],
+   "residue": true
+  },
+  {
+   "scenario": "remote_only",
+   "rep": 2,
+   "mac": "02:cc:00:00:02:02",
+   "steps": {
+    "remote_learned": {
+     "fdb": [
+      "02:cc:00:00:02:02 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:02:02 dev vxlan1001 extern_learn master br101",
+      "02:cc:00:00:02:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+     ],
+     "bridge_get": "02:cc:00:00:02:02 dev vxlan1001 extern_learn master br101",
+     "zebra": [
+      "02:cc:00:00:02:02 remote       10.255.0.12                                   0/0"
+     ],
+     "bgp_type2_lines": 4
+    },
+    "after_removal": {
+     "fdb": [],
+     "bridge_get": "",
+     "zebra": [],
+     "bgp_type2_lines": 0
+    }
+   },
+   "monitor": [
+    "02:cc:00:00:02:02 dev vxlan1001 extern_learn master br101",
+    "02:cc:00:00:02:02 dev vxlan1001 vlan 1 extern_learn master br101",
+    "02:cc:00:00:02:02 dev vxlan1001 dst 10.255.0.12 self extern_learn",
+    "Deleted 02:cc:00:00:02:02 dev vxlan1001 extern_learn master br101",
+    "Deleted 02:cc:00:00:02:02 dev vxlan1001 vlan 1 extern_learn master br101",
+    "Deleted 02:cc:00:00:02:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+   ],
+   "residue": false
+  },
+  {
+   "scenario": "move_local",
+   "rep": 3,
+   "mac": "02:cc:00:00:03:01",
+   "steps": {
+    "remote_learned": {
+     "fdb": [
+      "02:cc:00:00:03:01 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:03:01 dev vxlan1001 extern_learn master br101",
+      "02:cc:00:00:03:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+     ],
+     "bridge_get": "02:cc:00:00:03:01 dev vxlan1001 extern_learn master br101",
+     "zebra": [
+      "02:cc:00:00:03:01 remote       10.255.0.12                                   0/0"
+     ],
+     "bgp_type2_lines": 4
+    },
+    "now_local": {
+     "fdb": [
+      "02:cc:00:00:03:01 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:03:01 dev vxlan1001 dst 10.255.0.12 self extern_learn",
+      "02:cc:00:00:03:01 dev eth5.101 master br101"
+     ],
+     "bridge_get": "02:cc:00:00:03:01 dev eth5.101 master br101",
+     "zebra": [
+      "02:cc:00:00:03:01 local        eth5.101                                      1/0"
+     ],
+     "bgp_type2_lines": 1
+    },
+    "after_removal": {
+     "fdb": [
+      "02:cc:00:00:03:01 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:03:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+     ],
+     "bridge_get": "",
+     "zebra": [],
+     "bgp_type2_lines": 0
+    }
+   },
+   "monitor": [
+    "02:cc:00:00:03:01 dev vxlan1001 extern_learn master br101",
+    "02:cc:00:00:03:01 dev vxlan1001 vlan 1 extern_learn master br101",
+    "02:cc:00:00:03:01 dev vxlan1001 dst 10.255.0.12 self extern_learn",
+    "02:cc:00:00:03:01 dev eth5.101 master br101",
+    "Deleted 02:cc:00:00:03:01 dev eth5.101 master br101"
+   ],
+   "residue": true
+  },
+  {
+   "scenario": "remote_only",
+   "rep": 3,
+   "mac": "02:cc:00:00:03:02",
+   "steps": {
+    "remote_learned": {
+     "fdb": [
+      "02:cc:00:00:03:02 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:03:02 dev vxlan1001 extern_learn master br101",
+      "02:cc:00:00:03:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+     ],
+     "bridge_get": "02:cc:00:00:03:02 dev vxlan1001 extern_learn master br101",
+     "zebra": [
+      "02:cc:00:00:03:02 remote       10.255.0.12                                   0/0"
+     ],
+     "bgp_type2_lines": 4
+    },
+    "after_removal": {
+     "fdb": [],
+     "bridge_get": "",
+     "zebra": [],
+     "bgp_type2_lines": 0
+    }
+   },
+   "monitor": [
+    "02:cc:00:00:03:02 dev vxlan1001 extern_learn master br101",
+    "02:cc:00:00:03:02 dev vxlan1001 vlan 1 extern_learn master br101",
+    "02:cc:00:00:03:02 dev vxlan1001 dst 10.255.0.12 self extern_learn",
+    "Deleted 02:cc:00:00:03:02 dev vxlan1001 extern_learn master br101",
+    "Deleted 02:cc:00:00:03:02 dev vxlan1001 vlan 1 extern_learn master br101",
+    "Deleted 02:cc:00:00:03:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+   ],
+   "residue": false
+  },
+  {
+   "scenario": "move_local",
+   "rep": 4,
+   "mac": "02:cc:00:00:04:01",
+   "steps": {
+    "remote_learned": {
+     "fdb": [
+      "02:cc:00:00:04:01 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:04:01 dev vxlan1001 extern_learn master br101",
+      "02:cc:00:00:04:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+     ],
+     "bridge_get": "02:cc:00:00:04:01 dev vxlan1001 extern_learn master br101",
+     "zebra": [
+      "02:cc:00:00:04:01 remote       10.255.0.12                                   0/0"
+     ],
+     "bgp_type2_lines": 4
+    },
+    "now_local": {
+     "fdb": [
+      "02:cc:00:00:04:01 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:04:01 dev vxlan1001 dst 10.255.0.12 self extern_learn",
+      "02:cc:00:00:04:01 dev eth5.101 master br101"
+     ],
+     "bridge_get": "02:cc:00:00:04:01 dev eth5.101 master br101",
+     "zebra": [
+      "02:cc:00:00:04:01 local        eth5.101                                      1/0"
+     ],
+     "bgp_type2_lines": 1
+    },
+    "after_removal": {
+     "fdb": [
+      "02:cc:00:00:04:01 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:04:01 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+     ],
+     "bridge_get": "",
+     "zebra": [],
+     "bgp_type2_lines": 0
+    }
+   },
+   "monitor": [
+    "02:cc:00:00:04:01 dev vxlan1001 extern_learn master br101",
+    "02:cc:00:00:04:01 dev vxlan1001 vlan 1 extern_learn master br101",
+    "02:cc:00:00:04:01 dev vxlan1001 dst 10.255.0.12 self extern_learn",
+    "02:cc:00:00:04:01 dev eth5.101 master br101",
+    "Deleted 02:cc:00:00:04:01 dev eth5.101 master br101"
+   ],
+   "residue": true
+  },
+  {
+   "scenario": "remote_only",
+   "rep": 4,
+   "mac": "02:cc:00:00:04:02",
+   "steps": {
+    "remote_learned": {
+     "fdb": [
+      "02:cc:00:00:04:02 dev vxlan1001 vlan 1 extern_learn master br101",
+      "02:cc:00:00:04:02 dev vxlan1001 extern_learn master br101",
+      "02:cc:00:00:04:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+     ],
+     "bridge_get": "02:cc:00:00:04:02 dev vxlan1001 extern_learn master br101",
+     "zebra": [
+      "02:cc:00:00:04:02 remote       10.255.0.12                                   0/0"
+     ],
+     "bgp_type2_lines": 4
+    },
+    "after_removal": {
+     "fdb": [],
+     "bridge_get": "",
+     "zebra": [],
+     "bgp_type2_lines": 0
+    }
+   },
+   "monitor": [
+    "02:cc:00:00:04:02 dev vxlan1001 extern_learn master br101",
+    "02:cc:00:00:04:02 dev vxlan1001 vlan 1 extern_learn master br101",
+    "02:cc:00:00:04:02 dev vxlan1001 dst 10.255.0.12 self extern_learn",
+    "Deleted 02:cc:00:00:04:02 dev vxlan1001 extern_learn master br101",
+    "Deleted 02:cc:00:00:04:02 dev vxlan1001 vlan 1 extern_learn master br101",
+    "Deleted 02:cc:00:00:04:02 dev vxlan1001 dst 10.255.0.12 self extern_learn"
+   ],
+   "residue": false
+  }
+ ]
+}

@@ -1,7 +1,7 @@
-name: het-clos
+name: dpg5
 
 mgmt:
-  network: clab-het-clos
+  network: clab-dpg5
   ipv4-subnet: 172.31.100.0/24
 
 topology:
@@ -11,10 +11,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.100.101
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine1/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine1/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine1/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine1/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/het-clos/spine1/daemons:/etc/frr/daemons:ro
+        - configs/het-clos/spine1/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/het-clos/spine1/frr.conf:/etc/frr/frr.conf:ro
+        - configs/het-clos/spine1/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     spine2:
@@ -22,10 +22,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.100.102
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine2/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine2/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine2/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine2/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/het-clos/spine2/daemons:/etc/frr/daemons:ro
+        - configs/het-clos/spine2/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/het-clos/spine2/frr.conf:/etc/frr/frr.conf:ro
+        - configs/het-clos/spine2/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     spine3:
@@ -33,10 +33,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.100.103
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine3/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine3/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine3/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine3/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/het-clos/spine3/daemons:/etc/frr/daemons:ro
+        - configs/het-clos/spine3/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/het-clos/spine3/frr.conf:/etc/frr/frr.conf:ro
+        - configs/het-clos/spine3/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     spine4:
@@ -44,10 +44,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.100.104
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine4/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine4/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine4/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/spine4/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/het-clos/spine4/daemons:/etc/frr/daemons:ro
+        - configs/het-clos/spine4/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/het-clos/spine4/frr.conf:/etc/frr/frr.conf:ro
+        - configs/het-clos/spine4/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr1:
@@ -55,10 +55,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.100.111
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr1/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr1/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr1/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr1/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/het-clos/leaf-frr1/daemons:/etc/frr/daemons:ro
+        - configs/het-clos/leaf-frr1/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/het-clos/leaf-frr1/frr.conf:/etc/frr/frr.conf:ro
+        - configs/het-clos/leaf-frr1/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr2:
@@ -66,10 +66,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.100.112
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr2/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr2/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr2/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr2/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/het-clos/leaf-frr2/daemons:/etc/frr/daemons:ro
+        - configs/het-clos/leaf-frr2/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/het-clos/leaf-frr2/frr.conf:/etc/frr/frr.conf:ro
+        - configs/het-clos/leaf-frr2/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr3:
@@ -77,10 +77,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.100.113
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr3/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr3/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr3/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr3/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/het-clos/leaf-frr3/daemons:/etc/frr/daemons:ro
+        - configs/het-clos/leaf-frr3/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/het-clos/leaf-frr3/frr.conf:/etc/frr/frr.conf:ro
+        - configs/het-clos/leaf-frr3/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-frr4:
@@ -88,10 +88,10 @@ topology:
       image: quay.io/frrouting/frr:10.7.1
       mgmt-ipv4: 172.31.100.114
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr4/daemons:/etc/frr/daemons:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr4/vtysh.conf:/etc/frr/vtysh.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr4/frr.conf:/etc/frr/frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-frr4/setup.sh:/etc/frr/dpg-setup.sh:ro
+        - configs/het-clos/leaf-frr4/daemons:/etc/frr/daemons:ro
+        - configs/het-clos/leaf-frr4/vtysh.conf:/etc/frr/vtysh.conf:ro
+        - configs/het-clos/leaf-frr4/frr.conf:/etc/frr/frr.conf:ro
+        - configs/het-clos/leaf-frr4/setup.sh:/etc/frr/dpg-setup.sh:ro
       exec:
         - /etc/frr/dpg-setup.sh
     leaf-sonic1:
@@ -101,11 +101,12 @@ topology:
       env:
         BGPD_GRACEFUL_RESTART_ARG: ""
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/sonic_common/supervisord.conf:/etc/supervisor/conf.d/supervisord.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/sonic_common/redis.conf:/etc/redis/redis.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic1/config_db.json:/var/sonic/config_db.json:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic1/dpg-frr.conf:/etc/sonic/dpg-frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic1/dpg-boot.sh:/etc/sonic/dpg-boot.sh:ro
+        - configs/sonic_common/supervisord_sai.conf:/etc/supervisor/conf.d/supervisord.conf:ro
+        - ../benchmarks/sai_wrapper:/opt/sai_wrapper:ro
+        - configs/sonic_common/redis.conf:/etc/redis/redis.conf:ro
+        - configs/het-clos/leaf-sonic1/config_db.json:/var/sonic/config_db.json:ro
+        - configs/het-clos/leaf-sonic1/dpg-frr.conf:/etc/sonic/dpg-frr.conf:ro
+        - configs/het-clos/leaf-sonic1/dpg-boot.sh:/etc/sonic/dpg-boot.sh:ro
       exec:
         - /etc/sonic/dpg-boot.sh
     leaf-sonic2:
@@ -115,11 +116,12 @@ topology:
       env:
         BGPD_GRACEFUL_RESTART_ARG: ""
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/sonic_common/supervisord.conf:/etc/supervisor/conf.d/supervisord.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/sonic_common/redis.conf:/etc/redis/redis.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic2/config_db.json:/var/sonic/config_db.json:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic2/dpg-frr.conf:/etc/sonic/dpg-frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic2/dpg-boot.sh:/etc/sonic/dpg-boot.sh:ro
+        - configs/sonic_common/supervisord_sai.conf:/etc/supervisor/conf.d/supervisord.conf:ro
+        - ../benchmarks/sai_wrapper:/opt/sai_wrapper:ro
+        - configs/sonic_common/redis.conf:/etc/redis/redis.conf:ro
+        - configs/het-clos/leaf-sonic2/config_db.json:/var/sonic/config_db.json:ro
+        - configs/het-clos/leaf-sonic2/dpg-frr.conf:/etc/sonic/dpg-frr.conf:ro
+        - configs/het-clos/leaf-sonic2/dpg-boot.sh:/etc/sonic/dpg-boot.sh:ro
       exec:
         - /etc/sonic/dpg-boot.sh
     leaf-sonic3:
@@ -129,11 +131,12 @@ topology:
       env:
         BGPD_GRACEFUL_RESTART_ARG: ""
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/sonic_common/supervisord.conf:/etc/supervisor/conf.d/supervisord.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/sonic_common/redis.conf:/etc/redis/redis.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic3/config_db.json:/var/sonic/config_db.json:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic3/dpg-frr.conf:/etc/sonic/dpg-frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic3/dpg-boot.sh:/etc/sonic/dpg-boot.sh:ro
+        - configs/sonic_common/supervisord_sai.conf:/etc/supervisor/conf.d/supervisord.conf:ro
+        - ../benchmarks/sai_wrapper:/opt/sai_wrapper:ro
+        - configs/sonic_common/redis.conf:/etc/redis/redis.conf:ro
+        - configs/het-clos/leaf-sonic3/config_db.json:/var/sonic/config_db.json:ro
+        - configs/het-clos/leaf-sonic3/dpg-frr.conf:/etc/sonic/dpg-frr.conf:ro
+        - configs/het-clos/leaf-sonic3/dpg-boot.sh:/etc/sonic/dpg-boot.sh:ro
       exec:
         - /etc/sonic/dpg-boot.sh
     leaf-sonic4:
@@ -143,11 +146,12 @@ topology:
       env:
         BGPD_GRACEFUL_RESTART_ARG: ""
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/sonic_common/supervisord.conf:/etc/supervisor/conf.d/supervisord.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/sonic_common/redis.conf:/etc/redis/redis.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic4/config_db.json:/var/sonic/config_db.json:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic4/dpg-frr.conf:/etc/sonic/dpg-frr.conf:ro
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/leaf-sonic4/dpg-boot.sh:/etc/sonic/dpg-boot.sh:ro
+        - configs/sonic_common/supervisord_sai.conf:/etc/supervisor/conf.d/supervisord.conf:ro
+        - ../benchmarks/sai_wrapper:/opt/sai_wrapper:ro
+        - configs/sonic_common/redis.conf:/etc/redis/redis.conf:ro
+        - configs/het-clos/leaf-sonic4/config_db.json:/var/sonic/config_db.json:ro
+        - configs/het-clos/leaf-sonic4/dpg-frr.conf:/etc/sonic/dpg-frr.conf:ro
+        - configs/het-clos/leaf-sonic4/dpg-boot.sh:/etc/sonic/dpg-boot.sh:ro
       exec:
         - /etc/sonic/dpg-boot.sh
     host1:
@@ -155,7 +159,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.100.131
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/host1/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/het-clos/host1/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
     host2:
@@ -163,7 +167,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.100.132
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/host2/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/het-clos/host2/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
     host3:
@@ -171,7 +175,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.100.133
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/host3/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/het-clos/host3/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
     host4:
@@ -179,7 +183,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.100.134
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/host4/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/het-clos/host4/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
     host5:
@@ -187,7 +191,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.100.135
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/host5/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/het-clos/host5/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
     host6:
@@ -195,7 +199,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.100.136
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/host6/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/het-clos/host6/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
     host7:
@@ -203,7 +207,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.100.137
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/host7/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/het-clos/host7/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
     host8:
@@ -211,7 +215,7 @@ topology:
       image: dpg-host:local
       mgmt-ipv4: 172.31.100.138
       binds:
-        - /mnt/media/ieee/lab/topologies/configs/het-clos/host8/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
+        - configs/het-clos/host8/setup.sh:/usr/local/bin/dpg-host-setup.sh:ro
       exec:
         - /usr/local/bin/dpg-host-setup.sh
 

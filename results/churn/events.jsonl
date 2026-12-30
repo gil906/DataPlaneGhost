@@ -1,0 +1,996 @@
+{"type": "advertise", "prefix": "10.202.147.0/24", "origin": 4, "i": 0, "t": 304160.814871022, "ok": true}
+{"type": "advertise", "prefix": "10.201.160.0/24", "origin": 3, "i": 1, "t": 304161.660871452, "ok": true}
+{"type": "advertise", "prefix": "10.204.169.0/24", "origin": 4, "i": 2, "t": 304162.355689252, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:01:01", "host": 2, "tenant": 2, "i": 3, "t": 304162.81466308, "ok": true}
+{"type": "move", "prefix": "10.204.169.0/24", "origin": 4, "new_origin": 1, "i": 4, "t": 304166.516646279, "ok": true}
+{"type": "advertise", "prefix": "10.201.138.0/24", "origin": 1, "i": 5, "t": 304167.519773421, "ok": true}
+{"type": "withdraw", "prefix": "10.204.169.0/24", "origin": 1, "i": 6, "t": 304168.967496004, "ok": true}
+{"type": "session_flap", "leaf": 7, "peer": "10.0.4.12", "hold_s": 5.82, "i": 7, "t": 304170.036645482, "ok": true}
+{"type": "withdraw", "prefix": "10.201.138.0/24", "origin": 1, "i": 8, "t": 304170.207481922, "ok": true}
+{"type": "advertise", "prefix": "10.204.199.0/24", "origin": 3, "i": 9, "t": 304170.456978133, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:01:01", "host": 2, "new_host": 4, "i": 10, "t": 304171.049919828, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:02:01", "host": 3, "tenant": 1, "i": 11, "t": 304173.891934169, "ok": true}
+{"type": "session_restore", "leaf": 7, "peer": "10.0.4.12", "i": 12, "t": 304177.493365418, "ok": true}
+{"type": "session_flap", "leaf": 3, "peer": "10.0.3.4", "hold_s": 5.82, "i": 12, "t": 304177.493365418, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:03:01", "host": 2, "tenant": 3, "i": 13, "t": 304179.479273229, "ok": true}
+{"type": "advertise", "prefix": "10.204.111.0/24", "origin": 3, "i": 14, "t": 304181.844116837, "ok": true}
+{"type": "withdraw", "prefix": "10.202.147.0/24", "origin": 4, "i": 15, "t": 304183.188394052, "ok": true}
+{"type": "withdraw", "prefix": "10.204.111.0/24", "origin": 3, "i": 16, "t": 304183.280111823, "ok": true}
+{"type": "session_restore", "leaf": 3, "peer": "10.0.3.4", "i": 17, "t": 304184.995604738, "ok": true}
+{"type": "advertise", "prefix": "10.201.148.0/24", "origin": 3, "i": 17, "t": 304184.995604738, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.2.8", "hold_s": 5.99, "i": 18, "t": 304185.755856417, "ok": true}
+{"type": "advertise", "prefix": "10.201.125.0/24", "origin": 4, "i": 19, "t": 304186.108388858, "ok": true}
+{"type": "withdraw", "prefix": "10.201.125.0/24", "origin": 4, "i": 20, "t": 304186.462083226, "ok": true}
+{"type": "withdraw", "prefix": "10.201.160.0/24", "origin": 3, "i": 21, "t": 304189.683965373, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.2.8", "i": 22, "t": 304192.285215815, "ok": true}
+{"type": "session_flap", "leaf": 7, "peer": "10.0.4.12", "hold_s": 3.3, "i": 22, "t": 304192.285215815, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:04:01", "host": 1, "tenant": 3, "i": 23, "t": 304192.982586841, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:02:01", "host": 3, "i": 24, "t": 304195.493482557, "ok": true}
+{"type": "session_restore", "leaf": 7, "peer": "10.0.4.12", "i": 25, "t": 304197.754682821, "ok": true}
+{"type": "withdraw", "prefix": "10.204.199.0/24", "origin": 3, "i": 25, "t": 304197.754682821, "ok": true}
+{"type": "move", "prefix": "10.201.148.0/24", "origin": 3, "new_origin": 2, "i": 26, "t": 304198.451385192, "ok": true}
+{"type": "withdraw", "prefix": "10.201.148.0/24", "origin": 2, "i": 27, "t": 304202.062766358, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:05:01", "host": 1, "tenant": 3, "i": 28, "t": 304202.886425516, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:06:01", "host": 3, "tenant": 3, "i": 29, "t": 304205.44046579, "ok": true}
+{"type": "advertise", "prefix": "10.201.186.0/24", "origin": 1, "i": 30, "t": 304208.587648089, "ok": true}
+{"type": "withdraw", "prefix": "10.201.186.0/24", "origin": 1, "i": 31, "t": 304211.30570582, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:07:01", "host": 2, "tenant": 3, "i": 32, "t": 304211.649647791, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:06:01", "host": 3, "i": 33, "t": 304213.902159792, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:01:01", "host": 4, "i": 34, "t": 304214.207015263, "ok": true}
+{"type": "advertise", "prefix": "10.202.139.0/24", "origin": 2, "i": 35, "t": 304215.498023869, "ok": true}
+{"type": "withdraw", "prefix": "10.202.139.0/24", "origin": 2, "i": 36, "t": 304216.407582281, "ok": true}
+{"type": "advertise", "prefix": "10.201.113.0/24", "origin": 3, "i": 37, "t": 304216.626066917, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:08:01", "host": 2, "tenant": 4, "i": 38, "t": 304219.132472889, "ok": true}
+{"type": "session_flap", "leaf": 2, "peer": "10.0.3.2", "hold_s": 4.71, "i": 39, "t": 304222.509504004, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:09:01", "host": 3, "tenant": 2, "i": 40, "t": 304222.758902278, "ok": true}
+{"type": "advertise", "prefix": "10.202.140.0/24", "origin": 2, "i": 41, "t": 304226.105310288, "ok": true}
+{"type": "session_restore", "leaf": 2, "peer": "10.0.3.2", "i": 42, "t": 304227.755041532, "ok": true}
+{"type": "withdraw", "prefix": "10.201.113.0/24", "origin": 3, "i": 42, "t": 304227.755041532, "ok": true}
+{"type": "withdraw", "prefix": "10.202.140.0/24", "origin": 2, "i": 43, "t": 304229.187541742, "ok": true}
+{"type": "advertise", "prefix": "10.203.159.0/24", "origin": 3, "i": 44, "t": 304229.681814503, "ok": true}
+{"type": "withdraw", "prefix": "10.203.159.0/24", "origin": 3, "i": 45, "t": 304230.551053705, "ok": true}
+{"type": "advertise", "prefix": "10.202.100.0/24", "origin": 4, "i": 46, "t": 304230.650309155, "ok": true}
+{"type": "session_flap", "leaf": 7, "peer": "10.0.2.12", "hold_s": 1.16, "i": 47, "t": 304233.027431678, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:09:01", "host": 3, "i": 48, "t": 304233.572026979, "ok": true}
+{"type": "withdraw", "prefix": "10.202.100.0/24", "origin": 4, "i": 49, "t": 304234.223520511, "ok": true}
+{"type": "session_restore", "leaf": 7, "peer": "10.0.2.12", "i": 50, "t": 304236.0501206, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:08:01", "host": 2, "new_host": 3, "i": 50, "t": 304236.0501206, "ok": true}
+{"type": "advertise", "prefix": "10.201.188.0/24", "origin": 2, "i": 51, "t": 304238.309375974, "ok": true}
+{"type": "session_flap", "leaf": 1, "peer": "10.0.1.0", "hold_s": 3.41, "i": 52, "t": 304240.190911238, "ok": true}
+{"type": "move", "prefix": "10.201.188.0/24", "origin": 2, "new_origin": 4, "i": 53, "t": 304240.350382991, "ok": true}
+{"type": "move", "prefix": "10.201.188.0/24", "origin": 4, "new_origin": 3, "i": 54, "t": 304240.705239778, "ok": true}
+{"type": "advertise", "prefix": "10.204.107.0/24", "origin": 3, "i": 55, "t": 304241.153598183, "ok": true}
+{"type": "advertise", "prefix": "10.201.121.0/24", "origin": 2, "i": 56, "t": 304241.586537961, "ok": true}
+{"type": "session_flap", "leaf": 3, "peer": "10.0.1.4", "hold_s": 3.44, "i": 57, "t": 304243.033041139, "ok": true}
+{"type": "session_restore", "leaf": 1, "peer": "10.0.1.0", "i": 58, "t": 304243.765182176, "ok": true}
+{"type": "withdraw", "prefix": "10.201.188.0/24", "origin": 3, "i": 58, "t": 304243.765182176, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:0a:01", "host": 4, "tenant": 1, "i": 59, "t": 304244.124165169, "ok": true}
+{"type": "session_restore", "leaf": 3, "peer": "10.0.1.4", "i": 60, "t": 304246.737080723, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:03:01", "host": 2, "i": 60, "t": 304246.737080723, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:04:01", "host": 1, "i": 61, "t": 304248.396907551, "ok": true}
+{"type": "advertise", "prefix": "10.201.191.0/24", "origin": 1, "i": 62, "t": 304248.561936869, "ok": true}
+{"type": "move", "prefix": "10.201.121.0/24", "origin": 2, "new_origin": 3, "i": 63, "t": 304249.290020716, "ok": true}
+{"type": "withdraw", "prefix": "10.201.191.0/24", "origin": 1, "i": 64, "t": 304249.5992794, "ok": true}
+{"type": "withdraw", "prefix": "10.201.121.0/24", "origin": 3, "i": 65, "t": 304250.455576809, "ok": true}
+{"type": "withdraw", "prefix": "10.204.107.0/24", "origin": 3, "i": 66, "t": 304254.064180535, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:0a:01", "host": 4, "i": 67, "t": 304254.767222692, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:0b:01", "host": 1, "tenant": 3, "i": 68, "t": 304256.094313917, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:0c:01", "host": 4, "tenant": 1, "i": 69, "t": 304258.644662405, "ok": true}
+{"type": "advertise", "prefix": "10.203.180.0/24", "origin": 4, "i": 70, "t": 304261.469340748, "ok": true}
+{"type": "withdraw", "prefix": "10.203.180.0/24", "origin": 4, "i": 71, "t": 304262.665895099, "ok": true}
+{"type": "advertise", "prefix": "10.203.188.0/24", "origin": 1, "i": 72, "t": 304263.214022962, "ok": true}
+{"type": "advertise", "prefix": "10.202.103.0/24", "origin": 3, "i": 73, "t": 304264.583422566, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.1.8", "hold_s": 3.32, "i": 74, "t": 304265.020968894, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:0c:01", "host": 4, "new_host": 2, "i": 75, "t": 304265.212438506, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:0c:01", "host": 2, "i": 76, "t": 304268.360955311, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.1.8", "i": 77, "t": 304269.030817795, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:05:01", "host": 1, "new_host": 3, "i": 77, "t": 304269.030817795, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:05:01", "host": 3, "i": 78, "t": 304271.316934326, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:0d:01", "host": 4, "tenant": 2, "i": 79, "t": 304271.973536826, "ok": true}
+{"type": "withdraw", "prefix": "10.202.103.0/24", "origin": 3, "i": 80, "t": 304275.410576229, "ok": true}
+{"type": "advertise", "prefix": "10.204.189.0/24", "origin": 3, "i": 81, "t": 304275.487496885, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:07:01", "host": 2, "new_host": 4, "i": 82, "t": 304276.245540601, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:07:01", "host": 4, "i": 83, "t": 304278.920940987, "ok": true}
+{"type": "advertise", "prefix": "10.201.170.0/24", "origin": 3, "i": 84, "t": 304279.625666342, "ok": true}
+{"type": "advertise", "prefix": "10.201.130.0/24", "origin": 2, "i": 85, "t": 304281.308107225, "ok": true}
+{"type": "move", "prefix": "10.204.189.0/24", "origin": 3, "new_origin": 2, "i": 86, "t": 304282.196643242, "ok": true}
+{"type": "withdraw", "prefix": "10.203.188.0/24", "origin": 1, "i": 87, "t": 304282.701951447, "ok": true}
+{"type": "session_flap", "leaf": 7, "peer": "10.0.2.12", "hold_s": 5.87, "i": 88, "t": 304283.471471448, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:08:01", "host": 3, "i": 89, "t": 304283.967020817, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:0e:01", "host": 4, "tenant": 2, "i": 90, "t": 304284.530574108, "ok": true}
+{"type": "session_flap", "leaf": 3, "peer": "10.0.2.4", "hold_s": 1.48, "i": 91, "t": 304287.410212704, "ok": true}
+{"type": "session_flap", "leaf": 8, "peer": "10.0.2.14", "hold_s": 1.68, "i": 92, "t": 304288.567872863, "ok": true}
+{"type": "session_restore", "leaf": 7, "peer": "10.0.2.12", "i": 93, "t": 304289.74024638, "ok": true}
+{"type": "session_restore", "leaf": 3, "peer": "10.0.2.4", "i": 93, "t": 304289.74024638, "ok": true}
+{"type": "advertise", "prefix": "10.203.129.0/24", "origin": 3, "i": 93, "t": 304289.74024638, "ok": true}
+{"type": "session_restore", "leaf": 8, "peer": "10.0.2.14", "i": 94, "t": 304290.793022883, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:0e:01", "host": 4, "new_host": 3, "i": 94, "t": 304290.793022883, "ok": true}
+{"type": "withdraw", "prefix": "10.201.170.0/24", "origin": 3, "i": 95, "t": 304293.66784997, "ok": true}
+{"type": "withdraw", "prefix": "10.203.129.0/24", "origin": 3, "i": 96, "t": 304294.024362407, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:0f:01", "host": 2, "tenant": 3, "i": 97, "t": 304294.312654253, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:0f:01", "host": 2, "new_host": 4, "i": 98, "t": 304296.956643368, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:10:01", "host": 4, "tenant": 1, "i": 99, "t": 304299.592785566, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:0f:01", "host": 4, "i": 100, "t": 304302.166421862, "ok": true}
+{"type": "session_flap", "leaf": 1, "peer": "10.0.4.0", "hold_s": 5.55, "i": 101, "t": 304303.449859501, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:11:01", "host": 1, "tenant": 2, "i": 102, "t": 304305.29636896, "ok": true}
+{"type": "advertise", "prefix": "10.202.199.0/24", "origin": 3, "i": 103, "t": 304308.890376403, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:12:01", "host": 1, "tenant": 3, "i": 104, "t": 304309.063370491, "ok": true}
+{"type": "session_restore", "leaf": 1, "peer": "10.0.4.0", "i": 105, "t": 304311.256842801, "ok": true}
+{"type": "advertise", "prefix": "10.202.154.0/24", "origin": 1, "i": 105, "t": 304311.256842801, "ok": true}
+{"type": "advertise", "prefix": "10.201.133.0/24", "origin": 3, "i": 106, "t": 304312.408707113, "ok": true}
+{"type": "move", "prefix": "10.202.154.0/24", "origin": 1, "new_origin": 2, "i": 107, "t": 304312.5044515, "ok": true}
+{"type": "withdraw", "prefix": "10.202.199.0/24", "origin": 3, "i": 108, "t": 304312.651841474, "ok": true}
+{"type": "advertise", "prefix": "10.204.150.0/24", "origin": 2, "i": 109, "t": 304313.324264931, "ok": true}
+{"type": "advertise", "prefix": "10.203.109.0/24", "origin": 4, "i": 110, "t": 304314.053083657, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.1.8", "hold_s": 3.64, "i": 111, "t": 304314.232983336, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:13:01", "host": 3, "tenant": 4, "i": 112, "t": 304315.274243446, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:14:01", "host": 3, "tenant": 1, "i": 113, "t": 304317.604440219, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.1.8", "i": 114, "t": 304320.77753258, "ok": true}
+{"type": "session_flap", "leaf": 2, "peer": "10.0.4.2", "hold_s": 3.54, "i": 114, "t": 304320.77753258, "ok": true}
+{"type": "withdraw", "prefix": "10.204.189.0/24", "origin": 2, "i": 115, "t": 304320.937030164, "ok": true}
+{"type": "advertise", "prefix": "10.202.122.0/24", "origin": 3, "i": 116, "t": 304321.715359002, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:15:01", "host": 1, "tenant": 1, "i": 117, "t": 304323.535934998, "ok": true}
+{"type": "session_restore", "leaf": 2, "peer": "10.0.4.2", "i": 118, "t": 304327.741865817, "ok": true}
+{"type": "advertise", "prefix": "10.203.182.0/24", "origin": 4, "i": 118, "t": 304327.741865817, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:16:01", "host": 4, "tenant": 4, "i": 119, "t": 304328.504360274, "ok": true}
+{"type": "advertise", "prefix": "10.201.113.0/24", "origin": 2, "i": 120, "t": 304330.863046262, "ok": true}
+{"type": "move", "prefix": "10.203.182.0/24", "origin": 4, "new_origin": 2, "i": 121, "t": 304332.04567241, "ok": true}
+{"type": "withdraw", "prefix": "10.201.113.0/24", "origin": 2, "i": 122, "t": 304332.259704045, "ok": true}
+{"type": "advertise", "prefix": "10.203.131.0/24", "origin": 3, "i": 123, "t": 304334.045504836, "ok": true}
+{"type": "session_flap", "leaf": 8, "peer": "10.0.1.14", "hold_s": 2.76, "i": 124, "t": 304335.767891835, "ok": true}
+{"type": "advertise", "prefix": "10.203.175.0/24", "origin": 1, "i": 125, "t": 304337.326833837, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:17:01", "host": 1, "tenant": 2, "i": 126, "t": 304338.304366122, "ok": true}
+{"type": "session_restore", "leaf": 8, "peer": "10.0.1.14", "i": 127, "t": 304341.312947883, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:18:01", "host": 4, "tenant": 2, "i": 127, "t": 304341.312947883, "ok": true}
+{"type": "advertise", "prefix": "10.204.124.0/24", "origin": 2, "i": 128, "t": 304344.135575328, "ok": true}
+{"type": "advertise", "prefix": "10.203.147.0/24", "origin": 3, "i": 129, "t": 304344.87341463, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:13:01", "host": 3, "new_host": 2, "i": 130, "t": 304344.956379218, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.4.8", "hold_s": 5.88, "i": 131, "t": 304347.403204907, "ok": true}
+{"type": "withdraw", "prefix": "10.204.150.0/24", "origin": 2, "i": 132, "t": 304348.392559169, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:19:01", "host": 1, "tenant": 1, "i": 133, "t": 304348.978337236, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:1a:01", "host": 4, "tenant": 2, "i": 134, "t": 304352.212593138, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.4.8", "i": 135, "t": 304354.852228754, "ok": true}
+{"type": "move", "prefix": "10.202.154.0/24", "origin": 2, "new_origin": 4, "i": 135, "t": 304354.852228754, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:17:01", "host": 1, "new_host": 3, "i": 136, "t": 304355.223556636, "ok": true}
+{"type": "withdraw", "prefix": "10.202.122.0/24", "origin": 3, "i": 137, "t": 304357.520451888, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:16:01", "host": 4, "new_host": 1, "i": 138, "t": 304357.697540829, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:1b:01", "host": 1, "tenant": 4, "i": 139, "t": 304359.911701722, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.3.10", "hold_s": 5.35, "i": 140, "t": 304362.584304256, "ok": true}
+{"type": "advertise", "prefix": "10.201.191.0/24", "origin": 1, "i": 141, "t": 304363.58973025, "ok": true}
+{"type": "withdraw", "prefix": "10.202.154.0/24", "origin": 4, "i": 142, "t": 304364.731469909, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:13:01", "host": 2, "new_host": 4, "i": 143, "t": 304366.932383181, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.3.10", "i": 144, "t": 304370.171854389, "ok": true}
+{"type": "move", "prefix": "10.201.133.0/24", "origin": 3, "new_origin": 1, "i": 144, "t": 304370.171854389, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:18:01", "host": 4, "new_host": 1, "i": 145, "t": 304370.763824477, "ok": true}
+{"type": "move", "prefix": "10.201.133.0/24", "origin": 1, "new_origin": 4, "i": 146, "t": 304373.281510931, "ok": true}
+{"type": "advertise", "prefix": "10.204.138.0/24", "origin": 1, "i": 147, "t": 304374.940234434, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:13:01", "host": 4, "i": 148, "t": 304375.516640861, "ok": true}
+{"type": "move", "prefix": "10.201.130.0/24", "origin": 2, "new_origin": 4, "i": 149, "t": 304376.044247279, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:15:01", "host": 1, "new_host": 4, "i": 150, "t": 304376.397026247, "ok": true}
+{"type": "withdraw", "prefix": "10.201.130.0/24", "origin": 4, "i": 151, "t": 304378.916884293, "ok": true}
+{"type": "withdraw", "prefix": "10.203.175.0/24", "origin": 1, "i": 152, "t": 304380.282143822, "ok": true}
+{"type": "move", "prefix": "10.203.131.0/24", "origin": 3, "new_origin": 1, "i": 153, "t": 304380.460683846, "ok": true}
+{"type": "advertise", "prefix": "10.204.164.0/24", "origin": 2, "i": 154, "t": 304380.962145327, "ok": true}
+{"type": "advertise", "prefix": "10.202.156.0/24", "origin": 4, "i": 155, "t": 304381.863173518, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:14:01", "host": 3, "new_host": 2, "i": 156, "t": 304382.087719549, "ok": true}
+{"type": "advertise", "prefix": "10.201.130.0/24", "origin": 4, "i": 157, "t": 304384.604958431, "ok": true}
+{"type": "move", "prefix": "10.202.156.0/24", "origin": 4, "new_origin": 1, "i": 158, "t": 304384.702527443, "ok": true}
+{"type": "move", "prefix": "10.201.191.0/24", "origin": 1, "new_origin": 3, "i": 159, "t": 304384.922019584, "ok": true}
+{"type": "withdraw", "prefix": "10.201.133.0/24", "origin": 4, "i": 160, "t": 304386.000825336, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:11:01", "host": 1, "new_host": 3, "i": 161, "t": 304386.783307315, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.4.8", "hold_s": 2.25, "i": 162, "t": 304392.074094609, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:18:01", "host": 1, "new_host": 3, "i": 163, "t": 304392.38138996, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.4.8", "i": 164, "t": 304394.908032771, "ok": true}
+{"type": "advertise", "prefix": "10.204.111.0/24", "origin": 1, "i": 164, "t": 304394.908032771, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:1c:01", "host": 1, "tenant": 2, "i": 165, "t": 304395.123668787, "ok": true}
+{"type": "move", "prefix": "10.203.109.0/24", "origin": 4, "new_origin": 3, "i": 166, "t": 304397.737810306, "ok": true}
+{"type": "withdraw", "prefix": "10.204.111.0/24", "origin": 1, "i": 167, "t": 304398.479891625, "ok": true}
+{"type": "move", "prefix": "10.203.147.0/24", "origin": 3, "new_origin": 4, "i": 168, "t": 304398.874759798, "ok": true}
+{"type": "withdraw", "prefix": "10.204.164.0/24", "origin": 2, "i": 169, "t": 304399.096310256, "ok": true}
+{"type": "withdraw", "prefix": "10.203.131.0/24", "origin": 1, "i": 170, "t": 304399.991593619, "ok": true}
+{"type": "withdraw", "prefix": "10.204.124.0/24", "origin": 2, "i": 171, "t": 304400.214667862, "ok": true}
+{"type": "move", "prefix": "10.204.138.0/24", "origin": 1, "new_origin": 3, "i": 172, "t": 304401.013418718, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:19:01", "host": 1, "i": 173, "t": 304401.29815722, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.2.10", "hold_s": 2.81, "i": 174, "t": 304401.803021356, "ok": true}
+{"type": "advertise", "prefix": "10.204.144.0/24", "origin": 3, "i": 175, "t": 304402.362777375, "ok": true}
+{"type": "move", "prefix": "10.204.138.0/24", "origin": 3, "new_origin": 2, "i": 176, "t": 304403.81401951, "ok": true}
+{"type": "advertise", "prefix": "10.201.159.0/24", "origin": 1, "i": 177, "t": 304404.012603294, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.2.10", "i": 178, "t": 304405.229970974, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:1d:01", "host": 1, "tenant": 3, "i": 178, "t": 304405.229970974, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:18:01", "host": 3, "new_host": 1, "i": 179, "t": 304407.563736128, "ok": true}
+{"type": "session_flap", "leaf": 8, "peer": "10.0.4.14", "hold_s": 5.48, "i": 180, "t": 304411.470861506, "ok": true}
+{"type": "withdraw", "prefix": "10.203.147.0/24", "origin": 4, "i": 181, "t": 304412.587555612, "ok": true}
+{"type": "advertise", "prefix": "10.201.143.0/24", "origin": 3, "i": 182, "t": 304412.649865099, "ok": true}
+{"type": "advertise", "prefix": "10.202.130.0/24", "origin": 1, "i": 183, "t": 304412.803580154, "ok": true}
+{"type": "session_flap", "leaf": 3, "peer": "10.0.1.4", "hold_s": 1.56, "i": 184, "t": 304415.959025304, "ok": true}
+{"type": "advertise", "prefix": "10.204.164.0/24", "origin": 3, "i": 185, "t": 304416.305033579, "ok": true}
+{"type": "session_restore", "leaf": 8, "peer": "10.0.4.14", "i": 186, "t": 304417.654898253, "ok": true}
+{"type": "session_restore", "leaf": 3, "peer": "10.0.1.4", "i": 186, "t": 304417.654898253, "ok": true}
+{"type": "move", "prefix": "10.201.191.0/24", "origin": 3, "new_origin": 2, "i": 186, "t": 304417.654898253, "ok": true}
+{"type": "advertise", "prefix": "10.201.176.0/24", "origin": 1, "i": 187, "t": 304418.05123631, "ok": true}
+{"type": "advertise", "prefix": "10.203.110.0/24", "origin": 1, "i": 188, "t": 304419.757938728, "ok": true}
+{"type": "advertise", "prefix": "10.201.182.0/24", "origin": 4, "i": 189, "t": 304420.320091986, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.4.10", "hold_s": 4.02, "i": 190, "t": 304421.5653574, "ok": true}
+{"type": "advertise", "prefix": "10.204.148.0/24", "origin": 2, "i": 191, "t": 304422.106283509, "ok": true}
+{"type": "advertise", "prefix": "10.203.193.0/24", "origin": 1, "i": 192, "t": 304422.27867963, "ok": true}
+{"type": "advertise", "prefix": "10.201.170.0/24", "origin": 3, "i": 193, "t": 304422.745023335, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:1e:01", "host": 2, "tenant": 2, "i": 194, "t": 304423.339020492, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.4.10", "i": 195, "t": 304425.800484978, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.2.10", "hold_s": 3.15, "i": 195, "t": 304425.800484978, "ok": true}
+{"type": "advertise", "prefix": "10.202.195.0/24", "origin": 2, "i": 196, "t": 304425.995233293, "ok": true}
+{"type": "session_flap", "leaf": 8, "peer": "10.0.4.14", "hold_s": 2.84, "i": 197, "t": 304427.204374647, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:1c:01", "host": 1, "i": 198, "t": 304427.435851968, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:14:01", "host": 2, "i": 199, "t": 304428.092516184, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:1f:01", "host": 1, "tenant": 3, "i": 200, "t": 304428.718819347, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.2.10", "i": 201, "t": 304433.319700062, "ok": true}
+{"type": "session_restore", "leaf": 8, "peer": "10.0.4.14", "i": 201, "t": 304433.319700062, "ok": true}
+{"type": "advertise", "prefix": "10.201.103.0/24", "origin": 2, "i": 201, "t": 304433.319700062, "ok": true}
+{"type": "move", "prefix": "10.204.138.0/24", "origin": 2, "new_origin": 1, "i": 202, "t": 304433.807652976, "ok": true}
+{"type": "advertise", "prefix": "10.204.155.0/24", "origin": 1, "i": 203, "t": 304434.26960502, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:1b:01", "host": 1, "i": 204, "t": 304434.803600397, "ok": true}
+{"type": "advertise", "prefix": "10.204.156.0/24", "origin": 1, "i": 205, "t": 304436.128780065, "ok": true}
+{"type": "move", "prefix": "10.202.156.0/24", "origin": 1, "new_origin": 3, "i": 206, "t": 304436.418246872, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.2.10", "hold_s": 3.16, "i": 207, "t": 304439.823579989, "ok": true}
+{"type": "move", "prefix": "10.204.148.0/24", "origin": 2, "new_origin": 1, "i": 208, "t": 304442.132705962, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:11:01", "host": 3, "new_host": 1, "i": 209, "t": 304442.620056388, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.2.10", "i": 210, "t": 304445.258899139, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.2.8", "hold_s": 5.65, "i": 210, "t": 304445.258899139, "ok": true}
+{"type": "advertise", "prefix": "10.202.168.0/24", "origin": 1, "i": 211, "t": 304445.964788876, "ok": true}
+{"type": "advertise", "prefix": "10.202.198.0/24", "origin": 4, "i": 212, "t": 304446.173376101, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.1.10", "hold_s": 3.45, "i": 213, "t": 304446.663174694, "ok": true}
+{"type": "withdraw", "prefix": "10.202.168.0/24", "origin": 1, "i": 214, "t": 304447.045193245, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:20:01", "host": 1, "tenant": 4, "i": 215, "t": 304448.634549781, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.1.10", "i": 216, "t": 304450.981235151, "ok": true}
+{"type": "advertise", "prefix": "10.204.153.0/24", "origin": 3, "i": 216, "t": 304450.981235151, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.2.8", "i": 217, "t": 304451.433712683, "ok": true}
+{"type": "advertise", "prefix": "10.201.180.0/24", "origin": 2, "i": 217, "t": 304451.433712683, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:10:01", "host": 4, "new_host": 1, "i": 218, "t": 304453.529404237, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:15:01", "host": 4, "new_host": 3, "i": 219, "t": 304456.782912769, "ok": true}
+{"type": "withdraw", "prefix": "10.201.170.0/24", "origin": 3, "i": 220, "t": 304459.998232535, "ok": true}
+{"type": "advertise", "prefix": "10.201.162.0/24", "origin": 1, "i": 221, "t": 304460.321022955, "ok": true}
+{"type": "session_flap", "leaf": 8, "peer": "10.0.4.14", "hold_s": 2.86, "i": 222, "t": 304462.264654717, "ok": true}
+{"type": "withdraw", "prefix": "10.201.143.0/24", "origin": 3, "i": 223, "t": 304463.128372468, "ok": true}
+{"type": "session_flap", "leaf": 2, "peer": "10.0.4.2", "hold_s": 4.87, "i": 224, "t": 304464.122097822, "ok": true}
+{"type": "withdraw", "prefix": "10.202.130.0/24", "origin": 1, "i": 225, "t": 304464.648051542, "ok": true}
+{"type": "session_restore", "leaf": 8, "peer": "10.0.4.14", "i": 226, "t": 304465.224796838, "ok": true}
+{"type": "session_flap", "leaf": 3, "peer": "10.0.3.4", "hold_s": 1.7, "i": 226, "t": 304465.224796838, "ok": true}
+{"type": "move", "prefix": "10.201.191.0/24", "origin": 2, "new_origin": 3, "i": 227, "t": 304465.413235038, "ok": true}
+{"type": "session_restore", "leaf": 3, "peer": "10.0.3.4", "i": 228, "t": 304467.849149893, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:21:01", "host": 1, "tenant": 3, "i": 228, "t": 304467.849149893, "ok": true}
+{"type": "session_restore", "leaf": 2, "peer": "10.0.4.2", "i": 229, "t": 304470.691632164, "ok": true}
+{"type": "move", "prefix": "10.204.138.0/24", "origin": 1, "new_origin": 2, "i": 229, "t": 304470.691632164, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:17:01", "host": 3, "i": 230, "t": 304471.155887877, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:22:01", "host": 3, "tenant": 1, "i": 231, "t": 304471.372599659, "ok": true}
+{"type": "session_flap", "leaf": 8, "peer": "10.0.2.14", "hold_s": 2.56, "i": 232, "t": 304474.067389085, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:1f:01", "host": 1, "i": 233, "t": 304474.473549901, "ok": true}
+{"type": "withdraw", "prefix": "10.201.130.0/24", "origin": 4, "i": 234, "t": 304474.8853149, "ok": true}
+{"type": "session_restore", "leaf": 8, "peer": "10.0.2.14", "i": 235, "t": 304477.289026567, "ok": true}
+{"type": "withdraw", "prefix": "10.203.182.0/24", "origin": 2, "i": 235, "t": 304477.289026567, "ok": true}
+{"type": "advertise", "prefix": "10.204.132.0/24", "origin": 4, "i": 236, "t": 304478.057024203, "ok": true}
+{"type": "advertise", "prefix": "10.202.125.0/24", "origin": 1, "i": 237, "t": 304481.365217694, "ok": true}
+{"type": "advertise", "prefix": "10.201.136.0/24", "origin": 1, "i": 238, "t": 304482.393233745, "ok": true}
+{"type": "session_flap", "leaf": 8, "peer": "10.0.3.14", "hold_s": 2.45, "i": 239, "t": 304482.901515909, "ok": true}
+{"type": "advertise", "prefix": "10.204.121.0/24", "origin": 2, "i": 240, "t": 304483.623019998, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:1e:01", "host": 2, "i": 241, "t": 304483.884907543, "ok": true}
+{"type": "session_restore", "leaf": 8, "peer": "10.0.3.14", "i": 242, "t": 304487.964273213, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:23:01", "host": 1, "tenant": 2, "i": 242, "t": 304487.964273213, "ok": true}
+{"type": "advertise", "prefix": "10.202.139.0/24", "origin": 2, "i": 243, "t": 304490.490085416, "ok": true}
+{"type": "advertise", "prefix": "10.202.106.0/24", "origin": 2, "i": 244, "t": 304491.602772347, "ok": true}
+{"type": "withdraw", "prefix": "10.201.162.0/24", "origin": 1, "i": 245, "t": 304492.274046522, "ok": true}
+{"type": "advertise", "prefix": "10.201.135.0/24", "origin": 1, "i": 246, "t": 304492.798422079, "ok": true}
+{"type": "advertise", "prefix": "10.202.149.0/24", "origin": 3, "i": 247, "t": 304492.991989492, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:24:01", "host": 2, "tenant": 1, "i": 248, "t": 304495.359324316, "ok": true}
+{"type": "session_flap", "leaf": 8, "peer": "10.0.2.14", "hold_s": 1.32, "i": 249, "t": 304499.649828435, "ok": true}
+{"type": "session_flap", "leaf": 2, "peer": "10.0.3.2", "hold_s": 3.36, "i": 250, "t": 304500.341345036, "ok": true}
+{"type": "session_restore", "leaf": 8, "peer": "10.0.2.14", "i": 251, "t": 304501.473084506, "ok": true}
+{"type": "move", "prefix": "10.204.156.0/24", "origin": 1, "new_origin": 3, "i": 251, "t": 304501.473084506, "ok": true}
+{"type": "move", "prefix": "10.203.193.0/24", "origin": 1, "new_origin": 3, "i": 252, "t": 304502.325411907, "ok": true}
+{"type": "move", "prefix": "10.204.164.0/24", "origin": 3, "new_origin": 2, "i": 253, "t": 304502.922556776, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:12:01", "host": 1, "i": 254, "t": 304503.380805931, "ok": true}
+{"type": "session_restore", "leaf": 2, "peer": "10.0.3.2", "i": 255, "t": 304503.862836138, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:0e:01", "host": 3, "new_host": 2, "i": 255, "t": 304503.862836138, "ok": true}
+{"type": "advertise", "prefix": "10.201.177.0/24", "origin": 1, "i": 256, "t": 304506.432336823, "ok": true}
+{"type": "session_flap", "leaf": 2, "peer": "10.0.1.2", "hold_s": 1.79, "i": 257, "t": 304506.974222946, "ok": true}
+{"type": "withdraw", "prefix": "10.203.193.0/24", "origin": 3, "i": 258, "t": 304507.157271629, "ok": true}
+{"type": "move", "prefix": "10.204.155.0/24", "origin": 1, "new_origin": 3, "i": 259, "t": 304508.29401981, "ok": true}
+{"type": "move", "prefix": "10.202.195.0/24", "origin": 2, "new_origin": 3, "i": 260, "t": 304508.499716106, "ok": true}
+{"type": "session_restore", "leaf": 2, "peer": "10.0.1.2", "i": 261, "t": 304508.898056306, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:25:01", "host": 3, "tenant": 4, "i": 261, "t": 304508.898056306, "ok": true}
+{"type": "withdraw", "prefix": "10.202.125.0/24", "origin": 1, "i": 262, "t": 304511.822829873, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:21:01", "host": 1, "i": 263, "t": 304512.617792598, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:11:01", "host": 1, "new_host": 3, "i": 264, "t": 304514.261893564, "ok": true}
+{"type": "advertise", "prefix": "10.202.193.0/24", "origin": 3, "i": 265, "t": 304516.617438014, "ok": true}
+{"type": "advertise", "prefix": "10.204.134.0/24", "origin": 4, "i": 266, "t": 304517.718830915, "ok": true}
+{"type": "withdraw", "prefix": "10.204.155.0/24", "origin": 3, "i": 267, "t": 304517.888535223, "ok": true}
+{"type": "session_flap", "leaf": 8, "peer": "10.0.1.14", "hold_s": 1.35, "i": 268, "t": 304519.621370712, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:23:01", "host": 1, "new_host": 3, "i": 269, "t": 304520.121788775, "ok": true}
+{"type": "session_restore", "leaf": 8, "peer": "10.0.1.14", "i": 270, "t": 304522.285202334, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:16:01", "host": 1, "new_host": 2, "i": 270, "t": 304522.285202334, "ok": true}
+{"type": "withdraw", "prefix": "10.201.180.0/24", "origin": 2, "i": 271, "t": 304527.635188208, "ok": true}
+{"type": "move", "prefix": "10.201.159.0/24", "origin": 1, "new_origin": 3, "i": 272, "t": 304527.756180856, "ok": true}
+{"type": "withdraw", "prefix": "10.204.121.0/24", "origin": 2, "i": 273, "t": 304528.943025571, "ok": true}
+{"type": "withdraw", "prefix": "10.203.110.0/24", "origin": 1, "i": 274, "t": 304529.357022167, "ok": true}
+{"type": "withdraw", "prefix": "10.204.148.0/24", "origin": 1, "i": 275, "t": 304529.822474108, "ok": true}
+{"type": "advertise", "prefix": "10.204.118.0/24", "origin": 3, "i": 276, "t": 304530.818364797, "ok": true}
+{"type": "withdraw", "prefix": "10.204.138.0/24", "origin": 2, "i": 277, "t": 304531.076741317, "ok": true}
+{"type": "session_flap", "leaf": 4, "peer": "10.0.3.6", "hold_s": 3.18, "i": 278, "t": 304531.248643251, "ok": true}
+{"type": "advertise", "prefix": "10.203.168.0/24", "origin": 4, "i": 279, "t": 304531.53872371, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:24:01", "host": 2, "new_host": 1, "i": 280, "t": 304532.757743842, "ok": true}
+{"type": "session_restore", "leaf": 4, "peer": "10.0.3.6", "i": 281, "t": 304535.326366707, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:26:01", "host": 1, "tenant": 4, "i": 281, "t": 304535.326366707, "ok": true}
+{"type": "advertise", "prefix": "10.203.136.0/24", "origin": 2, "i": 282, "t": 304537.634083742, "ok": true}
+{"type": "advertise", "prefix": "10.201.155.0/24", "origin": 1, "i": 283, "t": 304537.79143129, "ok": true}
+{"type": "withdraw", "prefix": "10.202.198.0/24", "origin": 4, "i": 284, "t": 304539.163517241, "ok": true}
+{"type": "advertise", "prefix": "10.203.117.0/24", "origin": 4, "i": 285, "t": 304540.648064484, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:1d:01", "host": 1, "i": 286, "t": 304540.907714145, "ok": true}
+{"type": "advertise", "prefix": "10.201.108.0/24", "origin": 4, "i": 287, "t": 304541.550829934, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:15:01", "host": 3, "i": 288, "t": 304543.293032778, "ok": true}
+{"type": "advertise", "prefix": "10.204.154.0/24", "origin": 1, "i": 289, "t": 304543.404069159, "ok": true}
+{"type": "withdraw", "prefix": "10.202.156.0/24", "origin": 3, "i": 290, "t": 304544.869953216, "ok": true}
+{"type": "advertise", "prefix": "10.203.125.0/24", "origin": 4, "i": 291, "t": 304546.63889301, "ok": true}
+{"type": "advertise", "prefix": "10.201.165.0/24", "origin": 2, "i": 292, "t": 304549.244447277, "ok": true}
+{"type": "advertise", "prefix": "10.202.160.0/24", "origin": 4, "i": 293, "t": 304549.981518966, "ok": true}
+{"type": "session_flap", "leaf": 4, "peer": "10.0.2.6", "hold_s": 3.87, "i": 294, "t": 304550.30621834, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:27:01", "host": 3, "tenant": 3, "i": 295, "t": 304550.822024645, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:22:01", "host": 3, "new_host": 4, "i": 296, "t": 304553.205660188, "ok": true}
+{"type": "session_restore", "leaf": 4, "peer": "10.0.2.6", "i": 297, "t": 304556.38493397, "ok": true}
+{"type": "advertise", "prefix": "10.201.192.0/24", "origin": 4, "i": 297, "t": 304556.38493397, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:28:01", "host": 4, "tenant": 2, "i": 298, "t": 304558.0632166, "ok": true}
+{"type": "advertise", "prefix": "10.204.115.0/24", "origin": 4, "i": 299, "t": 304560.272828713, "ok": true}
+{"type": "withdraw", "prefix": "10.201.135.0/24", "origin": 1, "i": 300, "t": 304561.811584232, "ok": true}
+{"type": "advertise", "prefix": "10.201.130.0/24", "origin": 4, "i": 301, "t": 304562.18501717, "ok": true}
+{"type": "advertise", "prefix": "10.203.132.0/24", "origin": 3, "i": 302, "t": 304562.639875534, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:23:01", "host": 3, "i": 303, "t": 304563.032190823, "ok": true}
+{"type": "advertise", "prefix": "10.203.156.0/24", "origin": 2, "i": 304, "t": 304564.236459949, "ok": true}
+{"type": "advertise", "prefix": "10.202.127.0/24", "origin": 3, "i": 305, "t": 304564.960188118, "ok": true}
+{"type": "advertise", "prefix": "10.204.176.0/24", "origin": 4, "i": 306, "t": 304565.766380768, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:29:01", "host": 4, "tenant": 3, "i": 307, "t": 304566.551458991, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:28:01", "host": 4, "i": 308, "t": 304568.644300116, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:2a:01", "host": 3, "tenant": 4, "i": 309, "t": 304569.237328672, "ok": true}
+{"type": "advertise", "prefix": "10.204.179.0/24", "origin": 4, "i": 310, "t": 304572.216249046, "ok": true}
+{"type": "advertise", "prefix": "10.204.143.0/24", "origin": 2, "i": 311, "t": 304573.412232997, "ok": true}
+{"type": "advertise", "prefix": "10.202.138.0/24", "origin": 4, "i": 312, "t": 304574.188801523, "ok": true}
+{"type": "advertise", "prefix": "10.204.147.0/24", "origin": 4, "i": 313, "t": 304575.042335484, "ok": true}
+{"type": "withdraw", "prefix": "10.202.106.0/24", "origin": 2, "i": 314, "t": 304575.141028909, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:22:01", "host": 4, "i": 315, "t": 304575.985281918, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:2b:01", "host": 3, "tenant": 3, "i": 316, "t": 304576.742841425, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:24:01", "host": 1, "new_host": 2, "i": 317, "t": 304582.364303941, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:26:01", "host": 1, "i": 318, "t": 304584.912057495, "ok": true}
+{"type": "withdraw", "prefix": "10.201.192.0/24", "origin": 4, "i": 319, "t": 304585.405500647, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:24:01", "host": 2, "i": 320, "t": 304585.727718539, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:16:01", "host": 2, "i": 321, "t": 304587.275933504, "ok": true}
+{"type": "withdraw", "prefix": "10.204.147.0/24", "origin": 4, "i": 322, "t": 304587.976352481, "ok": true}
+{"type": "withdraw", "prefix": "10.202.138.0/24", "origin": 4, "i": 323, "t": 304588.18643536, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:2c:01", "host": 3, "tenant": 1, "i": 324, "t": 304590.217183262, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:2d:01", "host": 2, "tenant": 2, "i": 325, "t": 304593.297404059, "ok": true}
+{"type": "advertise", "prefix": "10.201.170.0/24", "origin": 1, "i": 326, "t": 304595.910767691, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:25:01", "host": 3, "new_host": 2, "i": 327, "t": 304598.019496641, "ok": true}
+{"type": "advertise", "prefix": "10.203.187.0/24", "origin": 3, "i": 328, "t": 304600.527515631, "ok": true}
+{"type": "withdraw", "prefix": "10.202.139.0/24", "origin": 2, "i": 329, "t": 304600.799353365, "ok": true}
+{"type": "move", "prefix": "10.204.132.0/24", "origin": 4, "new_origin": 1, "i": 330, "t": 304603.310730245, "ok": true}
+{"type": "session_flap", "leaf": 3, "peer": "10.0.3.4", "hold_s": 3.86, "i": 331, "t": 304603.680027061, "ok": true}
+{"type": "advertise", "prefix": "10.202.131.0/24", "origin": 3, "i": 332, "t": 304604.437688096, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:2d:01", "host": 2, "i": 333, "t": 304605.782117996, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:0e:01", "host": 2, "new_host": 1, "i": 334, "t": 304605.936487779, "ok": true}
+{"type": "session_restore", "leaf": 3, "peer": "10.0.3.4", "i": 335, "t": 304608.367134107, "ok": true}
+{"type": "move", "prefix": "10.201.170.0/24", "origin": 1, "new_origin": 3, "i": 335, "t": 304608.367134107, "ok": true}
+{"type": "advertise", "prefix": "10.201.185.0/24", "origin": 4, "i": 336, "t": 304609.95132124, "ok": true}
+{"type": "move", "prefix": "10.203.136.0/24", "origin": 2, "new_origin": 3, "i": 337, "t": 304610.270349415, "ok": true}
+{"type": "move", "prefix": "10.204.164.0/24", "origin": 2, "new_origin": 3, "i": 338, "t": 304611.58247487, "ok": true}
+{"type": "withdraw", "prefix": "10.202.195.0/24", "origin": 3, "i": 339, "t": 304614.7671874, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:2e:01", "host": 4, "tenant": 2, "i": 340, "t": 304615.461380069, "ok": true}
+{"type": "advertise", "prefix": "10.201.127.0/24", "origin": 2, "i": 341, "t": 304617.550126849, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.3.10", "hold_s": 1.22, "i": 342, "t": 304618.173042586, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:2e:01", "host": 4, "i": 343, "t": 304618.909103719, "ok": true}
+{"type": "advertise", "prefix": "10.202.194.0/24", "origin": 1, "i": 344, "t": 304619.317649495, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.3.10", "i": 345, "t": 304619.91720737, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:0e:01", "host": 1, "i": 345, "t": 304619.91720737, "ok": true}
+{"type": "withdraw", "prefix": "10.204.176.0/24", "origin": 4, "i": 346, "t": 304620.158970419, "ok": true}
+{"type": "withdraw", "prefix": "10.201.155.0/24", "origin": 1, "i": 347, "t": 304621.406350016, "ok": true}
+{"type": "session_flap", "leaf": 3, "peer": "10.0.1.4", "hold_s": 1.04, "i": 348, "t": 304622.248868252, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:20:01", "host": 1, "i": 349, "t": 304622.371348604, "ok": true}
+{"type": "session_restore", "leaf": 3, "peer": "10.0.1.4", "i": 350, "t": 304623.489026911, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:2f:01", "host": 4, "tenant": 3, "i": 350, "t": 304623.489026911, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:0d:01", "host": 4, "new_host": 2, "i": 351, "t": 304625.755986065, "ok": true}
+{"type": "withdraw", "prefix": "10.201.103.0/24", "origin": 2, "i": 352, "t": 304628.865860062, "ok": true}
+{"type": "move", "prefix": "10.203.125.0/24", "origin": 4, "new_origin": 2, "i": 353, "t": 304628.952147736, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:25:01", "host": 2, "new_host": 1, "i": 354, "t": 304629.164551283, "ok": true}
+{"type": "withdraw", "prefix": "10.203.125.0/24", "origin": 2, "i": 355, "t": 304632.712576302, "ok": true}
+{"type": "withdraw", "prefix": "10.202.160.0/24", "origin": 4, "i": 356, "t": 304633.562876806, "ok": true}
+{"type": "withdraw", "prefix": "10.202.149.0/24", "origin": 3, "i": 357, "t": 304634.91118652, "ok": true}
+{"type": "withdraw", "prefix": "10.204.132.0/24", "origin": 1, "i": 358, "t": 304635.1196475, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:30:01", "host": 2, "tenant": 3, "i": 359, "t": 304635.586021276, "ok": true}
+{"type": "withdraw", "prefix": "10.203.168.0/24", "origin": 4, "i": 360, "t": 304637.790284988, "ok": true}
+{"type": "move", "prefix": "10.203.109.0/24", "origin": 3, "new_origin": 4, "i": 361, "t": 304638.045449916, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:31:01", "host": 2, "tenant": 4, "i": 362, "t": 304639.501884285, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:10:01", "host": 1, "new_host": 3, "i": 363, "t": 304642.362671532, "ok": true}
+{"type": "advertise", "prefix": "10.202.156.0/24", "origin": 2, "i": 364, "t": 304645.023888739, "ok": true}
+{"type": "move", "prefix": "10.202.156.0/24", "origin": 2, "new_origin": 3, "i": 365, "t": 304645.379020726, "ok": true}
+{"type": "withdraw", "prefix": "10.201.159.0/24", "origin": 3, "i": 366, "t": 304646.179637137, "ok": true}
+{"type": "move", "prefix": "10.202.194.0/24", "origin": 1, "new_origin": 4, "i": 367, "t": 304646.792208225, "ok": true}
+{"type": "withdraw", "prefix": "10.201.108.0/24", "origin": 4, "i": 368, "t": 304649.008151533, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:32:01", "host": 1, "tenant": 4, "i": 369, "t": 304649.090737684, "ok": true}
+{"type": "advertise", "prefix": "10.203.139.0/24", "origin": 4, "i": 370, "t": 304653.034191176, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:18:01", "host": 1, "i": 371, "t": 304653.635200296, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:33:01", "host": 4, "tenant": 1, "i": 372, "t": 304653.993021817, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:29:01", "host": 4, "i": 373, "t": 304656.212757225, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:2b:01", "host": 3, "i": 374, "t": 304656.336851427, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:10:01", "host": 3, "i": 375, "t": 304657.544301916, "ok": true}
+{"type": "advertise", "prefix": "10.203.165.0/24", "origin": 1, "i": 376, "t": 304658.394868669, "ok": true}
+{"type": "withdraw", "prefix": "10.204.164.0/24", "origin": 3, "i": 377, "t": 304658.99792459, "ok": true}
+{"type": "withdraw", "prefix": "10.203.165.0/24", "origin": 1, "i": 378, "t": 304661.147280834, "ok": true}
+{"type": "withdraw", "prefix": "10.202.194.0/24", "origin": 4, "i": 379, "t": 304661.869139678, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.3.10", "hold_s": 3.41, "i": 380, "t": 304662.267019162, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:32:01", "host": 1, "i": 381, "t": 304663.229355003, "ok": true}
+{"type": "withdraw", "prefix": "10.203.187.0/24", "origin": 3, "i": 382, "t": 304663.529107445, "ok": true}
+{"type": "move", "prefix": "10.202.193.0/24", "origin": 3, "new_origin": 2, "i": 383, "t": 304663.956576995, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:30:01", "host": 2, "i": 384, "t": 304665.322895826, "ok": true}
+{"type": "advertise", "prefix": "10.201.178.0/24", "origin": 4, "i": 385, "t": 304665.441239244, "ok": true}
+{"type": "advertise", "prefix": "10.201.183.0/24", "origin": 2, "i": 386, "t": 304665.812487051, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.3.10", "i": 387, "t": 304667.966460582, "ok": true}
+{"type": "move", "prefix": "10.202.131.0/24", "origin": 3, "new_origin": 2, "i": 387, "t": 304667.966460582, "ok": true}
+{"type": "withdraw", "prefix": "10.202.131.0/24", "origin": 2, "i": 388, "t": 304668.825031211, "ok": true}
+{"type": "withdraw", "prefix": "10.204.153.0/24", "origin": 3, "i": 389, "t": 304670.250758099, "ok": true}
+{"type": "withdraw", "prefix": "10.204.134.0/24", "origin": 4, "i": 390, "t": 304671.424446665, "ok": true}
+{"type": "move", "prefix": "10.201.170.0/24", "origin": 3, "new_origin": 1, "i": 391, "t": 304671.877325766, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:0b:01", "host": 1, "i": 392, "t": 304673.733238781, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:11:01", "host": 3, "i": 393, "t": 304674.608222862, "ok": true}
+{"type": "withdraw", "prefix": "10.203.109.0/24", "origin": 4, "i": 394, "t": 304675.40546753, "ok": true}
+{"type": "move", "prefix": "10.202.156.0/24", "origin": 3, "new_origin": 4, "i": 395, "t": 304675.844449173, "ok": true}
+{"type": "withdraw", "prefix": "10.204.115.0/24", "origin": 4, "i": 396, "t": 304676.167053546, "ok": true}
+{"type": "advertise", "prefix": "10.201.124.0/24", "origin": 1, "i": 397, "t": 304676.991829007, "ok": true}
+{"type": "advertise", "prefix": "10.201.115.0/24", "origin": 1, "i": 398, "t": 304680.188022085, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.2.8", "hold_s": 5.53, "i": 399, "t": 304680.967445846, "ok": true}
+{"type": "advertise", "prefix": "10.202.188.0/24", "origin": 4, "i": 400, "t": 304681.493230054, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:34:01", "host": 1, "tenant": 3, "i": 401, "t": 304682.133880129, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:35:01", "host": 3, "tenant": 3, "i": 402, "t": 304684.826688609, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.2.8", "i": 403, "t": 304687.518193687, "ok": true}
+{"type": "advertise", "prefix": "10.202.110.0/24", "origin": 2, "i": 403, "t": 304687.518193687, "ok": true}
+{"type": "advertise", "prefix": "10.202.142.0/24", "origin": 2, "i": 404, "t": 304689.382944153, "ok": true}
+{"type": "advertise", "prefix": "10.203.199.0/24", "origin": 2, "i": 405, "t": 304690.513801654, "ok": true}
+{"type": "advertise", "prefix": "10.204.100.0/24", "origin": 3, "i": 406, "t": 304692.004462324, "ok": true}
+{"type": "advertise", "prefix": "10.202.196.0/24", "origin": 3, "i": 407, "t": 304693.413763627, "ok": true}
+{"type": "advertise", "prefix": "10.203.144.0/24", "origin": 2, "i": 408, "t": 304694.844974792, "ok": true}
+{"type": "withdraw", "prefix": "10.201.191.0/24", "origin": 3, "i": 409, "t": 304695.179020748, "ok": true}
+{"type": "session_flap", "leaf": 2, "peer": "10.0.4.2", "hold_s": 3.14, "i": 410, "t": 304697.210059044, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.3.8", "hold_s": 5.14, "i": 411, "t": 304697.307161464, "ok": true}
+{"type": "move", "prefix": "10.202.110.0/24", "origin": 2, "new_origin": 3, "i": 412, "t": 304698.032396406, "ok": true}
+{"type": "advertise", "prefix": "10.204.198.0/24", "origin": 4, "i": 413, "t": 304698.493018305, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:34:01", "host": 1, "new_host": 2, "i": 414, "t": 304699.711049007, "ok": true}
+{"type": "session_restore", "leaf": 2, "peer": "10.0.4.2", "i": 415, "t": 304702.040858092, "ok": true}
+{"type": "advertise", "prefix": "10.201.103.0/24", "origin": 2, "i": 415, "t": 304702.040858092, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.3.8", "i": 416, "t": 304703.798232135, "ok": true}
+{"type": "withdraw", "prefix": "10.201.178.0/24", "origin": 4, "i": 416, "t": 304703.798232135, "ok": true}
+{"type": "advertise", "prefix": "10.203.177.0/24", "origin": 1, "i": 417, "t": 304704.218026666, "ok": true}
+{"type": "withdraw", "prefix": "10.202.193.0/24", "origin": 2, "i": 418, "t": 304704.794577479, "ok": true}
+{"type": "withdraw", "prefix": "10.204.118.0/24", "origin": 3, "i": 419, "t": 304704.903052413, "ok": true}
+{"type": "advertise", "prefix": "10.202.147.0/24", "origin": 4, "i": 420, "t": 304710.053113735, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:27:01", "host": 3, "new_host": 2, "i": 421, "t": 304710.373541126, "ok": true}
+{"type": "withdraw", "prefix": "10.203.139.0/24", "origin": 4, "i": 422, "t": 304712.92602005, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.4.10", "hold_s": 3.82, "i": 423, "t": 304714.053700968, "ok": true}
+{"type": "advertise", "prefix": "10.201.191.0/24", "origin": 3, "i": 424, "t": 304714.728053972, "ok": true}
+{"type": "session_flap", "leaf": 2, "peer": "10.0.2.2", "hold_s": 1.88, "i": 425, "t": 304714.949276184, "ok": true}
+{"type": "withdraw", "prefix": "10.201.136.0/24", "origin": 1, "i": 426, "t": 304716.325080562, "ok": true}
+{"type": "advertise", "prefix": "10.201.178.0/24", "origin": 1, "i": 427, "t": 304716.746756268, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.4.10", "i": 428, "t": 304720.107066904, "ok": true}
+{"type": "session_restore", "leaf": 2, "peer": "10.0.2.2", "i": 428, "t": 304720.107066904, "ok": true}
+{"type": "advertise", "prefix": "10.204.101.0/24", "origin": 4, "i": 428, "t": 304720.107066904, "ok": true}
+{"type": "session_flap", "leaf": 2, "peer": "10.0.1.2", "hold_s": 5.46, "i": 429, "t": 304721.189965627, "ok": true}
+{"type": "advertise", "prefix": "10.201.135.0/24", "origin": 1, "i": 430, "t": 304721.319707571, "ok": true}
+{"type": "advertise", "prefix": "10.202.106.0/24", "origin": 4, "i": 431, "t": 304722.334942864, "ok": true}
+{"type": "move", "prefix": "10.201.185.0/24", "origin": 4, "new_origin": 2, "i": 432, "t": 304722.422048092, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:34:01", "host": 2, "i": 433, "t": 304723.653318672, "ok": true}
+{"type": "withdraw", "prefix": "10.201.103.0/24", "origin": 2, "i": 434, "t": 304724.011533198, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:0d:01", "host": 2, "i": 435, "t": 304725.683894775, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:36:01", "host": 2, "tenant": 3, "i": 436, "t": 304725.938022541, "ok": true}
+{"type": "session_restore", "leaf": 2, "peer": "10.0.1.2", "i": 437, "t": 304728.521375223, "ok": true}
+{"type": "move", "prefix": "10.204.101.0/24", "origin": 4, "new_origin": 1, "i": 437, "t": 304728.521375223, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.3.8", "hold_s": 1.39, "i": 438, "t": 304729.468529639, "ok": true}
+{"type": "move", "prefix": "10.202.196.0/24", "origin": 3, "new_origin": 2, "i": 439, "t": 304730.672190794, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.3.8", "i": 440, "t": 304732.256476343, "ok": true}
+{"type": "advertise", "prefix": "10.203.137.0/24", "origin": 3, "i": 440, "t": 304732.256476343, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:27:01", "host": 2, "i": 441, "t": 304732.707848488, "ok": true}
+{"type": "advertise", "prefix": "10.204.193.0/24", "origin": 3, "i": 442, "t": 304733.075725922, "ok": true}
+{"type": "withdraw", "prefix": "10.204.143.0/24", "origin": 2, "i": 443, "t": 304733.92784086, "ok": true}
+{"type": "advertise", "prefix": "10.201.180.0/24", "origin": 3, "i": 444, "t": 304734.446218068, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:35:01", "host": 3, "i": 445, "t": 304734.515596662, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:37:01", "host": 4, "tenant": 3, "i": 446, "t": 304736.933018315, "ok": true}
+{"type": "move", "prefix": "10.204.144.0/24", "origin": 3, "new_origin": 4, "i": 447, "t": 304739.750063289, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:2c:01", "host": 3, "new_host": 2, "i": 448, "t": 304740.406128701, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:36:01", "host": 2, "i": 449, "t": 304742.585092709, "ok": true}
+{"type": "withdraw", "prefix": "10.201.180.0/24", "origin": 3, "i": 450, "t": 304743.855049716, "ok": true}
+{"type": "withdraw", "prefix": "10.201.177.0/24", "origin": 1, "i": 451, "t": 304744.093240659, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.1.8", "hold_s": 5.96, "i": 452, "t": 304746.789928057, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:38:01", "host": 2, "tenant": 4, "i": 453, "t": 304749.05812241, "ok": true}
+{"type": "advertise", "prefix": "10.203.184.0/24", "origin": 2, "i": 454, "t": 304752.006616157, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.1.8", "i": 455, "t": 304753.404773658, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:39:01", "host": 1, "tenant": 3, "i": 455, "t": 304753.404773658, "ok": true}
+{"type": "move", "prefix": "10.201.127.0/24", "origin": 2, "new_origin": 4, "i": 456, "t": 304755.99291653, "ok": true}
+{"type": "withdraw", "prefix": "10.203.199.0/24", "origin": 2, "i": 457, "t": 304756.673805636, "ok": true}
+{"type": "move", "prefix": "10.204.156.0/24", "origin": 3, "new_origin": 2, "i": 458, "t": 304757.526068837, "ok": true}
+{"type": "advertise", "prefix": "10.201.146.0/24", "origin": 1, "i": 459, "t": 304757.992613808, "ok": true}
+{"type": "advertise", "prefix": "10.201.160.0/24", "origin": 2, "i": 460, "t": 304758.457809616, "ok": true}
+{"type": "advertise", "prefix": "10.203.174.0/24", "origin": 2, "i": 461, "t": 304758.917027311, "ok": true}
+{"type": "move", "prefix": "10.204.144.0/24", "origin": 4, "new_origin": 1, "i": 462, "t": 304759.561881613, "ok": true}
+{"type": "move", "prefix": "10.202.156.0/24", "origin": 4, "new_origin": 1, "i": 463, "t": 304759.71824572, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:3a:01", "host": 3, "tenant": 3, "i": 464, "t": 304760.60268702, "ok": true}
+{"type": "withdraw", "prefix": "10.203.144.0/24", "origin": 2, "i": 465, "t": 304763.344072299, "ok": true}
+{"type": "withdraw", "prefix": "10.203.177.0/24", "origin": 1, "i": 466, "t": 304764.29783812, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:3a:01", "host": 3, "new_host": 4, "i": 467, "t": 304766.384572555, "ok": true}
+{"type": "advertise", "prefix": "10.203.153.0/24", "origin": 3, "i": 468, "t": 304769.689980704, "ok": true}
+{"type": "advertise", "prefix": "10.201.152.0/24", "origin": 1, "i": 469, "t": 304770.109032597, "ok": true}
+{"type": "session_flap", "leaf": 4, "peer": "10.0.1.6", "hold_s": 5.23, "i": 470, "t": 304770.64106161, "ok": true}
+{"type": "withdraw", "prefix": "10.202.196.0/24", "origin": 2, "i": 471, "t": 304770.759034714, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.4.10", "hold_s": 4.7, "i": 472, "t": 304771.143526309, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:31:01", "host": 2, "i": 473, "t": 304773.406918136, "ok": true}
+{"type": "session_restore", "leaf": 4, "peer": "10.0.1.6", "i": 474, "t": 304776.230121468, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.4.10", "i": 474, "t": 304776.230121468, "ok": true}
+{"type": "advertise", "prefix": "10.204.147.0/24", "origin": 3, "i": 474, "t": 304776.230121468, "ok": true}
+{"type": "withdraw", "prefix": "10.203.117.0/24", "origin": 4, "i": 475, "t": 304776.670290875, "ok": true}
+{"type": "advertise", "prefix": "10.202.162.0/24", "origin": 3, "i": 476, "t": 304778.552611879, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:3b:01", "host": 4, "tenant": 4, "i": 477, "t": 304778.790789625, "ok": true}
+{"type": "withdraw", "prefix": "10.203.136.0/24", "origin": 3, "i": 478, "t": 304782.638167055, "ok": true}
+{"type": "session_flap", "leaf": 7, "peer": "10.0.1.12", "hold_s": 2.03, "i": 479, "t": 304784.132437194, "ok": true}
+{"type": "advertise", "prefix": "10.203.145.0/24", "origin": 3, "i": 480, "t": 304785.035293912, "ok": true}
+{"type": "noop", "i": 481, "t": 304785.382021194, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:2a:01", "host": 3, "i": 482, "t": 304786.211586913, "ok": true}
+{"type": "session_restore", "leaf": 7, "peer": "10.0.1.12", "i": 483, "t": 304787.095156858, "ok": true}
+{"type": "move", "prefix": "10.202.127.0/24", "origin": 3, "new_origin": 2, "i": 483, "t": 304787.095156858, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:33:01", "host": 4, "i": 484, "t": 304789.061906809, "ok": true}
+{"type": "withdraw", "prefix": "10.203.137.0/24", "origin": 3, "i": 485, "t": 304790.156798795, "ok": true}
+{"type": "advertise", "prefix": "10.202.166.0/24", "origin": 2, "i": 486, "t": 304791.060024506, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:3c:01", "host": 4, "tenant": 2, "i": 487, "t": 304791.490441257, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:25:01", "host": 1, "i": 488, "t": 304794.382718546, "ok": true}
+{"type": "session_flap", "leaf": 1, "peer": "10.0.4.0", "hold_s": 5.26, "i": 489, "t": 304795.016637768, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:3c:01", "host": 4, "new_host": 3, "i": 490, "t": 304795.097867233, "ok": true}
+{"type": "withdraw", "prefix": "10.202.162.0/24", "origin": 3, "i": 491, "t": 304799.528198665, "ok": true}
+{"type": "move", "prefix": "10.202.106.0/24", "origin": 4, "new_origin": 1, "i": 492, "t": 304799.690287199, "ok": true}
+{"type": "session_restore", "leaf": 1, "peer": "10.0.4.0", "i": 493, "t": 304801.215470963, "ok": true}
+{"type": "move", "prefix": "10.203.132.0/24", "origin": 3, "new_origin": 2, "i": 493, "t": 304801.215470963, "ok": true}
+{"type": "advertise", "prefix": "10.204.110.0/24", "origin": 2, "i": 494, "t": 304801.976959673, "ok": true}
+{"type": "withdraw", "prefix": "10.204.156.0/24", "origin": 2, "i": 495, "t": 304803.405806522, "ok": true}
+{"type": "session_flap", "leaf": 7, "peer": "10.0.4.12", "hold_s": 5.44, "i": 496, "t": 304804.365212273, "ok": true}
+{"type": "withdraw", "prefix": "10.202.142.0/24", "origin": 2, "i": 497, "t": 304805.206882306, "ok": true}
+{"type": "noop", "i": 498, "t": 304805.617259648, "ok": true}
+{"type": "move", "prefix": "10.201.182.0/24", "origin": 4, "new_origin": 1, "i": 499, "t": 304807.165873368, "ok": true}
+{"type": "withdraw", "prefix": "10.201.160.0/24", "origin": 2, "i": 500, "t": 304808.196591804, "ok": true}
+{"type": "advertise", "prefix": "10.202.175.0/24", "origin": 3, "i": 501, "t": 304808.50344058, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:3d:01", "host": 2, "tenant": 3, "i": 502, "t": 304808.883790521, "ok": true}
+{"type": "session_restore", "leaf": 7, "peer": "10.0.4.12", "i": 503, "t": 304812.596515158, "ok": true}
+{"type": "advertise", "prefix": "10.201.173.0/24", "origin": 1, "i": 503, "t": 304812.596515158, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:3e:01", "host": 1, "tenant": 2, "i": 504, "t": 304812.838839643, "ok": true}
+{"type": "move", "prefix": "10.201.146.0/24", "origin": 1, "new_origin": 2, "i": 505, "t": 304815.241791099, "ok": true}
+{"type": "move", "prefix": "10.201.124.0/24", "origin": 1, "new_origin": 2, "i": 506, "t": 304815.808031999, "ok": true}
+{"type": "advertise", "prefix": "10.204.199.0/24", "origin": 2, "i": 507, "t": 304817.362452584, "ok": true}
+{"type": "withdraw", "prefix": "10.201.135.0/24", "origin": 1, "i": 508, "t": 304817.517600548, "ok": true}
+{"type": "withdraw", "prefix": "10.201.183.0/24", "origin": 2, "i": 509, "t": 304818.240218933, "ok": true}
+{"type": "advertise", "prefix": "10.203.109.0/24", "origin": 4, "i": 510, "t": 304818.487021968, "ok": true}
+{"type": "advertise", "prefix": "10.202.128.0/24", "origin": 4, "i": 511, "t": 304819.187021061, "ok": true}
+{"type": "session_flap", "leaf": 1, "peer": "10.0.2.0", "hold_s": 4.11, "i": 512, "t": 304819.520282249, "ok": true}
+{"type": "withdraw", "prefix": "10.201.146.0/24", "origin": 2, "i": 513, "t": 304821.052815859, "ok": true}
+{"type": "advertise", "prefix": "10.201.157.0/24", "origin": 1, "i": 514, "t": 304821.927545182, "ok": true}
+{"type": "withdraw", "prefix": "10.201.165.0/24", "origin": 2, "i": 515, "t": 304823.157937823, "ok": true}
+{"type": "session_restore", "leaf": 1, "peer": "10.0.2.0", "i": 516, "t": 304824.802095967, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:3c:01", "host": 3, "new_host": 2, "i": 516, "t": 304824.802095967, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:3f:01", "host": 4, "tenant": 1, "i": 517, "t": 304827.92044538, "ok": true}
+{"type": "withdraw", "prefix": "10.204.144.0/24", "origin": 1, "i": 518, "t": 304830.243275541, "ok": true}
+{"type": "advertise", "prefix": "10.203.112.0/24", "origin": 2, "i": 519, "t": 304830.792287942, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:3a:01", "host": 4, "new_host": 1, "i": 520, "t": 304831.376298313, "ok": true}
+{"type": "advertise", "prefix": "10.202.169.0/24", "origin": 4, "i": 521, "t": 304834.233193115, "ok": true}
+{"type": "withdraw", "prefix": "10.201.152.0/24", "origin": 1, "i": 522, "t": 304835.904898801, "ok": true}
+{"type": "advertise", "prefix": "10.202.130.0/24", "origin": 3, "i": 523, "t": 304838.069565096, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:39:01", "host": 1, "new_host": 3, "i": 524, "t": 304839.49317176, "ok": true}
+{"type": "move", "prefix": "10.201.157.0/24", "origin": 1, "new_origin": 2, "i": 525, "t": 304843.564015589, "ok": true}
+{"type": "withdraw", "prefix": "10.204.179.0/24", "origin": 4, "i": 526, "t": 304844.982159286, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.1.10", "hold_s": 1.34, "i": 527, "t": 304845.088687624, "ok": true}
+{"type": "advertise", "prefix": "10.203.187.0/24", "origin": 4, "i": 528, "t": 304845.387942651, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:3a:01", "host": 1, "new_host": 4, "i": 529, "t": 304846.290521245, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.1.10", "i": 530, "t": 304850.209693529, "ok": true}
+{"type": "withdraw", "prefix": "10.202.175.0/24", "origin": 3, "i": 530, "t": 304850.209693529, "ok": true}
+{"type": "move", "prefix": "10.202.110.0/24", "origin": 3, "new_origin": 4, "i": 531, "t": 304850.456062717, "ok": true}
+{"type": "withdraw", "prefix": "10.204.198.0/24", "origin": 4, "i": 532, "t": 304851.758950627, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:3a:01", "host": 4, "i": 533, "t": 304852.099153876, "ok": true}
+{"type": "withdraw", "prefix": "10.204.199.0/24", "origin": 2, "i": 534, "t": 304852.345017264, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:40:01", "host": 1, "tenant": 4, "i": 535, "t": 304852.719020379, "ok": true}
+{"type": "advertise", "prefix": "10.202.124.0/24", "origin": 2, "i": 536, "t": 304855.140530645, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:41:01", "host": 4, "tenant": 3, "i": 537, "t": 304855.817874811, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:2f:01", "host": 4, "new_host": 1, "i": 538, "t": 304859.146639561, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:42:01", "host": 1, "tenant": 2, "i": 539, "t": 304862.220579349, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.4.10", "hold_s": 3.96, "i": 540, "t": 304864.415553729, "ok": true}
+{"type": "withdraw", "prefix": "10.204.147.0/24", "origin": 3, "i": 541, "t": 304864.880022514, "ok": true}
+{"type": "withdraw", "prefix": "10.203.112.0/24", "origin": 2, "i": 542, "t": 304865.268023951, "ok": true}
+{"type": "withdraw", "prefix": "10.202.166.0/24", "origin": 2, "i": 543, "t": 304866.680647067, "ok": true}
+{"type": "advertise", "prefix": "10.204.178.0/24", "origin": 4, "i": 544, "t": 304868.428211515, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.4.10", "i": 545, "t": 304868.729023074, "ok": true}
+{"type": "move", "prefix": "10.201.173.0/24", "origin": 1, "new_origin": 2, "i": 545, "t": 304868.729023074, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:43:01", "host": 4, "tenant": 2, "i": 546, "t": 304869.583470892, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:44:01", "host": 4, "tenant": 2, "i": 547, "t": 304873.258315026, "ok": true}
+{"type": "withdraw", "prefix": "10.202.147.0/24", "origin": 4, "i": 548, "t": 304876.311268213, "ok": true}
+{"type": "withdraw", "prefix": "10.201.178.0/24", "origin": 1, "i": 549, "t": 304877.273665749, "ok": true}
+{"type": "advertise", "prefix": "10.201.105.0/24", "origin": 4, "i": 550, "t": 304878.074901628, "ok": true}
+{"type": "withdraw", "prefix": "10.203.153.0/24", "origin": 3, "i": 551, "t": 304878.565749537, "ok": true}
+{"type": "withdraw", "prefix": "10.201.105.0/24", "origin": 4, "i": 552, "t": 304880.249908586, "ok": true}
+{"type": "advertise", "prefix": "10.204.157.0/24", "origin": 1, "i": 553, "t": 304880.441310319, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:39:01", "host": 3, "new_host": 4, "i": 554, "t": 304880.737154185, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:40:01", "host": 1, "i": 555, "t": 304883.398566563, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.1.10", "hold_s": 2.55, "i": 556, "t": 304885.376343795, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:45:01", "host": 3, "tenant": 4, "i": 557, "t": 304886.267574321, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.1.10", "i": 558, "t": 304888.636555845, "ok": true}
+{"type": "advertise", "prefix": "10.204.191.0/24", "origin": 1, "i": 558, "t": 304888.636555845, "ok": true}
+{"type": "session_flap", "leaf": 1, "peer": "10.0.1.0", "hold_s": 2.25, "i": 559, "t": 304890.447192051, "ok": true}
+{"type": "move", "prefix": "10.204.154.0/24", "origin": 1, "new_origin": 4, "i": 560, "t": 304890.811017895, "ok": true}
+{"type": "withdraw", "prefix": "10.201.124.0/24", "origin": 2, "i": 561, "t": 304891.448089824, "ok": true}
+{"type": "session_flap", "leaf": 3, "peer": "10.0.4.4", "hold_s": 2.24, "i": 562, "t": 304891.826020858, "ok": true}
+{"type": "move", "prefix": "10.201.170.0/24", "origin": 1, "new_origin": 2, "i": 563, "t": 304892.373535016, "ok": true}
+{"type": "session_restore", "leaf": 1, "peer": "10.0.1.0", "i": 564, "t": 304894.099919078, "ok": true}
+{"type": "advertise", "prefix": "10.201.131.0/24", "origin": 3, "i": 564, "t": 304894.099919078, "ok": true}
+{"type": "session_restore", "leaf": 3, "peer": "10.0.4.4", "i": 565, "t": 304894.512038258, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:2c:01", "host": 2, "i": 565, "t": 304894.512038258, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.1.10", "hold_s": 3.38, "i": 566, "t": 304895.092844378, "ok": true}
+{"type": "advertise", "prefix": "10.202.140.0/24", "origin": 2, "i": 567, "t": 304896.74749669, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.1.10", "i": 568, "t": 304898.593896002, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:3b:01", "host": 4, "new_host": 3, "i": 568, "t": 304898.593896002, "ok": true}
+{"type": "advertise", "prefix": "10.201.143.0/24", "origin": 2, "i": 569, "t": 304901.078024264, "ok": true}
+{"type": "advertise", "prefix": "10.202.160.0/24", "origin": 3, "i": 570, "t": 304901.551193899, "ok": true}
+{"type": "move", "prefix": "10.204.110.0/24", "origin": 2, "new_origin": 1, "i": 571, "t": 304902.504504027, "ok": true}
+{"type": "advertise", "prefix": "10.201.172.0/24", "origin": 2, "i": 572, "t": 304903.037128626, "ok": true}
+{"type": "session_flap", "leaf": 4, "peer": "10.0.2.6", "hold_s": 1.85, "i": 573, "t": 304903.403807264, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:3f:01", "host": 4, "new_host": 3, "i": 574, "t": 304904.386317082, "ok": true}
+{"type": "session_restore", "leaf": 4, "peer": "10.0.2.6", "i": 575, "t": 304906.585717918, "ok": true}
+{"type": "session_flap", "leaf": 3, "peer": "10.0.2.4", "hold_s": 2.72, "i": 575, "t": 304906.585717918, "ok": true}
+{"type": "session_restore", "leaf": 3, "peer": "10.0.2.4", "i": 576, "t": 304910.246586555, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:43:01", "host": 4, "new_host": 1, "i": 576, "t": 304910.246586555, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:3c:01", "host": 2, "new_host": 4, "i": 577, "t": 304912.464143469, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:45:01", "host": 3, "i": 578, "t": 304914.572564109, "ok": true}
+{"type": "withdraw", "prefix": "10.202.188.0/24", "origin": 4, "i": 579, "t": 304914.923949248, "ok": true}
+{"type": "withdraw", "prefix": "10.204.191.0/24", "origin": 1, "i": 580, "t": 304915.385724832, "ok": true}
+{"type": "session_flap", "leaf": 2, "peer": "10.0.3.2", "hold_s": 4.53, "i": 581, "t": 304915.997951406, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:46:01", "host": 4, "tenant": 2, "i": 582, "t": 304916.243601276, "ok": true}
+{"type": "withdraw", "prefix": "10.201.191.0/24", "origin": 3, "i": 583, "t": 304919.034121476, "ok": true}
+{"type": "noop", "i": 584, "t": 304920.04014065, "ok": true}
+{"type": "advertise", "prefix": "10.204.186.0/24", "origin": 2, "i": 585, "t": 304920.557770287, "ok": true}
+{"type": "session_restore", "leaf": 2, "peer": "10.0.3.2", "i": 586, "t": 304920.946180339, "ok": true}
+{"type": "advertise", "prefix": "10.203.107.0/24", "origin": 3, "i": 586, "t": 304920.946180339, "ok": true}
+{"type": "advertise", "prefix": "10.203.133.0/24", "origin": 2, "i": 587, "t": 304921.209786313, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:47:01", "host": 2, "tenant": 3, "i": 588, "t": 304922.022374041, "ok": true}
+{"type": "withdraw", "prefix": "10.204.154.0/24", "origin": 4, "i": 589, "t": 304924.662733468, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:41:01", "host": 4, "i": 590, "t": 304925.305299234, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:44:01", "host": 4, "i": 591, "t": 304925.807767818, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:3f:01", "host": 3, "new_host": 1, "i": 592, "t": 304926.313605987, "ok": true}
+{"type": "session_flap", "leaf": 2, "peer": "10.0.2.2", "hold_s": 3.58, "i": 593, "t": 304928.670654704, "ok": true}
+{"type": "withdraw", "prefix": "10.202.160.0/24", "origin": 3, "i": 594, "t": 304929.286729044, "ok": true}
+{"type": "withdraw", "prefix": "10.201.143.0/24", "origin": 2, "i": 595, "t": 304929.613794384, "ok": true}
+{"type": "advertise", "prefix": "10.204.111.0/24", "origin": 2, "i": 596, "t": 304931.588128985, "ok": true}
+{"type": "session_restore", "leaf": 2, "peer": "10.0.2.2", "i": 597, "t": 304932.671875765, "ok": true}
+{"type": "advertise", "prefix": "10.204.130.0/24", "origin": 3, "i": 597, "t": 304932.671875765, "ok": true}
+{"type": "withdraw", "prefix": "10.201.131.0/24", "origin": 3, "i": 598, "t": 304933.105019867, "ok": true}
+{"type": "advertise", "prefix": "10.203.136.0/24", "origin": 3, "i": 599, "t": 304933.675467463, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:1a:01", "host": 4, "new_host": 1, "i": 600, "t": 304933.966468315, "ok": true}
+{"type": "advertise", "prefix": "10.202.177.0/24", "origin": 1, "i": 601, "t": 304937.306696181, "ok": true}
+{"type": "withdraw", "prefix": "10.204.111.0/24", "origin": 2, "i": 602, "t": 304937.794569358, "ok": true}
+{"type": "advertise", "prefix": "10.203.198.0/24", "origin": 3, "i": 603, "t": 304939.113025618, "ok": true}
+{"type": "advertise", "prefix": "10.202.171.0/24", "origin": 4, "i": 604, "t": 304939.805025705, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:48:01", "host": 1, "tenant": 4, "i": 605, "t": 304940.628525312, "ok": true}
+{"type": "withdraw", "prefix": "10.203.107.0/24", "origin": 3, "i": 606, "t": 304943.179899853, "ok": true}
+{"type": "withdraw", "prefix": "10.201.127.0/24", "origin": 4, "i": 607, "t": 304944.375634722, "ok": true}
+{"type": "move", "prefix": "10.203.109.0/24", "origin": 4, "new_origin": 2, "i": 608, "t": 304944.670543616, "ok": true}
+{"type": "advertise", "prefix": "10.203.118.0/24", "origin": 1, "i": 609, "t": 304945.63179544, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:3d:01", "host": 2, "new_host": 3, "i": 610, "t": 304945.966017529, "ok": true}
+{"type": "withdraw", "prefix": "10.201.170.0/24", "origin": 2, "i": 611, "t": 304948.245743652, "ok": true}
+{"type": "withdraw", "prefix": "10.202.140.0/24", "origin": 2, "i": 612, "t": 304948.668178033, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:49:01", "host": 2, "tenant": 2, "i": 613, "t": 304951.044531023, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:37:01", "host": 4, "i": 614, "t": 304953.60953069, "ok": true}
+{"type": "advertise", "prefix": "10.204.176.0/24", "origin": 4, "i": 615, "t": 304954.474964898, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:4a:01", "host": 4, "tenant": 4, "i": 616, "t": 304954.797020356, "ok": true}
+{"type": "move", "prefix": "10.204.193.0/24", "origin": 3, "new_origin": 1, "i": 617, "t": 304957.17098619, "ok": true}
+{"type": "withdraw", "prefix": "10.201.182.0/24", "origin": 1, "i": 618, "t": 304958.736925356, "ok": true}
+{"type": "advertise", "prefix": "10.203.144.0/24", "origin": 1, "i": 619, "t": 304958.959023695, "ok": true}
+{"type": "withdraw", "prefix": "10.204.157.0/24", "origin": 1, "i": 620, "t": 304959.246315749, "ok": true}
+{"type": "withdraw", "prefix": "10.203.133.0/24", "origin": 2, "i": 621, "t": 304960.565552518, "ok": true}
+{"type": "advertise", "prefix": "10.204.111.0/24", "origin": 3, "i": 622, "t": 304961.594253666, "ok": true}
+{"type": "withdraw", "prefix": "10.203.198.0/24", "origin": 3, "i": 623, "t": 304962.364761652, "ok": true}
+{"type": "advertise", "prefix": "10.201.144.0/24", "origin": 1, "i": 624, "t": 304964.650093912, "ok": true}
+{"type": "advertise", "prefix": "10.202.186.0/24", "origin": 4, "i": 625, "t": 304964.866181501, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:4a:01", "host": 4, "new_host": 2, "i": 626, "t": 304965.826437749, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:43:01", "host": 1, "i": 627, "t": 304969.842962905, "ok": true}
+{"type": "withdraw", "prefix": "10.203.136.0/24", "origin": 3, "i": 628, "t": 304970.64185545, "ok": true}
+{"type": "move", "prefix": "10.202.128.0/24", "origin": 4, "new_origin": 2, "i": 629, "t": 304971.62522428, "ok": true}
+{"type": "advertise", "prefix": "10.203.193.0/24", "origin": 2, "i": 630, "t": 304973.058357246, "ok": true}
+{"type": "withdraw", "prefix": "10.204.100.0/24", "origin": 3, "i": 631, "t": 304973.558859685, "ok": true}
+{"type": "session_flap", "leaf": 7, "peer": "10.0.4.12", "hold_s": 3.26, "i": 632, "t": 304973.735885799, "ok": true}
+{"type": "move", "prefix": "10.203.144.0/24", "origin": 1, "new_origin": 3, "i": 633, "t": 304975.338146976, "ok": true}
+{"type": "session_restore", "leaf": 7, "peer": "10.0.4.12", "i": 634, "t": 304977.51838969, "ok": true}
+{"type": "withdraw", "prefix": "10.202.171.0/24", "origin": 4, "i": 634, "t": 304977.51838969, "ok": true}
+{"type": "session_flap", "leaf": 1, "peer": "10.0.1.0", "hold_s": 1.24, "i": 635, "t": 304977.774231529, "ok": true}
+{"type": "move", "prefix": "10.204.110.0/24", "origin": 1, "new_origin": 4, "i": 636, "t": 304978.149013975, "ok": true}
+{"type": "session_restore", "leaf": 1, "peer": "10.0.1.0", "i": 637, "t": 304980.437510459, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:1a:01", "host": 1, "i": 637, "t": 304980.437510459, "ok": true}
+{"type": "advertise", "prefix": "10.202.139.0/24", "origin": 4, "i": 638, "t": 304981.723724438, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:3e:01", "host": 1, "i": 639, "t": 304982.070033331, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:3f:01", "host": 1, "new_host": 3, "i": 640, "t": 304982.39897527, "ok": true}
+{"type": "advertise", "prefix": "10.204.187.0/24", "origin": 2, "i": 641, "t": 304985.784566419, "ok": true}
+{"type": "move", "prefix": "10.202.130.0/24", "origin": 3, "new_origin": 1, "i": 642, "t": 304987.375216294, "ok": true}
+{"type": "advertise", "prefix": "10.204.138.0/24", "origin": 2, "i": 643, "t": 304992.692104507, "ok": true}
+{"type": "move", "prefix": "10.201.185.0/24", "origin": 2, "new_origin": 3, "i": 644, "t": 304993.317397361, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:3c:01", "host": 4, "i": 645, "t": 304994.309440076, "ok": true}
+{"type": "move", "prefix": "10.202.169.0/24", "origin": 4, "new_origin": 1, "i": 646, "t": 304994.578955212, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:2f:01", "host": 1, "i": 647, "t": 304999.375160802, "ok": true}
+{"type": "advertise", "prefix": "10.204.185.0/24", "origin": 1, "i": 648, "t": 305000.542691462, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:47:01", "host": 2, "i": 649, "t": 305001.971262309, "ok": true}
+{"type": "withdraw", "prefix": "10.201.144.0/24", "origin": 1, "i": 650, "t": 305003.996253516, "ok": true}
+{"type": "advertise", "prefix": "10.203.180.0/24", "origin": 3, "i": 651, "t": 305004.784894634, "ok": true}
+{"type": "withdraw", "prefix": "10.201.185.0/24", "origin": 3, "i": 652, "t": 305005.105849914, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:4a:01", "host": 2, "new_host": 1, "i": 653, "t": 305005.956920249, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:4b:01", "host": 4, "tenant": 4, "i": 654, "t": 305008.581502495, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:38:01", "host": 2, "new_host": 3, "i": 655, "t": 305011.5075526, "ok": true}
+{"type": "withdraw", "prefix": "10.203.144.0/24", "origin": 3, "i": 656, "t": 305015.477969539, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:3f:01", "host": 3, "i": 657, "t": 305015.9489627, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:4c:01", "host": 4, "tenant": 1, "i": 658, "t": 305016.398992141, "ok": true}
+{"type": "withdraw", "prefix": "10.204.187.0/24", "origin": 2, "i": 659, "t": 305018.613399198, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:39:01", "host": 4, "new_host": 3, "i": 660, "t": 305018.902084501, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:42:01", "host": 1, "new_host": 4, "i": 661, "t": 305021.948022055, "ok": true}
+{"type": "session_flap", "leaf": 3, "peer": "10.0.1.4", "hold_s": 5.73, "i": 662, "t": 305025.687428424, "ok": true}
+{"type": "move", "prefix": "10.204.186.0/24", "origin": 2, "new_origin": 4, "i": 663, "t": 305026.895150512, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:4d:01", "host": 1, "tenant": 2, "i": 664, "t": 305027.406725773, "ok": true}
+{"type": "move", "prefix": "10.203.193.0/24", "origin": 2, "new_origin": 4, "i": 665, "t": 305030.132740033, "ok": true}
+{"type": "withdraw", "prefix": "10.204.193.0/24", "origin": 1, "i": 666, "t": 305030.990321778, "ok": true}
+{"type": "session_restore", "leaf": 3, "peer": "10.0.1.4", "i": 667, "t": 305031.56788307, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:48:01", "host": 1, "i": 667, "t": 305031.56788307, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:49:01", "host": 2, "i": 668, "t": 305032.078804363, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:46:01", "host": 4, "i": 669, "t": 305032.6534994, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:38:01", "host": 3, "i": 670, "t": 305033.738801941, "ok": true}
+{"type": "withdraw", "prefix": "10.202.106.0/24", "origin": 1, "i": 671, "t": 305035.002234681, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:42:01", "host": 4, "i": 672, "t": 305035.248577646, "ok": true}
+{"type": "withdraw", "prefix": "10.203.184.0/24", "origin": 2, "i": 673, "t": 305035.646186248, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:4a:01", "host": 1, "new_host": 4, "i": 674, "t": 305036.093306147, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:4e:01", "host": 4, "tenant": 2, "i": 675, "t": 305038.834930403, "ok": true}
+{"type": "withdraw", "prefix": "10.204.101.0/24", "origin": 1, "i": 676, "t": 305041.259680677, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:4f:01", "host": 3, "tenant": 1, "i": 677, "t": 305041.870666979, "ok": true}
+{"type": "move", "prefix": "10.202.110.0/24", "origin": 4, "new_origin": 1, "i": 678, "t": 305043.985538527, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:4e:01", "host": 4, "new_host": 2, "i": 679, "t": 305044.192216939, "ok": true}
+{"type": "withdraw", "prefix": "10.202.169.0/24", "origin": 1, "i": 680, "t": 305047.616020398, "ok": true}
+{"type": "advertise", "prefix": "10.204.174.0/24", "origin": 4, "i": 681, "t": 305048.334944192, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:4f:01", "host": 3, "i": 682, "t": 305049.027304234, "ok": true}
+{"type": "withdraw", "prefix": "10.204.185.0/24", "origin": 1, "i": 683, "t": 305050.519689462, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:50:01", "host": 1, "tenant": 2, "i": 684, "t": 305053.035081165, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.4.10", "hold_s": 4.5, "i": 685, "t": 305055.300464819, "ok": true}
+{"type": "move", "prefix": "10.203.193.0/24", "origin": 4, "new_origin": 1, "i": 686, "t": 305055.492116691, "ok": true}
+{"type": "withdraw", "prefix": "10.204.130.0/24", "origin": 3, "i": 687, "t": 305057.572327785, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.4.10", "i": 688, "t": 305060.715746058, "ok": true}
+{"type": "advertise", "prefix": "10.201.177.0/24", "origin": 2, "i": 688, "t": 305060.715746058, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:4a:01", "host": 4, "new_host": 3, "i": 689, "t": 305061.234027179, "ok": true}
+{"type": "withdraw", "prefix": "10.201.157.0/24", "origin": 2, "i": 690, "t": 305064.643429633, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:51:01", "host": 2, "tenant": 1, "i": 691, "t": 305064.73247873, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:50:01", "host": 1, "new_host": 2, "i": 692, "t": 305067.547204281, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:52:01", "host": 3, "tenant": 2, "i": 693, "t": 305069.723643846, "ok": true}
+{"type": "session_flap", "leaf": 2, "peer": "10.0.4.2", "hold_s": 2.35, "i": 694, "t": 305072.279126644, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:39:01", "host": 3, "new_host": 1, "i": 695, "t": 305073.46047606, "ok": true}
+{"type": "session_restore", "leaf": 2, "peer": "10.0.4.2", "i": 696, "t": 305075.770590009, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:53:01", "host": 4, "tenant": 1, "i": 696, "t": 305075.770590009, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:54:01", "host": 1, "tenant": 4, "i": 697, "t": 305081.731726067, "ok": true}
+{"type": "withdraw", "prefix": "10.202.124.0/24", "origin": 2, "i": 698, "t": 305084.244935288, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.4.10", "hold_s": 4.37, "i": 699, "t": 305084.429394158, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:54:01", "host": 1, "i": 700, "t": 305084.993983662, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:55:01", "host": 4, "tenant": 4, "i": 701, "t": 305085.628662412, "ok": true}
+{"type": "move", "prefix": "10.201.173.0/24", "origin": 2, "new_origin": 4, "i": 702, "t": 305087.718868619, "ok": true}
+{"type": "advertise", "prefix": "10.203.196.0/24", "origin": 2, "i": 703, "t": 305088.220439215, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.2.8", "hold_s": 4.47, "i": 704, "t": 305088.488045516, "ok": true}
+{"type": "move", "prefix": "10.203.180.0/24", "origin": 3, "new_origin": 4, "i": 705, "t": 305088.821944278, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.4.10", "i": 706, "t": 305089.324020201, "ok": true}
+{"type": "move", "prefix": "10.203.180.0/24", "origin": 4, "new_origin": 1, "i": 706, "t": 305089.324020201, "ok": true}
+{"type": "withdraw", "prefix": "10.201.177.0/24", "origin": 2, "i": 707, "t": 305092.120736083, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.2.8", "i": 708, "t": 305093.605596004, "ok": true}
+{"type": "advertise", "prefix": "10.203.162.0/24", "origin": 2, "i": 708, "t": 305093.605596004, "ok": true}
+{"type": "advertise", "prefix": "10.202.133.0/24", "origin": 4, "i": 709, "t": 305094.136832303, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.3.8", "hold_s": 5.93, "i": 710, "t": 305094.276926723, "ok": true}
+{"type": "advertise", "prefix": "10.203.114.0/24", "origin": 2, "i": 711, "t": 305097.119603042, "ok": true}
+{"type": "advertise", "prefix": "10.201.126.0/24", "origin": 4, "i": 712, "t": 305097.252385406, "ok": true}
+{"type": "advertise", "prefix": "10.202.179.0/24", "origin": 2, "i": 713, "t": 305099.371586598, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.3.8", "i": 714, "t": 305101.373117068, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:56:01", "host": 3, "tenant": 1, "i": 714, "t": 305101.373117068, "ok": true}
+{"type": "withdraw", "prefix": "10.202.130.0/24", "origin": 1, "i": 715, "t": 305103.630502345, "ok": true}
+{"type": "session_flap", "leaf": 1, "peer": "10.0.2.0", "hold_s": 5.49, "i": 716, "t": 305104.226985233, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:4c:01", "host": 4, "new_host": 3, "i": 717, "t": 305105.785718078, "ok": true}
+{"type": "move", "prefix": "10.203.145.0/24", "origin": 3, "new_origin": 2, "i": 718, "t": 305108.364378183, "ok": true}
+{"type": "move", "prefix": "10.201.126.0/24", "origin": 4, "new_origin": 2, "i": 719, "t": 305109.060585938, "ok": true}
+{"type": "session_restore", "leaf": 1, "peer": "10.0.2.0", "i": 720, "t": 305110.072503025, "ok": true}
+{"type": "withdraw", "prefix": "10.201.176.0/24", "origin": 1, "i": 720, "t": 305110.072503025, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:57:01", "host": 2, "tenant": 3, "i": 721, "t": 305110.332246696, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:58:01", "host": 1, "tenant": 2, "i": 722, "t": 305112.693051976, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:55:01", "host": 4, "i": 723, "t": 305115.234587828, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:39:01", "host": 1, "new_host": 3, "i": 724, "t": 305115.375669937, "ok": true}
+{"type": "session_flap", "leaf": 8, "peer": "10.0.3.14", "hold_s": 3.84, "i": 725, "t": 305117.763789012, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:4b:01", "host": 4, "i": 726, "t": 305118.896573247, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:50:01", "host": 2, "i": 727, "t": 305119.856512616, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.2.10", "hold_s": 3.84, "i": 728, "t": 305120.411068688, "ok": true}
+{"type": "advertise", "prefix": "10.201.164.0/24", "origin": 4, "i": 729, "t": 305121.207096451, "ok": true}
+{"type": "advertise", "prefix": "10.202.129.0/24", "origin": 4, "i": 730, "t": 305121.560024085, "ok": true}
+{"type": "session_restore", "leaf": 8, "peer": "10.0.3.14", "i": 731, "t": 305123.841457327, "ok": true}
+{"type": "advertise", "prefix": "10.204.135.0/24", "origin": 3, "i": 731, "t": 305123.841457327, "ok": true}
+{"type": "advertise", "prefix": "10.203.125.0/24", "origin": 3, "i": 732, "t": 305124.274804766, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.2.10", "i": 733, "t": 305125.367116239, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:52:01", "host": 3, "new_host": 4, "i": 733, "t": 305125.367116239, "ok": true}
+{"type": "session_flap", "leaf": 7, "peer": "10.0.3.12", "hold_s": 4.66, "i": 734, "t": 305129.68778631, "ok": true}
+{"type": "withdraw", "prefix": "10.202.156.0/24", "origin": 1, "i": 735, "t": 305130.775179168, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:3d:01", "host": 3, "i": 736, "t": 305131.187099472, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:59:01", "host": 1, "tenant": 3, "i": 737, "t": 305131.670140635, "ok": true}
+{"type": "session_restore", "leaf": 7, "peer": "10.0.3.12", "i": 738, "t": 305134.994218934, "ok": true}
+{"type": "session_flap", "leaf": 2, "peer": "10.0.1.2", "hold_s": 4.46, "i": 738, "t": 305134.994218934, "ok": true}
+{"type": "advertise", "prefix": "10.203.124.0/24", "origin": 2, "i": 739, "t": 305136.320534102, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:5a:01", "host": 3, "tenant": 2, "i": 740, "t": 305137.405836768, "ok": true}
+{"type": "session_restore", "leaf": 2, "peer": "10.0.1.2", "i": 741, "t": 305140.772966122, "ok": true}
+{"type": "session_flap", "leaf": 3, "peer": "10.0.1.4", "hold_s": 5.24, "i": 741, "t": 305140.772966122, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:5b:01", "host": 3, "tenant": 3, "i": 742, "t": 305142.687950039, "ok": true}
+{"type": "withdraw", "prefix": "10.203.162.0/24", "origin": 2, "i": 743, "t": 305144.9010454, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:5c:01", "host": 2, "tenant": 2, "i": 744, "t": 305145.526099814, "ok": true}
+{"type": "session_restore", "leaf": 3, "peer": "10.0.1.4", "i": 745, "t": 305147.817006133, "ok": true}
+{"type": "advertise", "prefix": "10.204.145.0/24", "origin": 3, "i": 745, "t": 305147.817006133, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:5b:01", "host": 3, "i": 746, "t": 305149.753040974, "ok": true}
+{"type": "withdraw", "prefix": "10.203.174.0/24", "origin": 2, "i": 747, "t": 305150.647752908, "ok": true}
+{"type": "advertise", "prefix": "10.204.160.0/24", "origin": 3, "i": 748, "t": 305151.047980921, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:5d:01", "host": 2, "tenant": 4, "i": 749, "t": 305151.572011958, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:3b:01", "host": 3, "i": 750, "t": 305154.687151491, "ok": true}
+{"type": "advertise", "prefix": "10.203.128.0/24", "origin": 2, "i": 751, "t": 305159.656309103, "ok": true}
+{"type": "advertise", "prefix": "10.202.196.0/24", "origin": 3, "i": 752, "t": 305159.996019437, "ok": true}
+{"type": "withdraw", "prefix": "10.203.132.0/24", "origin": 2, "i": 753, "t": 305161.426049932, "ok": true}
+{"type": "advertise", "prefix": "10.203.191.0/24", "origin": 3, "i": 754, "t": 305161.540932516, "ok": true}
+{"type": "move", "prefix": "10.203.191.0/24", "origin": 3, "new_origin": 4, "i": 755, "t": 305162.897831766, "ok": true}
+{"type": "withdraw", "prefix": "10.202.110.0/24", "origin": 1, "i": 756, "t": 305163.731962712, "ok": true}
+{"type": "session_flap", "leaf": 7, "peer": "10.0.2.12", "hold_s": 4.0, "i": 757, "t": 305165.453680925, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.1.8", "hold_s": 2.11, "i": 758, "t": 305166.322461466, "ok": true}
+{"type": "advertise", "prefix": "10.203.110.0/24", "origin": 4, "i": 759, "t": 305167.000948318, "ok": true}
+{"type": "session_flap", "leaf": 3, "peer": "10.0.2.4", "hold_s": 1.21, "i": 760, "t": 305167.489739697, "ok": true}
+{"type": "withdraw", "prefix": "10.204.135.0/24", "origin": 3, "i": 761, "t": 305168.285467154, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.1.8", "i": 762, "t": 305168.95476566, "ok": true}
+{"type": "session_restore", "leaf": 3, "peer": "10.0.2.4", "i": 762, "t": 305168.95476566, "ok": true}
+{"type": "move", "prefix": "10.203.110.0/24", "origin": 4, "new_origin": 1, "i": 762, "t": 305168.95476566, "ok": true}
+{"type": "session_restore", "leaf": 7, "peer": "10.0.2.12", "i": 763, "t": 305170.734933296, "ok": true}
+{"type": "move", "prefix": "10.202.133.0/24", "origin": 4, "new_origin": 1, "i": 763, "t": 305170.734933296, "ok": true}
+{"type": "withdraw", "prefix": "10.201.130.0/24", "origin": 4, "i": 764, "t": 305173.074399704, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.3.8", "hold_s": 4.26, "i": 765, "t": 305173.896449295, "ok": true}
+{"type": "withdraw", "prefix": "10.201.126.0/24", "origin": 2, "i": 766, "t": 305174.105888522, "ok": true}
+{"type": "advertise", "prefix": "10.204.107.0/24", "origin": 2, "i": 767, "t": 305174.48647905, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:5e:01", "host": 4, "tenant": 1, "i": 768, "t": 305174.987220894, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:4d:01", "host": 1, "i": 769, "t": 305178.202773569, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.3.8", "i": 770, "t": 305178.740881798, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:4e:01", "host": 2, "i": 770, "t": 305178.740881798, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:51:01", "host": 2, "i": 771, "t": 305179.137537679, "ok": true}
+{"type": "advertise", "prefix": "10.201.140.0/24", "origin": 4, "i": 772, "t": 305179.914893765, "ok": true}
+{"type": "advertise", "prefix": "10.204.136.0/24", "origin": 2, "i": 773, "t": 305180.060066092, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:5f:01", "host": 1, "tenant": 1, "i": 774, "t": 305180.240088595, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:59:01", "host": 1, "i": 775, "t": 305182.796729846, "ok": true}
+{"type": "move", "prefix": "10.203.109.0/24", "origin": 2, "new_origin": 3, "i": 776, "t": 305185.039074493, "ok": true}
+{"type": "advertise", "prefix": "10.203.155.0/24", "origin": 1, "i": 777, "t": 305185.270374892, "ok": true}
+{"type": "withdraw", "prefix": "10.203.110.0/24", "origin": 1, "i": 778, "t": 305185.43115753, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:60:01", "host": 1, "tenant": 1, "i": 779, "t": 305185.923973929, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:5f:01", "host": 1, "new_host": 3, "i": 780, "t": 305191.058273176, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:61:01", "host": 2, "tenant": 4, "i": 781, "t": 305195.039374291, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:5e:01", "host": 4, "i": 782, "t": 305197.974197138, "ok": true}
+{"type": "session_flap", "leaf": 8, "peer": "10.0.1.14", "hold_s": 1.94, "i": 783, "t": 305198.443595111, "ok": true}
+{"type": "advertise", "prefix": "10.203.160.0/24", "origin": 3, "i": 784, "t": 305198.752833128, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:5d:01", "host": 2, "new_host": 3, "i": 785, "t": 305199.610597385, "ok": true}
+{"type": "session_restore", "leaf": 8, "peer": "10.0.1.14", "i": 786, "t": 305202.393833879, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:5a:01", "host": 3, "i": 786, "t": 305202.393833879, "ok": true}
+{"type": "withdraw", "prefix": "10.203.187.0/24", "origin": 4, "i": 787, "t": 305203.931705707, "ok": true}
+{"type": "move", "prefix": "10.204.176.0/24", "origin": 4, "new_origin": 2, "i": 788, "t": 305204.694334986, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:62:01", "host": 3, "tenant": 2, "i": 789, "t": 305205.248170597, "ok": true}
+{"type": "advertise", "prefix": "10.204.190.0/24", "origin": 3, "i": 790, "t": 305207.757836645, "ok": true}
+{"type": "withdraw", "prefix": "10.203.160.0/24", "origin": 3, "i": 791, "t": 305208.479154636, "ok": true}
+{"type": "advertise", "prefix": "10.201.124.0/24", "origin": 3, "i": 792, "t": 305209.085811895, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:63:01", "host": 2, "tenant": 1, "i": 793, "t": 305209.821554971, "ok": true}
+{"type": "withdraw", "prefix": "10.202.128.0/24", "origin": 2, "i": 794, "t": 305212.523570402, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.2.8", "hold_s": 5.27, "i": 795, "t": 305212.78802074, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:64:01", "host": 2, "tenant": 1, "i": 796, "t": 305214.46703965, "ok": true}
+{"type": "advertise", "prefix": "10.202.176.0/24", "origin": 2, "i": 797, "t": 305217.144328412, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:5f:01", "host": 3, "i": 798, "t": 305217.349693319, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:5d:01", "host": 3, "new_host": 4, "i": 799, "t": 305218.042482977, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.2.8", "i": 800, "t": 305221.141034249, "ok": true}
+{"type": "withdraw", "prefix": "10.203.109.0/24", "origin": 3, "i": 800, "t": 305221.141034249, "ok": true}
+{"type": "move", "prefix": "10.203.125.0/24", "origin": 3, "new_origin": 1, "i": 801, "t": 305221.689218944, "ok": true}
+{"type": "move", "prefix": "10.204.111.0/24", "origin": 3, "new_origin": 4, "i": 802, "t": 305222.071025758, "ok": true}
+{"type": "withdraw", "prefix": "10.204.110.0/24", "origin": 4, "i": 803, "t": 305224.318068908, "ok": true}
+{"type": "advertise", "prefix": "10.204.103.0/24", "origin": 2, "i": 804, "t": 305224.475775382, "ok": true}
+{"type": "move", "prefix": "10.202.129.0/24", "origin": 4, "new_origin": 3, "i": 805, "t": 305224.603323575, "ok": true}
+{"type": "move", "prefix": "10.204.136.0/24", "origin": 2, "new_origin": 1, "i": 806, "t": 305226.60442316, "ok": true}
+{"type": "move", "prefix": "10.204.103.0/24", "origin": 2, "new_origin": 1, "i": 807, "t": 305227.092047092, "ok": true}
+{"type": "withdraw", "prefix": "10.202.177.0/24", "origin": 1, "i": 808, "t": 305228.305156657, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:61:01", "host": 2, "new_host": 4, "i": 809, "t": 305229.859234225, "ok": true}
+{"type": "withdraw", "prefix": "10.201.173.0/24", "origin": 4, "i": 810, "t": 305232.1107898, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:65:01", "host": 2, "tenant": 3, "i": 811, "t": 305232.520825047, "ok": true}
+{"type": "withdraw", "prefix": "10.202.127.0/24", "origin": 2, "i": 812, "t": 305234.905580135, "ok": true}
+{"type": "advertise", "prefix": "10.202.156.0/24", "origin": 4, "i": 813, "t": 305235.978054778, "ok": true}
+{"type": "withdraw", "prefix": "10.203.191.0/24", "origin": 4, "i": 814, "t": 305236.130737331, "ok": true}
+{"type": "session_flap", "leaf": 2, "peer": "10.0.4.2", "hold_s": 2.83, "i": 815, "t": 305237.906533881, "ok": true}
+{"type": "advertise", "prefix": "10.203.199.0/24", "origin": 3, "i": 816, "t": 305238.436801089, "ok": true}
+{"type": "withdraw", "prefix": "10.204.136.0/24", "origin": 1, "i": 817, "t": 305238.741049267, "ok": true}
+{"type": "session_restore", "leaf": 2, "peer": "10.0.4.2", "i": 818, "t": 305241.386800504, "ok": true}
+{"type": "withdraw", "prefix": "10.202.133.0/24", "origin": 1, "i": 818, "t": 305241.386800504, "ok": true}
+{"type": "advertise", "prefix": "10.203.100.0/24", "origin": 3, "i": 819, "t": 305241.931690485, "ok": true}
+{"type": "withdraw", "prefix": "10.201.124.0/24", "origin": 3, "i": 820, "t": 305243.079566476, "ok": true}
+{"type": "move", "prefix": "10.202.156.0/24", "origin": 4, "new_origin": 3, "i": 821, "t": 305243.456078787, "ok": true}
+{"type": "session_flap", "leaf": 5, "peer": "10.0.3.8", "hold_s": 5.44, "i": 822, "t": 305244.861481671, "ok": true}
+{"type": "withdraw", "prefix": "10.202.186.0/24", "origin": 4, "i": 823, "t": 305245.524993813, "ok": true}
+{"type": "withdraw", "prefix": "10.203.114.0/24", "origin": 2, "i": 824, "t": 305245.953566427, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:57:01", "host": 2, "i": 825, "t": 305246.241170653, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:66:01", "host": 1, "tenant": 1, "i": 826, "t": 305246.39302772, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:52:01", "host": 4, "i": 827, "t": 305248.84857234, "ok": true}
+{"type": "advertise", "prefix": "10.203.190.0/24", "origin": 4, "i": 828, "t": 305248.940309832, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:63:01", "host": 2, "new_host": 4, "i": 829, "t": 305249.477227028, "ok": true}
+{"type": "session_restore", "leaf": 5, "peer": "10.0.3.8", "i": 830, "t": 305251.929896401, "ok": true}
+{"type": "withdraw", "prefix": "10.203.190.0/24", "origin": 4, "i": 830, "t": 305251.929896401, "ok": true}
+{"type": "move", "prefix": "10.203.125.0/24", "origin": 1, "new_origin": 2, "i": 831, "t": 305252.5722204, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:67:01", "host": 1, "tenant": 3, "i": 832, "t": 305253.158826691, "ok": true}
+{"type": "session_flap", "leaf": 8, "peer": "10.0.1.14", "hold_s": 1.68, "i": 833, "t": 305256.619699348, "ok": true}
+{"type": "session_restore", "leaf": 8, "peer": "10.0.1.14", "i": 834, "t": 305258.357254231, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:65:01", "host": 2, "i": 834, "t": 305258.357254231, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.3.10", "hold_s": 2.36, "i": 835, "t": 305258.957308543, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.3.10", "i": 836, "t": 305261.387600401, "ok": true}
+{"type": "withdraw", "prefix": "10.203.125.0/24", "origin": 2, "i": 836, "t": 305261.387600401, "ok": true}
+{"type": "move", "prefix": "10.204.107.0/24", "origin": 2, "new_origin": 4, "i": 837, "t": 305261.814023541, "ok": true}
+{"type": "advertise", "prefix": "10.201.130.0/24", "origin": 1, "i": 838, "t": 305262.658531728, "ok": true}
+{"type": "withdraw", "prefix": "10.204.190.0/24", "origin": 3, "i": 839, "t": 305262.724045181, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:61:01", "host": 4, "i": 840, "t": 305264.012046478, "ok": true}
+{"type": "withdraw", "prefix": "10.204.111.0/24", "origin": 4, "i": 841, "t": 305264.354018971, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:4c:01", "host": 3, "new_host": 4, "i": 842, "t": 305265.559174089, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:68:01", "host": 1, "tenant": 2, "i": 843, "t": 305268.905877169, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:69:01", "host": 1, "tenant": 4, "i": 844, "t": 305271.401742476, "ok": true}
+{"type": "session_flap", "leaf": 7, "peer": "10.0.4.12", "hold_s": 3.78, "i": 845, "t": 305273.957975698, "ok": true}
+{"type": "advertise", "prefix": "10.204.119.0/24", "origin": 4, "i": 846, "t": 305274.984857335, "ok": true}
+{"type": "withdraw", "prefix": "10.201.164.0/24", "origin": 4, "i": 847, "t": 305275.655042905, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:53:01", "host": 4, "i": 848, "t": 305275.908926217, "ok": true}
+{"type": "session_restore", "leaf": 7, "peer": "10.0.4.12", "i": 849, "t": 305277.944370327, "ok": true}
+{"type": "withdraw", "prefix": "10.202.139.0/24", "origin": 4, "i": 849, "t": 305277.944370327, "ok": true}
+{"type": "session_flap", "leaf": 4, "peer": "10.0.1.6", "hold_s": 3.81, "i": 850, "t": 305279.152798127, "ok": true}
+{"type": "move", "prefix": "10.202.196.0/24", "origin": 3, "new_origin": 2, "i": 851, "t": 305279.43919293, "ok": true}
+{"type": "advertise", "prefix": "10.201.193.0/24", "origin": 4, "i": 852, "t": 305280.032034912, "ok": true}
+{"type": "advertise", "prefix": "10.201.165.0/24", "origin": 2, "i": 853, "t": 305281.329901252, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:5d:01", "host": 4, "i": 854, "t": 305282.155753466, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:63:01", "host": 4, "new_host": 2, "i": 855, "t": 305282.430166251, "ok": true}
+{"type": "session_restore", "leaf": 4, "peer": "10.0.1.6", "i": 856, "t": 305287.533129676, "ok": true}
+{"type": "advertise", "prefix": "10.202.192.0/24", "origin": 3, "i": 856, "t": 305287.533129676, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:63:01", "host": 2, "new_host": 1, "i": 857, "t": 305287.878615557, "ok": true}
+{"type": "move", "prefix": "10.203.100.0/24", "origin": 3, "new_origin": 1, "i": 858, "t": 305290.133789361, "ok": true}
+{"type": "advertise", "prefix": "10.201.108.0/24", "origin": 2, "i": 859, "t": 305290.647254212, "ok": true}
+{"type": "session_flap", "leaf": 3, "peer": "10.0.3.4", "hold_s": 1.61, "i": 860, "t": 305290.79585747, "ok": true}
+{"type": "session_restore", "leaf": 3, "peer": "10.0.3.4", "i": 861, "t": 305294.214076461, "ok": true}
+{"type": "advertise", "prefix": "10.201.171.0/24", "origin": 4, "i": 861, "t": 305294.214076461, "ok": true}
+{"type": "move", "prefix": "10.201.172.0/24", "origin": 2, "new_origin": 3, "i": 862, "t": 305294.405078324, "ok": true}
+{"type": "withdraw", "prefix": "10.201.193.0/24", "origin": 4, "i": 863, "t": 305295.632830024, "ok": true}
+{"type": "advertise", "prefix": "10.203.138.0/24", "origin": 2, "i": 864, "t": 305296.627409728, "ok": true}
+{"type": "withdraw", "prefix": "10.203.180.0/24", "origin": 1, "i": 865, "t": 305297.707907567, "ok": true}
+{"type": "move", "prefix": "10.203.124.0/24", "origin": 2, "new_origin": 1, "i": 866, "t": 305298.076018847, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:4a:01", "host": 3, "i": 867, "t": 305298.446022375, "ok": true}
+{"type": "advertise", "prefix": "10.201.190.0/24", "origin": 2, "i": 868, "t": 305299.497424053, "ok": true}
+{"type": "advertise", "prefix": "10.203.189.0/24", "origin": 1, "i": 869, "t": 305299.752025521, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:6a:01", "host": 3, "tenant": 4, "i": 870, "t": 305300.656097102, "ok": true}
+{"type": "withdraw", "prefix": "10.203.196.0/24", "origin": 2, "i": 871, "t": 305303.591715358, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:6b:01", "host": 3, "tenant": 1, "i": 872, "t": 305305.575065314, "ok": true}
+{"type": "session_flap", "leaf": 6, "peer": "10.0.1.10", "hold_s": 4.81, "i": 873, "t": 305308.144023861, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:68:01", "host": 1, "i": 874, "t": 305308.329041482, "ok": true}
+{"type": "advertise", "prefix": "10.201.132.0/24", "origin": 4, "i": 875, "t": 305309.255540045, "ok": true}
+{"type": "session_flap", "leaf": 4, "peer": "10.0.1.6", "hold_s": 1.25, "i": 876, "t": 305309.640019415, "ok": true}
+{"type": "advertise", "prefix": "10.203.119.0/24", "origin": 1, "i": 877, "t": 305309.746445092, "ok": true}
+{"type": "advertise", "prefix": "10.203.165.0/24", "origin": 4, "i": 878, "t": 305310.270738529, "ok": true}
+{"type": "session_restore", "leaf": 4, "peer": "10.0.1.6", "i": 879, "t": 305311.047217544, "ok": true}
+{"type": "move", "prefix": "10.203.138.0/24", "origin": 2, "new_origin": 4, "i": 879, "t": 305311.047217544, "ok": true}
+{"type": "withdraw", "prefix": "10.203.128.0/24", "origin": 2, "i": 880, "t": 305311.33963737, "ok": true}
+{"type": "move", "prefix": "10.201.171.0/24", "origin": 4, "new_origin": 2, "i": 881, "t": 305311.630025578, "ok": true}
+{"type": "session_restore", "leaf": 6, "peer": "10.0.1.10", "i": 882, "t": 305313.444592965, "ok": true}
+{"type": "advertise", "prefix": "10.203.175.0/24", "origin": 3, "i": 882, "t": 305313.444592965, "ok": true}
+{"type": "mac_del", "mac": "02:bb:00:00:56:01", "host": 3, "i": 883, "t": 305313.925021309, "ok": true}
+{"type": "withdraw", "prefix": "10.201.172.0/24", "origin": 3, "i": 884, "t": 305314.414091849, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:6c:01", "host": 3, "tenant": 1, "i": 885, "t": 305315.104561179, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:5c:01", "host": 2, "new_host": 4, "i": 886, "t": 305317.516950883, "ok": true}
+{"type": "advertise", "prefix": "10.202.112.0/24", "origin": 3, "i": 887, "t": 305319.906807676, "ok": true}
+{"type": "advertise", "prefix": "10.201.149.0/24", "origin": 1, "i": 888, "t": 305320.521729162, "ok": true}
+{"type": "advertise", "prefix": "10.201.100.0/24", "origin": 1, "i": 889, "t": 305320.70610202, "ok": true}
+{"type": "withdraw", "prefix": "10.203.119.0/24", "origin": 1, "i": 890, "t": 305321.122130426, "ok": true}
+{"type": "withdraw", "prefix": "10.204.160.0/24", "origin": 3, "i": 891, "t": 305321.672023175, "ok": true}
+{"type": "advertise", "prefix": "10.202.151.0/24", "origin": 3, "i": 892, "t": 305321.866016632, "ok": true}
+{"type": "withdraw", "prefix": "10.204.176.0/24", "origin": 2, "i": 893, "t": 305322.070116421, "ok": true}
+{"type": "advertise", "prefix": "10.202.107.0/24", "origin": 1, "i": 894, "t": 305322.408992598, "ok": true}
+{"type": "advertise", "prefix": "10.202.132.0/24", "origin": 4, "i": 895, "t": 305324.503554406, "ok": true}
+{"type": "mac_add", "mac": "02:bb:00:00:6d:01", "host": 3, "tenant": 1, "i": 896, "t": 305324.773089239, "ok": true}
+{"type": "withdraw", "prefix": "10.203.193.0/24", "origin": 1, "i": 897, "t": 305327.234389169, "ok": true}
+{"type": "mac_move", "mac": "02:bb:00:00:63:01", "host": 1, "new_host": 4, "i": 898, "t": 305327.70069372, "ok": true}
+{"type": "advertise", "prefix": "10.203.151.0/24", "origin": 3, "i": 899, "t": 305330.381010948, "ok": true}

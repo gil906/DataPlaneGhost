@@ -1,0 +1,77 @@
+{
+ "taken_wall": 1798618654.7404613,
+ "mismatches_before": {
+  "leaf-frr1": [],
+  "leaf-frr2": [],
+  "leaf-frr3": [],
+  "leaf-frr4": [
+   [
+    "fdb",
+    1001,
+    "02:cc:00:00:00:01"
+   ],
+   [
+    "fdb",
+    1001,
+    "02:cc:00:00:01:01"
+   ],
+   [
+    "fdb",
+    1001,
+    "02:cc:00:00:02:01"
+   ],
+   [
+    "fdb",
+    1001,
+    "02:cc:00:00:03:01"
+   ],
+   [
+    "fdb",
+    1001,
+    "02:cc:00:00:04:01"
+   ]
+  ],
+  "leaf-sonic1": [],
+  "leaf-sonic2": [],
+  "leaf-sonic3": [],
+  "leaf-sonic4": []
+ },
+ "deleted": [
+  [
+   "leaf-frr4",
+   1001,
+   "02:cc:00:00:00:01"
+  ],
+  [
+   "leaf-frr4",
+   1001,
+   "02:cc:00:00:01:01"
+  ],
+  [
+   "leaf-frr4",
+   1001,
+   "02:cc:00:00:02:01"
+  ],
+  [
+   "leaf-frr4",
+   1001,
+   "02:cc:00:00:03:01"
+  ],
+  [
+   "leaf-frr4",
+   1001,
+   "02:cc:00:00:04:01"
+  ]
+ ],
+ "mismatches_after": {
+  "leaf-frr1": [],
+  "leaf-frr2": [],
+  "leaf-frr3": [],
+  "leaf-frr4": [],
+  "leaf-sonic1": [],
+  "leaf-sonic2": [],
+  "leaf-sonic3": [],
+  "leaf-sonic4": []
+ },
+ "clean": true
+}

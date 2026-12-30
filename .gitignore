@@ -4,7 +4,4 @@ __pycache__/
 *.pyc
 *.o
 *.so
-src/ebpf/dpg_ebpf_loader
-src/ebpf/vmlinux.h
-paper/
-results/auditor_*
+runtime/

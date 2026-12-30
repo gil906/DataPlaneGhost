@@ -1,0 +1,18 @@
+{
+ "leaf": "clab-dpg5-leaf-sonic1",
+ "prefix": "10.201.199.0/24",
+ "taken_wall": 1798620437.0775554,
+ "frr_bgp": "% Network not in table",
+ "appl_db": [
+  "protocol",
+  "bgp",
+  "nexthop_group",
+  "10378"
+ ],
+ "asic_db_keys": [
+  "ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:{\"dest\":\"10.201.199.0/24\",\"switch_id\":\"oid:0x21000000000000\",\"vr\":\"oid:0x300000000011a\"}"
+ ],
+ "swss_rec": [
+  "2026-12-30.08:46:19.385731|ROUTE_TABLE:Vrf_T1:10.201.199.0/24|SET|protocol:bgp|nexthop_group:10378"
+ ]
+}

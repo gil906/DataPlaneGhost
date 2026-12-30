@@ -1,0 +1,39 @@
+{
+ "date_utc": "2026-12-30 04:00:46",
+ "kernel": "7.0.0-56-generic",
+ "cpu": "Intel(R) Core(TM) i7-7700T CPU @ 2.90GHz",
+ "threads": "8",
+ "mem_total_kib": "48163444",
+ "python": "3.14.4",
+ "pip_freeze": [
+  "contourpy==1.4.0",
+  "cycler==0.12.1",
+  "fonttools==4.69.1",
+  "iniconfig==2.3.1",
+  "kiwisolver==1.5.1",
+  "matplotlib==3.11.2",
+  "numpy==2.6.0",
+  "packaging==26.4",
+  "pillow==13.0.0",
+  "pluggy==1.7.0",
+  "Pygments==2.21.1",
+  "pyparsing==3.3.4",
+  "pyroute2==0.9.8",
+  "pytest==9.2.0",
+  "python-dateutil==4.0.0",
+  "redis==8.2.1",
+  "tzdata==2026.6"
+ ],
+ "docker": "29.10.2",
+ "containerlab": "\u28f4\u287e\u281b\u281b\u2816 \u28a0\u28f6\u281f\u281b\u28b7\u28e6 \u28b8\u28ff\u28e7  \u28ff \u2818\u281b\u28bb\u285f\u281b\u281b  \u28fe\u28ff\u2840  \u28ff\u2847 \u28ff\u28ff\u2844 \u28b8\u2847 \u28ff\u285f\u281b\u281b\u2803\u28b8\u28ff\u281b\u281b\u28f7\u2844 \u001b[38;2;0;201;255m\u28ff\u2847\u001b[0m      \u001b[38;2;0;201;255m\u28ff\u2847\u001b[0m    \n\u28b8\u28ff     \u28ff\u2847   \u28ff\u2847\u28b8\u28ff\u2839\u28e7\u2840\u28ff   \u28b8\u2847   \u28f8\u284f\u28b9\u28e7  \u28ff\u2847 \u28ff\u284f\u28bf\u28c4\u28b8\u2847 \u28ff\u28e7\u28e4\u28e4 \u28b8\u28ff\u28c0\u28c0\u28fe\u2807 \u001b[38;2;0;201;255m\u28ff\u2847\u2810\u281f\u281b\u28bf\u2846\u001b[0m \u001b[38;2;0;201;255m\u28ff\u2877\u281b\u28bf\u28c6\u001b[0m \n\u2818\u28ff\u28c4  \u2840 \u28bb\u28e7\u2840 \u28e0\u28ff\u2803\u28b8\u28ff \u2818\u28f7\u28ff   \u28b8\u2847  \u28a0\u28ff\u2837\u2836\u28bf\u2846 \u28ff\u2847 \u28ff\u2847 \u28bb\u28fe\u2847 \u28ff\u2847   \u28b8\u28ff\u2809\u28bb\u28e7\u2840 \u001b[38;2;0;201;255m\u28ff\u2847\u28b0\u285f\u281b\u28fb\u2847\u001b[0m \u001b[38;2;0;201;255m\u28ff\u2847\u001b[0m \u001b[38;2;0;201;255m\u28f8\u287f\u001b[0m \n \u2808\u2819\u281b\u281b\u2809  \u2809\u281b\u281b\u280b\u2801 \u2818\u281b  \u2808\u281b   \u2818\u2803  \u281a\u2803  \u2818\u281b \u281b\u2803 \u281b\u2803  \u2819\u2803 \u281b\u281b\u281b\u281b\u2803\u2818\u281b  \u2819\u2813 \u001b[38;2;0;201;255m\u281b\u2803\u2808\u281b\u281b\u2819\u2803\u001b[0m \u001b[38;2;0;201;255m\u281b\u281b\u281b\u281b\u2801\u001b[0m \n\n    version: 0.83.0\n     commit: fb20edd45\n       date: 2026-11-07T10:37:39Z\n     source: https://github.com/srl-labs/containerlab\n rel. notes: https://containerlab.dev/rn/0.83/",
+ "images": {
+  "quay.io/frrouting/frr:10.7.1": "sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2 [quay.io/frrouting/frr@sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2]",
+  "docker-sonic-vs:pinned": "sha256:24e89b8796be3d3c3bb98418b235081ee19408e43bca0414c4968a00d1f6adc3 [docker-sonic-vs@sha256:24e89b8796be3d3c3bb98418b235081ee19408e43bca0414c4968a00d1f6adc3]",
+  "dpg-host:local": "sha256:6e7f9bf9f1295f6a0c43f9622d01e9284f4e081a24841fed884085da1ab77ee0 [dpg-host@sha256:6e7f9bf9f1295f6a0c43f9622d01e9284f4e081a24841fed884085da1ab77ee0]"
+ },
+ "frr_in_sonic": "FRRouting 10.7.1 (leaf-sonic1) on Linux(7.0.0-56-generic).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\nconfigured with:\n    '--build=x86_64-linux-gnu' '--prefix=/usr' '--includedir=${prefix}/include' '--mandir=${prefix}/share/man' '--infodir=${prefix}/share/info' '--sysconfdir=/etc' '--localstatedir=/var' '--disable-option-checking' '--disable-silent-rules' '--libdir=${prefix}/lib/x86_64-linux-gnu' '--libexecdir=${prefix}/lib/x86_64-linux-gnu' '--disable-maintainer-mode' '--sbindir=/usr/lib/frr' '--with-vtysh-pager=/usr/bin/pager' '--libdir=/usr/lib/x86_64-linux-gnu/frr' '--with-moduledir=/usr/lib/x86_64-linux-gnu/frr/modules' '--disable-dependency-tracking' '--disable-rpki' '--disable-scripting' '--enable-pim6d' '--disable-grpc' '--disable-address-sanitizer' '--enable-gperf-tcmalloc' '--with-libpam' '--enable-doc' '--enable-doc-html' '--enable-snmp' '--enable-fpm' '--enable-sharpd' '--disable-protobuf' '--disable-zeromq' '--enable-ospfapi' '--enable-multipath=514' '--enable-pcre2posix' '--enable-user=frr' '--enable-group=frr' '--enable-vty-group=frrvty' '--enable-configfile-mask=0640' '--enable-logfile-mask=0640' 'build_alias=x86_64-linux-gnu' 'PYTHON=python3'",
+ "sonic_syncd_cmdline": "/usr/bin/syncd -u -s -B null -l -p /usr/share/sonic/hwsku/sai.profile -w 30000000",
+ "sai_wrapper_sha256": "610a1db9357c2e97fc88e8bbdabc09eb9bb373a1b0bf9558244524c66326972f  benchmarks/sai_wrapper/libsai_fault.so",
+ "git_commit": "c29436e1e3513690def39ce734038b7510c81611",
+ "git_dirty": ""
+}

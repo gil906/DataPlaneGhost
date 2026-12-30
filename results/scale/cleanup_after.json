@@ -1,0 +1,25 @@
+{
+ "taken_wall": 1798620274.307133,
+ "mismatches_before": {
+  "leaf-frr1": [],
+  "leaf-frr2": [],
+  "leaf-frr3": [],
+  "leaf-frr4": [],
+  "leaf-sonic1": [],
+  "leaf-sonic2": [],
+  "leaf-sonic3": [],
+  "leaf-sonic4": []
+ },
+ "deleted": [],
+ "mismatches_after": {
+  "leaf-frr1": [],
+  "leaf-frr2": [],
+  "leaf-frr3": [],
+  "leaf-frr4": [],
+  "leaf-sonic1": [],
+  "leaf-sonic2": [],
+  "leaf-sonic3": [],
+  "leaf-sonic4": []
+ },
+ "clean": true
+}

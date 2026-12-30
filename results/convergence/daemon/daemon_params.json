@@ -1,0 +1,16 @@
+{
+ "lab": "dpg5",
+ "leaf": [
+  "clab-dpg5-leaf-sonic3"
+ ],
+ "all": false,
+ "out": "results/convergence/daemon",
+ "window": 1.0,
+ "debounce": 0.5,
+ "t_empty": 3.0,
+ "resync": 2.0,
+ "coalesce": 0.02,
+ "min_control_interval": 0.1,
+ "variants": "full",
+ "trace": false
+}

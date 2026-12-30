@@ -1,196 +1,93 @@
-<div align="center">
+# DataPlaneGhost: control-/data-plane consistency checking in EVPN/VXLAN fabrics
 
-# DataPlaneGhost
+> **Notice:** results published in earlier versions of this repository were not
+> measured as described. They are withdrawn; please do not cite them. Everything
+> here was re-implemented and re-measured, and the limits of the evidence are
+> listed in [`RESULTS.md`](RESULTS.md).
 
-### Runtime Control-to-FIB Divergence Verification for Multi-Tenant EVPN/VXLAN Fabrics
+A per-leaf sidecar daemon compares each VTEP's forwarding state with what its
+BGP speaker says it should be, on a live EVPN/VXLAN Clos (containerlab).
+Claimable numbers, their sources and the limits of the evidence are in
+`RESULTS.md`; `python scripts/analyze.py` regenerates every summary from the raw
+files in `results/`.
 
-*When BGP says every session is green, but tenant packets are silently disappearing into the fabric.*
+## Layout
 
-![Venue](https://img.shields.io/badge/IEEE%20TNSM-Manuscript%20Artifact-00629B?style=flat-square)
-[![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square)](LICENSE)
-[![NOS](https://img.shields.io/badge/NOS-FRR%2010.7.1%20%2B%20SONiC--vs-blue?style=flat-square)](#reproducing-the-artifact)
-[![Lab](https://img.shields.io/badge/Containerlab-v0.83.0-orange?style=flat-square)](topologies/)
-[![eBPF](https://img.shields.io/badge/eBPF-CO--RE%20BTF-6f42c1?style=flat-square)](src/ebpf/)
+| Path | Contents |
+|---|---|
+| `src/daemon/` | the verifier: `python -m src.daemon` |
+| `benchmarks/v5/` | fault injection, 10 s poller baseline, churn, flap, convergence, scale, B3 harnesses |
+| `benchmarks/sai_wrapper/` | LD_PRELOAD SAI failure injector (inert unless configured) |
+| `topologies/` | containerlab topologies and configs (relative paths) |
+| `scripts/` | fabric control, analysis, environment capture, BMP, FDB and B3 checks |
+| `tests/` | unit tests (`pytest tests`; one test needs root) |
+| `results/` | raw per-trial data (JSONL/JSON) and generated summaries |
 
-[Why We Built This](#why-we-built-this) · [How It Works](#how-it-works) · [Experimental Results](#experimental-results) · [Repository Map](#repository-map) · [Quick Start](#reproducing-the-artifact) · [Citation](#citation)
+## Daemon
 
-</div>
+* **Expected state** comes only from the leaf's own `bgpd`: Loc-RIB read over its
+  vty socket (`show bgp l2vpn evpn route detail json`, `show bgp ipv4 unicast json`).
+  VRF/VNI facts come from `zebra` at start. BMP messages from the leaf only trigger
+  re-reads (see `scripts/bmp_reliability.py` for why BMP deltas are not used as state).
+* **Observed state**: RTNETLINK inside the leaf netns (FRR leaves) or `ASIC_DB`
+  (SONiC-vs leaves; `syncd` runs in synchronous mode).
+* **Keys**: tenant routes (EVPN type-5 and type-2 host routes, composed with router
+  MAC and FDB), underlay VTEP ECMP sets, type-2 MAC FDB, type-3 flood entries,
+  and (kernel only) router-MAC and ARP-suppression neighbours.
+* **Decision**: alert when the observed value is not among the values expected at any
+  time in the last W = 1.0 s for D = 0.5 s; liveness rule T = 3 s for entries that
+  stay missing while the control plane keeps flapping. Re-read at least every 2 s.
+  Alerts: `<out>/<leaf>.<variant>.alerts.jsonl` (with expected, observed, reason).
+* Variants: `full`, `no_history` (current expectation only), `no_liveness`.
 
-<p align="center">
-  <img src="docs/images/silent_blackhole_hero.jpg" alt="Silent data-plane blackhole under a healthy BGP control plane, detected out-of-band by DataPlaneGhost" width="96%">
-  <br>
-  <sub><em>The problem in one picture: BGP adjacencies stay Established and RIBs look healthy, while a silent FIB/SAI programming fault blackholes traffic. DataPlaneGhost reconciles control-plane intent against real forwarding state out-of-band.</em></sub>
-</p>
+## Known blind spots
 
----
+* FRR leaves (`kernel.py`): a route in a tenant VRF is examined only if it is a BGP
+  route, leaves through the L3VNI SVI, or is for a prefix BGP expects. A rogue
+  static or blackhole route for a prefix BGP does not know is **invisible**.
+* FDB: the VXLAN device's `self` entry is read without checking whether the bridge
+  would use it, so harmless leftover entries are reported as orphans.
+* SONiC leaves: neighbour entries and locally learned MACs are not verified.
+* It checks control plane to FIB only: a wrong Loc-RIB is taken as truth.
+* No per-layer localisation, no eBPF, no Merkle reconciliation.
+* Scalability: every change re-reads the full tables of that leaf.
 
-## Why We Built This
+## Reproduce
 
-If you have ever operated a multi-tenant EVPN/VXLAN leaf-spine fabric—especially for cloud or AI training clusters—you probably know the worst kind of outage: **the silent one**.
+Needs Linux, root, Docker, containerlab >= 0.83, Python >= 3.12, and the images
+`quay.io/frrouting/frr:10.7.1`, `docker-sonic-vs:pinned` (tag your SONiC-vs build;
+ours: 202611 build 1291244, ID in `results/environment.json`) and
+`dpg-host:local`. Run from this directory:
 
-Every eBGP/iBGP session is `Established`. `show bgp l2vpn evpn` looks completely normal. Static configuration verifiers report zero policy errors. Yet packets are dropping on the floor somewhere between `bgpd`, `zebra`, Linux Netlink queues, SONiC `orchagent`/`syncd`, and the programmed FIB or `ASIC_DB` forwarding graph. Prior control-plane-only monitors like GhostBuster document an empirical **37% data-plane blind spot** for exactly this class of failure.
+```sh
+docker build -t dpg-host:local docker/dpg-host
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+make -C benchmarks/sai_wrapper
+bash scripts/fabric.sh up                # 4 spines, 4 FRR + 4 SONiC-vs leaves, 8 hosts
+.venv/bin/python -m pytest tests -q
+.venv/bin/python scripts/record_env.py results/environment.json
 
-Meanwhile, the usual workarounds fall short in production:
-- **Periodic CLI/Redis polling (e.g., every 10 s)** is too slow (`p50 = 5.44 s`, `p99 = 9.76 s`) and burns switch CPU during route storms.
-- **Non-atomic multi-table reads on SONiC `ASIC_DB`** suffer from torn OID references during updates—triggering up to **99.7% false positives** under churn.
-- **Per-packet eBPF hot-path hooks** add forwarding overhead where operators can least afford it.
+# run the verifier by itself
+.venv/bin/python -m src.daemon --lab dpg5 --all --out runtime/live
 
-**DataPlaneGhost** closes that gap. It runs as a lightweight, zero-hot-path sidecar that continuously verifies equivalence between BGP EVPN/underlay Loc-RIB intent and programmed Linux FIB/VXLAN FDB or SONiC `ASIC_DB` forwarding state up to the SAI commit boundary—catching silent blackholes in tens of milliseconds without touching the packet fast path.
+# experiments (one at a time; sizes are the ones behind RESULTS.md)
+.venv/bin/python -m benchmarks.v5.run_faults      --out results/faults --trials 20 --seed 1 --daemon-arg=--trace
+.venv/bin/python -m benchmarks.v5.run_churn       --out results/churn --events 900 --seed 3
+.venv/bin/python scripts/check_churn_alerts.py results/churn results/churn/alert_checks.json
+.venv/bin/python scripts/stale_fdb.py cleanup results/churn/cleanup.json   # needed before further trials
+.venv/bin/python -m benchmarks.v5.run_convergence --out results/convergence --blocks 10 --events 20 --idle 30
+.venv/bin/python -m benchmarks.v5.run_flap        --out results/flap --trials 10 --periods 0.4,1.0,3.0
+.venv/bin/python scripts/bmp_reliability.py --cycles 10 --out results/bmp_reliability.json
+.venv/bin/python scripts/repro_stale_fdb.py --reps 5 --out results/stale_fdb_repro.json
+.venv/bin/python -m benchmarks.v5.run_b3          --out results/b3 --trials 20 --seed 2
+.venv/bin/python -m benchmarks.v5.run_scale       --out results/scale --sizes 0,500,2000 --faults 10 --idle 30
+# one-off B3 checks (the second shows what the first left behind; redeploy afterwards)
+.venv/bin/python scripts/check_b3_blast_radius.py results/b3/blast_radius_check.json
+.venv/bin/python scripts/check_b3_residue.py      results/b3/blast_radius_residue.json
 
----
-
-## Headline Results
-
-Evaluated across digest-pinned 20- and 24-container **FRR 10.7.1** and **SONiC-vs** Containerlab Clos fabrics (10 seeds per experiment):
-
-| Metric | DataPlaneGhost | Baseline / Comparison | Takeaway |
-| :--- | :---: | :---: | :--- |
-| **Data-Plane Fault Recall** | **100.0%** (`110/110`, 95% CI `96.6–100%`) | Control-plane-only misses 37% | Catches every injected silent divergence (`F1–F7`, `B1–B7`) |
-| **Detection Latency (`p50` / `p99`)** | **36.7 ms** / **112.0 ms** | `5.44 s` / `9.76 s` (10 s polling) | **~148× faster** median detection, well under 500 ms SLA |
-| **5-Layer Fault Localization** | **100.0%** (`150/150`) | Manual triage across daemons | Pinpoints exact layer: `bgpd`, `zebra`, `orchagent`, `syncd`, or `Kernel/FDB` |
-| **Torn-OID False Positives (`F6`)** | **0.0%** (`0/1,998`) | `99.7%` (non-atomic Redis reads) | Atomic 4-hop Lua resolver (`≤ 7 HGETALL`, `15.0 µs` median) |
-| **Benign Churn FPR (`F7`)** | **0.0%** (`0/1,200`) | `100.0%` (ablated key-local) | Zero alert storms under 100–1,000 rps underlay ECMP churn |
-| **Mid-Flap Drop Recall (`F7`)** | **100.0%** (`50/50`) | `0.0%` (naive suppression) | Still catches real drops during simultaneous 300 ms overlay flaps |
-| **Convergence Slowdown** | **≤ 1.98%** (`0.14–0.34%` steady CPU) | Unmodified switch baseline | `44.7 MB` peak RSS, zero hot-path kernel probes |
-
----
-
-## How It Works
-
-DataPlaneGhost watches the unmodified 5-layer switch pipeline from the side, combining three ideas that make runtime verification both fast and quiet under churn:
-
-<p align="center">
-  <img src="docs/images/verification_pipeline.jpg" alt="DataPlaneGhost 5-stage verification pipeline with zero hot-path overhead" width="96%">
-  <br>
-  <sub><em>End-to-end 5-stage observation flow: verification runs completely off the packet forwarding fast path.</em></sub>
-</p>
-
-### 1. Zero-Hot-Path Telemetry
-- **Control Plane (`L1`):** Streams post-decision EVPN Type-2/3/5 and underlay VTEP intent via **RFC 9069 BMP Loc-RIB** (`src/bmp_collector.py`).
-- **Linux Kernel (`L2/L5`):** Listens to non-blocking **RTNETLINK** multicast with automatic `ENOBUFS` `NLM_F_DUMP` recovery (`src/rtnl_collector.py`), paired with **CO-RE BTF `libbpf`** probes (`src/ebpf/`) attached *only* to control-path mutations (`fexit` on FIB/FDB updates) and error drops (`kfree_skb_reason`). Zero hooks on `vxlan_xmit` or `fib_table_lookup`.
-- **SONiC `ASIC_DB` (`L3/L4`):** Subscribes to 4 key prefixes (`ROUTE`, `FDB`, `NHG`, `TUNNEL`) without touching `COUNTERS_DB`, backed by a lightweight 5 s per-VRF Merkle reconciler (`< 20 KB/s` per switch).
-
-### 2. Atomic 4-Hop SONiC SAI Graph Homomorphism
-SONiC splits a single EVPN forwarding entry across 6 `ASIC_DB` tables linked by opaque Object IDs (OIDs). Reading them across multiple round trips tears under route updates. DataPlaneGhost executes a **single-key 4-hop atomic Redis Lua script** (`src/sonic_lua_resolver.lua`, `≤ 7 HGETALL` ops, `15.0 µs` quiescent median) that collapses the live OID chain into an OID-invariant canonical tuple:
-
-```mermaid
-flowchart LR
-    R["1. ROUTE_ENTRY<br/>(VRF + Prefix)"] -->|"NHG OID"| G["2. NEXT_HOP_GROUP<br/>(ECMP Group)"]
-    G -->|"Member OIDs"| M["3. NHG_MEMBER<br/>(Active Paths)"]
-    M -->|"NH OID"| N["4. NEXT_HOP<br/>(VNI + Router MAC)"]
-    N -->|"Tunnel OID"| T["5. TUNNEL_ENTRY<br/>(Remote VTEP IP)"]
-    N -.->|"Overlay MAC"| F["6. FDB_ENTRY<br/>(L2 Bridge Table)"]
-    T --> C["Canonical Tuple c(k)<br/>(vrf, vni, prefix, NH multiset, VTEP, RMAC)"]
-    F --> C
+.venv/bin/python scripts/analyze.py      # -> results/summary/
+bash scripts/fabric.sh down
 ```
 
-### 3. Reverse-Causal Bounded-Window Verification
-Underlay VTEP changes affect hundreds of dependent EVPN overlay routes at once. Naive per-key timers panic during underlay ECMP convergence. DataPlaneGhost tracks reverse dependencies (`RevDep(u)`) linking each underlay VTEP/neighbor update to its dependent EVPN Type-2/5 keys, and evaluates **Bounded-Window State-Inclusion Equivalence** over switch-local `CLOCK_MONOTONIC` timestamps with a 2 s anti-churn liveness guard (`src/verifier.py`).
-
-<p align="center">
-  <img src="docs/images/fig0_architecture.png" alt="Detailed DataPlaneGhost cross-layer architecture diagram" width="96%">
-  <br>
-  <sub><em>Detailed architecture from the IEEE TNSM paper: unmodified 5-layer switch pipeline (top), zero-hot-path telemetry sidecar (middle), and cross-layer differential verifier engine (bottom).</em></sub>
-</p>
-
----
-
-## Experimental Results
-
-All plots below are generated directly from the raw CSV/JSON artifacts in [`results/`](results/) via [`scripts/generate_figures.py`](scripts/generate_figures.py).
-
-### Sub-120 ms Detection & Zero Alert Storms Under Churn
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/images/fig1_detection_latency_cdf.png" alt="Detection Latency Empirical CDF" width="100%">
-      <br>
-      <sub><b>Figure 1 — Detection Latency CDF (n = 110):</b> DPG catches faults at <code>p50 = 36.7 ms</code> / <code>p99 = 112.0 ms</code> across FRR Linux and SONiC-vs vs. <code>5.44 s</code> / <code>9.76 s</code> for 10 s periodic polling.</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/images/fig2_churn_fpr_recall.png" alt="Churn FPR and Mid-Flap Recall" width="100%">
-      <br>
-      <sub><b>Figure 2 — High-Rate Churn & Live Stress Soak:</b> <code>0.0%</code> benign FPR up to 1,000 rps underlay churn while maintaining <code>100.0%</code> (50/50) mid-flap fault recall.</sub>
-    </td>
-  </tr>
-</table>
-
-### Negligible Convergence Overhead & Exact 5-Layer Attribution
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/images/fig3_overhead_convergence.png" alt="BGP-to-FIB Convergence Overhead" width="100%">
-      <br>
-      <sub><b>Figure 3 — CPU-Pinned Convergence Overhead:</b> <code>≤ 1.98%</code> slowdown at 5K–10K rps on 2-vCPU leaves, with <code>0.14–0.34%</code> steady CPU and <code>44.7 MB</code> peak RSS.</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/images/fig4_localization_confusion.png" alt="5-Layer Fault Localization Confusion Matrix" width="100%">
-      <br>
-      <sub><b>Figure 4 — 5-Layer Localization Matrix (n = 150):</b> <code>100%</code> exact attribution across <code>L1: bgpd</code>, <code>L2: zebra/fpm</code>, <code>L3: orchagent</code>, <code>L4: syncd/SAI</code>, and <code>L5: Kernel/FDB</code>.</sub>
-    </td>
-  </tr>
-</table>
-
----
-
-## Repository Map
-
-| Directory | What's Inside |
-| :--- | :--- |
-| [`src/`](src/) | Core collectors (`bmp_collector.py`, `rtnl_collector.py`, `sonic_asic_collector.py`), atomic 4-hop Lua resolver (`sonic_lua_resolver.lua`), CO-RE BTF `libbpf` probes (`src/ebpf/`), and Reverse-Causal Verifier (`verifier.py`). |
-| [`topologies/`](topologies/) | Digest-pinned Containerlab v0.83.0 Clos topologies (`het_clos.clab.yml`, `stress_clos.clab.yml`, `scale_clos.clab.yml`) and switch configs. |
-| [`benchmarks/`](benchmarks/) | Historical bug replay harnesses (`B1–B7`), authentic fault injectors (`F1–F7`), `LD_PRELOAD` SAI wrapper (`sai_wrapper/`), 4 comparison baselines, and 10-seed sweep runners. |
-| [`results/`](results/) | Complete raw JSON/CSV experiment outputs, `pinned_manifest.json`, frozen Python requirements, and `repro_audit.md`. |
-| [`scripts/`](scripts/) | Live Gate-1 fabric verification and deterministic vector figure generator (`generate_figures.py`). |
-| [`figures/`](figures/) | Publication-grade vector PDF figures (`fig0`–`fig4`) used directly in the IEEE manuscript. |
-| [`tests/`](tests/) | Fast unit test suite (`test_engine_unit.py`) for the verifier, canonicalization, and Lua/SAI logic. |
-
----
-
-## Reproducing the Artifact
-
-### 1. Run the Unit Test Suite (No Containerlab Required)
-Requires Python 3.12 or newer (results were produced with Python 3.14). One test inspects the compiled eBPF probes, so build them first (step 2) for a full pass.
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r results/requirements_frozen.txt
-pytest -v tests/test_engine_unit.py
-```
-
-### 2. Build the CO-RE BTF eBPF Probes
-Requires Linux kernel with BTF enabled (`/sys/kernel/btf/vmlinux`), `clang`, `libbpf-dev`, and `bpftool`:
-```bash
-make -C src/ebpf
-```
-
-### 3. Regenerate All Paper Figures from Raw Data
-```bash
-python3 scripts/generate_figures.py
-```
-
-> **Live Fabric Sweeps:** To replay the full 20- and 24-container FRR/SONiC-vs experiments, install Containerlab `v0.83.0` and Docker, then see `topologies/` and `benchmarks/` along with `results/pinned_manifest.json` for exact image digests.
-
----
-
-## Authors & Citation
-
-- **Gilbert De Leon** — Independent Researcher · ORCID: [0009-0000-6375-2961](https://orcid.org/0009-0000-6375-2961)
-- **Jagan Mohan Reddy Peddabavi** — Independent Researcher · ORCID: [0009-0001-3161-4334](https://orcid.org/0009-0001-3161-4334)
-
-If you use DataPlaneGhost or our EVPN/VXLAN fault benchmarks in your work, please cite:
-
-```bibtex
-@article{deleon2026dataplaneghost,
-  author  = {De Leon, Gilbert and Peddabavi, Jagan Mohan Reddy},
-  title   = {DataPlaneGhost: Runtime Control-to-FIB Divergence Verification for Multi-Tenant EVPN/VXLAN Data-Center Fabrics},
-  journal = {IEEE Transactions on Network and Service Management (TNSM)},
-  year    = {2026},
-  note    = {Manuscript under review. Artifact: https://github.com/gil906/DataPlaneGhost}
-}
-```
-
-## License
-
-Released under the [MIT License](LICENSE).
+The daemon must not already be running when a harness starts (port 11019).
+After an aborted run, redeploy the fabric.

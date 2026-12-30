@@ -1,0 +1,238 @@
+{
+ "leaf": "clab-dpg5-leaf-frr1",
+ "origin": "clab-dpg5-leaf-frr2",
+ "frr": [
+  "FRRouting 10.7.1_git (leaf-frr1) on Linux(7.0.0-56-generic)."
+ ],
+ "runs": [
+  {
+   "monitors": [
+    "loc-rib"
+   ],
+   "initial_dump_evpn_nlri": {
+    "loc_rib": 28
+   },
+   "initial_dump_ipv4_nlri": 69,
+   "cycles": 10,
+   "delivered": {
+    "advertise_kernel_ok": 10,
+    "advertise_loc_rib": 2,
+    "advertise_post_policy": 0,
+    "withdraw_kernel_ok": 10,
+    "withdraw_loc_rib": 1,
+    "withdraw_post_policy": 0
+   },
+   "capture_alive": true,
+   "capture_failure": null,
+   "bmp_messages": 123,
+   "parse_errors": 0,
+   "per_cycle": [
+    {
+     "cycle": 0,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": false,
+     "advertise_post_policy": false,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": false,
+     "withdraw_post_policy": false
+    },
+    {
+     "cycle": 1,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": false,
+     "advertise_post_policy": false,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": false,
+     "withdraw_post_policy": false
+    },
+    {
+     "cycle": 2,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": true,
+     "advertise_post_policy": false,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": false,
+     "withdraw_post_policy": false
+    },
+    {
+     "cycle": 3,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": false,
+     "advertise_post_policy": false,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": false,
+     "withdraw_post_policy": false
+    },
+    {
+     "cycle": 4,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": true,
+     "advertise_post_policy": false,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": false,
+     "withdraw_post_policy": false
+    },
+    {
+     "cycle": 5,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": false,
+     "advertise_post_policy": false,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": true,
+     "withdraw_post_policy": false
+    },
+    {
+     "cycle": 6,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": false,
+     "advertise_post_policy": false,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": false,
+     "withdraw_post_policy": false
+    },
+    {
+     "cycle": 7,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": false,
+     "advertise_post_policy": false,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": false,
+     "withdraw_post_policy": false
+    },
+    {
+     "cycle": 8,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": false,
+     "advertise_post_policy": false,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": false,
+     "withdraw_post_policy": false
+    },
+    {
+     "cycle": 9,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": false,
+     "advertise_post_policy": false,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": false,
+     "withdraw_post_policy": false
+    }
+   ]
+  },
+  {
+   "monitors": [
+    "loc-rib",
+    "post-policy"
+   ],
+   "initial_dump_evpn_nlri": {
+    "loc_rib": 16
+   },
+   "initial_dump_ipv4_nlri": 69,
+   "cycles": 10,
+   "delivered": {
+    "advertise_kernel_ok": 10,
+    "advertise_loc_rib": 9,
+    "advertise_post_policy": 10,
+    "withdraw_kernel_ok": 10,
+    "withdraw_loc_rib": 10,
+    "withdraw_post_policy": 10
+   },
+   "capture_alive": true,
+   "capture_failure": null,
+   "bmp_messages": 1002,
+   "parse_errors": 0,
+   "per_cycle": [
+    {
+     "cycle": 0,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": false,
+     "advertise_post_policy": true,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": true,
+     "withdraw_post_policy": true
+    },
+    {
+     "cycle": 1,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": true,
+     "advertise_post_policy": true,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": true,
+     "withdraw_post_policy": true
+    },
+    {
+     "cycle": 2,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": true,
+     "advertise_post_policy": true,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": true,
+     "withdraw_post_policy": true
+    },
+    {
+     "cycle": 3,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": true,
+     "advertise_post_policy": true,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": true,
+     "withdraw_post_policy": true
+    },
+    {
+     "cycle": 4,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": true,
+     "advertise_post_policy": true,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": true,
+     "withdraw_post_policy": true
+    },
+    {
+     "cycle": 5,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": true,
+     "advertise_post_policy": true,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": true,
+     "withdraw_post_policy": true
+    },
+    {
+     "cycle": 6,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": true,
+     "advertise_post_policy": true,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": true,
+     "withdraw_post_policy": true
+    },
+    {
+     "cycle": 7,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": true,
+     "advertise_post_policy": true,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": true,
+     "withdraw_post_policy": true
+    },
+    {
+     "cycle": 8,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": true,
+     "advertise_post_policy": true,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": true,
+     "withdraw_post_policy": true
+    },
+    {
+     "cycle": 9,
+     "advertise_kernel_ok": true,
+     "advertise_loc_rib": true,
+     "advertise_post_policy": true,
+     "withdraw_kernel_ok": true,
+     "withdraw_loc_rib": true,
+     "withdraw_post_policy": true
+    }
+   ]
+  }
+ ]
+}

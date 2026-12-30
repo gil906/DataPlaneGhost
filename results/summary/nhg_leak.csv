@@ -1,0 +1,5 @@
+leaf,crm_nexthop_group_used,asic_next_hop_groups,groups_referenced_by_no_route,their_member_counts
+leaf-sonic1,5,5,4,"{""3"": 4}"
+leaf-sonic2,10,11,10,"{""0"": 1, ""3"": 9}"
+leaf-sonic3,3,3,2,"{""3"": 2}"
+leaf-sonic4,7,8,7,"{""3"": 7}"

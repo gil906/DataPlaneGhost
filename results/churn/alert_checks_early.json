@@ -1,0 +1,180 @@
+[
+ {
+  "leaf": "leaf-frr4",
+  "key": [
+   "fdb",
+   1002,
+   "02:bb:00:00:01:01"
+  ],
+  "reason": "orphan",
+  "expected": [
+   null
+  ],
+  "observed": [
+   "vtep",
+   "10.255.0.12"
+  ],
+  "cleared_before_check": false,
+  "checked_wall": 1798614511.4799027,
+  "fdb_entries": [
+   "02:bb:00:00:01:01 dev vxlan1002 vlan 1 extern_learn master br102 ",
+   "02:bb:00:00:01:01 dev vxlan1002 dst 10.255.0.12 self extern_learn "
+  ],
+  "bridge_get": "Error: Fdb entry not found.",
+  "zebra_mac": [],
+  "bgp_type2_lines": 0
+ },
+ {
+  "leaf": "leaf-frr3",
+  "key": [
+   "fdb",
+   1004,
+   "02:bb:00:00:08:01"
+  ],
+  "reason": "orphan",
+  "expected": [
+   null
+  ],
+  "observed": [
+   "vtep",
+   "10.255.0.12"
+  ],
+  "cleared_before_check": false,
+  "checked_wall": 1798614511.6305478,
+  "fdb_entries": [
+   "02:bb:00:00:08:01 dev vxlan1004 vlan 1 extern_learn master br104 ",
+   "02:bb:00:00:08:01 dev vxlan1004 dst 10.255.0.12 self extern_learn "
+  ],
+  "bridge_get": "Error: Fdb entry not found.",
+  "zebra_mac": [],
+  "bgp_type2_lines": 0
+ },
+ {
+  "leaf": "leaf-frr2",
+  "key": [
+   "fdb",
+   1001,
+   "02:bb:00:00:0c:01"
+  ],
+  "reason": "orphan",
+  "expected": [
+   null
+  ],
+  "observed": [
+   "vtep",
+   "10.255.0.14"
+  ],
+  "cleared_before_check": false,
+  "checked_wall": 1798614511.7663312,
+  "fdb_entries": [
+   "02:bb:00:00:0c:01 dev vxlan1001 vlan 1 extern_learn master br101 ",
+   "02:bb:00:00:0c:01 dev vxlan1001 dst 10.255.0.14 self extern_learn "
+  ],
+  "bridge_get": "Error: Fdb entry not found.",
+  "zebra_mac": [],
+  "bgp_type2_lines": 0
+ },
+ {
+  "leaf": "leaf-frr3",
+  "key": [
+   "fdb",
+   1003,
+   "02:bb:00:00:05:01"
+  ],
+  "reason": "orphan",
+  "expected": [
+   null
+  ],
+  "observed": [
+   "vtep",
+   "10.255.0.11"
+  ],
+  "cleared_before_check": false,
+  "checked_wall": 1798614511.9074395,
+  "fdb_entries": [
+   "02:bb:00:00:05:01 dev vxlan1003 vlan 1 extern_learn master br103 ",
+   "02:bb:00:00:05:01 dev vxlan1003 dst 10.255.0.11 self extern_learn "
+  ],
+  "bridge_get": "Error: Fdb entry not found.",
+  "zebra_mac": [],
+  "bgp_type2_lines": 0
+ },
+ {
+  "leaf": "leaf-frr4",
+  "key": [
+   "fdb",
+   1003,
+   "02:bb:00:00:07:01"
+  ],
+  "reason": "orphan",
+  "expected": [
+   null
+  ],
+  "observed": [
+   "vtep",
+   "10.255.0.12"
+  ],
+  "cleared_before_check": false,
+  "checked_wall": 1798614512.040219,
+  "fdb_entries": [
+   "02:bb:00:00:07:01 dev vxlan1003 vlan 1 extern_learn master br103 ",
+   "02:bb:00:00:07:01 dev vxlan1003 dst 10.255.0.12 self extern_learn "
+  ],
+  "bridge_get": "Error: Fdb entry not found.",
+  "zebra_mac": [],
+  "bgp_type2_lines": 0
+ },
+ {
+  "leaf": "leaf-frr3",
+  "key": [
+   "fdb",
+   1002,
+   "02:bb:00:00:0e:01"
+  ],
+  "reason": "orphan",
+  "expected": [
+   null
+  ],
+  "observed": [
+   "vtep",
+   "10.255.0.14"
+  ],
+  "cleared_before_check": false,
+  "checked_wall": 1798614512.1666622,
+  "fdb_entries": [
+   "02:bb:00:00:0e:01 dev vxlan1002 vlan 1 extern_learn master br102 ",
+   "02:bb:00:00:0e:01 dev vxlan1002 dst 10.255.0.14 self extern_learn ",
+   "02:bb:00:00:0e:01 dev eth5.102 master br102 "
+  ],
+  "bridge_get": "02:bb:00:00:0e:01 dev eth5.102 master br102",
+  "zebra_mac": [
+   "02:bb:00:00:0e:01 local        eth5.102                                      1/0"
+  ],
+  "bgp_type2_lines": 1
+ },
+ {
+  "leaf": "leaf-frr4",
+  "key": [
+   "fdb",
+   1003,
+   "02:bb:00:00:0f:01"
+  ],
+  "reason": "orphan",
+  "expected": [
+   null
+  ],
+  "observed": [
+   "vtep",
+   "10.255.0.12"
+  ],
+  "cleared_before_check": false,
+  "checked_wall": 1798614512.3008397,
+  "fdb_entries": [
+   "02:bb:00:00:0f:01 dev vxlan1003 vlan 1 extern_learn master br103 ",
+   "02:bb:00:00:0f:01 dev vxlan1003 dst 10.255.0.12 self extern_learn "
+  ],
+  "bridge_get": "Error: Fdb entry not found.",
+  "zebra_mac": [],
+  "bgp_type2_lines": 0
+ }
+]

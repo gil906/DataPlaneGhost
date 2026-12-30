@@ -1,0 +1,10 @@
+run,detector,where,alert_onsets
+b3,full,"positive window, injected key (detection)",20
+b3,full,"positive window, other key",1040
+b3,no_history,"positive window, injected key (detection)",20
+b3,no_history,"positive window, other key",1040
+b3,no_liveness,"positive window, injected key (detection)",20
+b3,no_liveness,"positive window, other key",1040
+b3,poller,"outside trial windows (prepare, jitter, heal)",211
+b3,poller,"positive window, injected key (detection)",20
+b3,poller,"positive window, other key",832
