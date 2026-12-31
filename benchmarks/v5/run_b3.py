@@ -25,7 +25,7 @@ class B3FpmNexthopGroups(SonicBase):
     name, category = "b3_fpm_use_nhg", "upstream_bug"
     description = ("runtime `fpm use-next-hop-groups` (pre-fix config line) then a peer advertises a prefix; "
                    "negative: `no fpm use-next-hop-groups` then the same advertisement")
-    obs_s = 12.0
+    obs_s = 22.0  # long enough for two reads of the 10 s poller
 
     def prepare(self):
         return self.prepare_prefix()

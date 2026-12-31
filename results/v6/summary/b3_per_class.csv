@@ -1,0 +1,13 @@
+class,detector,detected,positives,median_s,max_s,false_alerts,negatives
+b3_fpm_use_nhg,daemon:full,20,20,2.14815,2.418,0,20
+b3_fpm_use_nhg,daemon:no_history,20,20,1.15175,1.4214,0,20
+b3_fpm_use_nhg,daemon:no_liveness,20,20,2.14815,2.418,0,20
+b3_fpm_use_nhg,daemon:fast,20,20,0.76435,1.0049,0,20
+b3_fpm_use_nhg,daemon:fullread,20,20,2.1122,2.3262,0,20
+b3_fpm_use_nhg,poll:1,20,20,0.96205,1.4695,8,20
+b3_fpm_use_nhg,poll2:1,20,20,1.9564,2.4521,0,20
+b3_fpm_use_nhg,poll:2,20,20,1.28045,2.2711,5,20
+b3_fpm_use_nhg,poll2:2,20,20,3.24305,4.2724,0,20
+b3_fpm_use_nhg,poll:10,20,20,6.1587,9.9642,0,20
+b3_fpm_use_nhg,poll2:10,20,20,16.15505,19.9499,0,20
+b3_fpm_use_nhg,route_check,0,20,,,0,20

@@ -1,0 +1,65 @@
+{
+ "kernel": "7.0.0-56-generic",
+ "actions": {
+  "nexthop object deleted": {
+   "command": "ip nexthop del id 7",
+   "removed": [
+    "('route', 254, '198.51.100.0', 24, 0, 0)"
+   ],
+   "announced": [],
+   "silent": [
+    "('route', 254, '198.51.100.0', 24, 0, 0)"
+   ]
+  },
+  "link set down": {
+   "command": "ip link set d0 down",
+   "removed": [
+    "('fdb', 2, '01:00:5e:00:00:01', None, None, None)",
+    "('fdb', 2, '33:33:00:00:00:01', None, None, None)",
+    "('route', 254, '192.0.2.0', 24, 0, 0)",
+    "('route', 254, '198.51.100.0', 24, 0, 0)",
+    "('route', 254, '203.0.113.0', 24, 0, 0)"
+   ],
+   "announced": [],
+   "silent": [
+    "('fdb', 2, '01:00:5e:00:00:01', None, None, None)",
+    "('fdb', 2, '33:33:00:00:00:01', None, None, None)",
+    "('route', 254, '192.0.2.0', 24, 0, 0)",
+    "('route', 254, '198.51.100.0', 24, 0, 0)",
+    "('route', 254, '203.0.113.0', 24, 0, 0)"
+   ]
+  },
+  "bridge FDB entry moved to another port": {
+   "command": "bridge fdb replace 02:00:00:00:00:01 dev p2 master static",
+   "removed": [
+    "('fdb', 4, '02:00:00:00:00:01', None, 3, 1)",
+    "('fdb', 4, '02:00:00:00:00:01', None, 3, None)"
+   ],
+   "announced": [],
+   "silent": [
+    "('fdb', 4, '02:00:00:00:00:01', None, 3, 1)",
+    "('fdb', 4, '02:00:00:00:00:01', None, 3, None)"
+   ]
+  },
+  "VXLAN FDB destination replaced": {
+   "command": "bridge fdb replace 02:00:00:00:00:02 dev vx dst 192.0.2.10 self static",
+   "removed": [
+    "('fdb', 6, '02:00:00:00:00:02', '192.0.2.9', None, None)"
+   ],
+   "announced": [],
+   "silent": [
+    "('fdb', 6, '02:00:00:00:00:02', '192.0.2.9', None, None)"
+   ]
+  },
+  "route deleted": {
+   "command": "ip route del 198.51.100.0/24",
+   "removed": [
+    "('route', 254, '198.51.100.0', 24, 0, 0)"
+   ],
+   "announced": [
+    "('route', 254, '198.51.100.0', 24, 0, 0)"
+   ],
+   "silent": []
+  }
+ }
+}

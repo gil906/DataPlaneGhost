@@ -1,5 +1,0 @@
-phase,daemon,intervals,seconds,bgpd_cpu_pct_1core_8leaves,daemon_cpu_pct_1core_8sidecars,daemon_rss_mib_sum_mean,daemon_rss_mib_sum_max
-churn,off,10,462.6,1.7,,,
-churn,on,10,461.6,44.1,132.5,569.4,573.4
-idle,off,5,150.0,0.5,,,
-idle,on,5,150.0,9.8,28.7,546.0,550.7

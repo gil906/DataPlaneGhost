@@ -1,3 +1,0 @@
-scenario,reps,leftover_vxlan_entry_after_removal,mac_learned_as_remote_first,vxlan_delete_event_seen,vxlan_self_entry_still_present_while_local
-move_local,5,5,5,0,5
-remote_only,5,0,5,5,

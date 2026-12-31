@@ -1,0 +1,7 @@
+period_s,positive,n,excluded,ref_installs_median,daemon:full,daemon:no_history,daemon:no_liveness,daemon:fast,daemon:fullread,poll:1,poll2:1,poll:2,poll2:2,poll:10,poll2:10,route_check
+0.4,False,30,0,25.0,0,26,0,30,1,30,30,30,30,28,7,0
+0.4,True,30,0,25.0,28,28,21,28,30,29,25,28,26,13,4,18
+1.0,False,30,0,10.0,0,0,0,0,0,30,30,30,7,28,1,0
+1.0,True,30,0,10.0,30,30,0,30,30,30,30,30,26,16,1,14
+3.0,False,30,0,3.0,0,0,0,0,0,29,0,17,0,4,0,0
+3.0,True,30,0,3.0,13,30,0,30,14,30,17,30,13,13,0,11

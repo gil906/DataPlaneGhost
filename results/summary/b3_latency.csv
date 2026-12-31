@@ -1,5 +1,0 @@
-class,detector,n,min_s,median_s,p95_s,max_s,inject_cmd_median_s
-b3_fpm_use_nhg,full,20,1.986,2.036,2.154,2.216,0.128
-b3_fpm_use_nhg,no_history,20,0.950,1.002,1.079,1.092,0.128
-b3_fpm_use_nhg,no_liveness,20,1.986,2.036,2.154,2.216,0.128
-b3_fpm_use_nhg,poller,20,0.897,5.571,8.547,9.063,0.128

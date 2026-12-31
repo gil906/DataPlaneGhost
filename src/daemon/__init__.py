@@ -1,1 +1,1 @@
-"""DataPlaneGhost integrated verifier daemon."""
+"""DataPlaneGhost integrated verifier daemon (lab_v5)."""

@@ -12,12 +12,14 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import sys
 import time
 from pathlib import Path
 
 from .faults_sonic import sai_clear
-from .lab import FRR, SONIC, advertise, dexec, host, leaf, nsip, vtysh, withdraw
-from .run_faults import Monitors
+from .lab import FRR, ROOT, SONIC, advertise, dexec, host, leaf, nsip, sh, vtysh, withdraw
+from .poller import Target
+from .run_faults import PERIODS, Monitors
 
 WEIGHTS = {"advertise": 25, "withdraw": 20, "move": 10, "mac_add": 14, "mac_del": 10, "mac_move": 8,
            "session_flap": 13}
@@ -142,7 +144,7 @@ def main() -> None:
     for n in SONIC:
         sai_clear(leaf(n))
     rng = random.Random(args.seed)
-    mon = Monitors(args.out, 10.0, ["--trace"])
+    mon = Monitors(args.out, PERIODS, ["--trace"])
     churn = Churn(rng)
     out = (args.out / "events.jsonl").open("a", buffering=1)
     meta = {"events": args.events, "mean_gap_s": args.mean_gap, "seed": args.seed, "weights": WEIGHTS}
@@ -168,9 +170,13 @@ def main() -> None:
         meta["t_end_check"] = time.monotonic()
         meta["final_check"] = mon.dirty()[:20]
         time.sleep(12)
+        # Ground truth shared by all detectors: what is still mismatched after churn stopped.
+        meta["end_snapshot"] = {t.name: t.poll() for t in (Target(n) for n in FRR + SONIC)}
     finally:
         churn.restore_sessions(force=True)
         mon.stop()
+        sh([sys.executable, str(ROOT / "scripts/check_churn_alerts.py"), str(args.out),
+            str(args.out / "alert_checks.json")], check=False, timeout=3600)
         churn.cleanup()
         (args.out / "run_meta.json").write_text(json.dumps(meta, indent=1))
 

@@ -1,3 +1,0 @@
-monitors,initial_dump_evpn_nlri,initial_dump_ipv4_nlri,cycles,capture_alive_at_end,parse_errors,advertise_kernel_ok,advertise_loc_rib,advertise_post_policy,withdraw_kernel_ok,withdraw_loc_rib,withdraw_post_policy
-loc-rib,"{""loc_rib"": 28}",69,10,True,0,10/10,2/10,0/10,10/10,1/10,0/10
-loc-rib+post-policy,"{""loc_rib"": 16}",69,10,True,0,10/10,9/10,10/10,10/10,10/10,10/10

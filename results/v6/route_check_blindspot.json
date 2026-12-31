@@ -1,0 +1,170 @@
+[
+ {
+  "leaf": "leaf-sonic1",
+  "prefix": "10.201.180.0/24",
+  "in_ROUTE_TABLE": false,
+  "in__ROUTE_TABLE": true,
+  "in_ASIC_DB": false,
+  "route_check": {
+   "start": 317822.439357555,
+   "done": 317822.782931531,
+   "rc": 0,
+   "prefixes": []
+  },
+  "installed_after_resume": true
+ },
+ {
+  "leaf": "leaf-sonic2",
+  "prefix": "10.201.181.0/24",
+  "in_ROUTE_TABLE": false,
+  "in__ROUTE_TABLE": true,
+  "in_ASIC_DB": false,
+  "route_check": {
+   "start": 317827.353536562,
+   "done": 317827.721294675,
+   "rc": 0,
+   "prefixes": []
+  },
+  "installed_after_resume": true
+ },
+ {
+  "leaf": "leaf-sonic3",
+  "prefix": "10.201.182.0/24",
+  "in_ROUTE_TABLE": false,
+  "in__ROUTE_TABLE": true,
+  "in_ASIC_DB": false,
+  "route_check": {
+   "start": 317832.444557762,
+   "done": 317832.825638887,
+   "rc": 0,
+   "prefixes": []
+  },
+  "installed_after_resume": true
+ },
+ {
+  "leaf": "leaf-sonic4",
+  "prefix": "10.201.183.0/24",
+  "in_ROUTE_TABLE": false,
+  "in__ROUTE_TABLE": true,
+  "in_ASIC_DB": false,
+  "route_check": {
+   "start": 317837.563813873,
+   "done": 317838.005315417,
+   "rc": 0,
+   "prefixes": []
+  },
+  "installed_after_resume": true
+ },
+ {
+  "leaf": "leaf-sonic1",
+  "prefix": "10.201.184.0/24",
+  "in_ROUTE_TABLE": false,
+  "in__ROUTE_TABLE": true,
+  "in_ASIC_DB": false,
+  "route_check": {
+   "start": 317842.724959887,
+   "done": 317843.263200348,
+   "rc": 0,
+   "prefixes": []
+  },
+  "installed_after_resume": true
+ },
+ {
+  "leaf": "leaf-sonic2",
+  "prefix": "10.201.185.0/24",
+  "in_ROUTE_TABLE": false,
+  "in__ROUTE_TABLE": true,
+  "in_ASIC_DB": false,
+  "route_check": {
+   "start": 317847.906105494,
+   "done": 317848.181695113,
+   "rc": 0,
+   "prefixes": []
+  },
+  "installed_after_resume": true
+ },
+ {
+  "leaf": "leaf-sonic3",
+  "prefix": "10.201.186.0/24",
+  "in_ROUTE_TABLE": false,
+  "in__ROUTE_TABLE": true,
+  "in_ASIC_DB": false,
+  "route_check": {
+   "start": 317852.655543885,
+   "done": 317853.010904207,
+   "rc": 0,
+   "prefixes": []
+  },
+  "installed_after_resume": true
+ },
+ {
+  "leaf": "leaf-sonic4",
+  "prefix": "10.201.187.0/24",
+  "in_ROUTE_TABLE": false,
+  "in__ROUTE_TABLE": true,
+  "in_ASIC_DB": false,
+  "route_check": {
+   "start": 317857.584934359,
+   "done": 317857.993224734,
+   "rc": 0,
+   "prefixes": []
+  },
+  "installed_after_resume": true
+ },
+ {
+  "leaf": "leaf-sonic1",
+  "prefix": "10.201.188.0/24",
+  "in_ROUTE_TABLE": false,
+  "in__ROUTE_TABLE": true,
+  "in_ASIC_DB": false,
+  "route_check": {
+   "start": 317862.620875434,
+   "done": 317862.976584388,
+   "rc": 0,
+   "prefixes": []
+  },
+  "installed_after_resume": true
+ },
+ {
+  "leaf": "leaf-sonic2",
+  "prefix": "10.201.189.0/24",
+  "in_ROUTE_TABLE": false,
+  "in__ROUTE_TABLE": true,
+  "in_ASIC_DB": false,
+  "route_check": {
+   "start": 317867.610161802,
+   "done": 317867.948195323,
+   "rc": 0,
+   "prefixes": []
+  },
+  "installed_after_resume": true
+ },
+ {
+  "leaf": "leaf-sonic3",
+  "prefix": "10.201.190.0/24",
+  "in_ROUTE_TABLE": false,
+  "in__ROUTE_TABLE": true,
+  "in_ASIC_DB": false,
+  "route_check": {
+   "start": 317872.541650633,
+   "done": 317873.023081321,
+   "rc": 0,
+   "prefixes": []
+  },
+  "installed_after_resume": true
+ },
+ {
+  "leaf": "leaf-sonic4",
+  "prefix": "10.201.191.0/24",
+  "in_ROUTE_TABLE": false,
+  "in__ROUTE_TABLE": true,
+  "in_ASIC_DB": false,
+  "route_check": {
+   "start": 317877.690449506,
+   "done": 317878.117224453,
+   "rc": 0,
+   "prefixes": []
+  },
+  "installed_after_resume": true
+ }
+]

@@ -1,7 +1,0 @@
-period_s,condition,n,excluded_or_unconfirmed,ref_installs_median,full,no_history,no_liveness,poller
-0.4,healthy (trials with any alert),10,0,25.0,0/10,10/10,0/10,10/10
-0.4,SAI route failure (detections),10,0,25.0,10/10,10/10,0/10,8/10
-1.0,healthy (trials with any alert),10,0,10.0,0/10,0/10,0/10,4/10
-1.0,SAI route failure (detections),10,0,10.0,10/10,10/10,0/10,7/10
-3.0,healthy (trials with any alert),10,0,3.0,0/10,0/10,0/10,0/10
-3.0,SAI route failure (detections),10,0,3.0,8/10,10/10,0/10,4/10

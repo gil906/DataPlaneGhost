@@ -1,0 +1,13 @@
+detector,episodes,keys,by_kind
+daemon:full,401,382,"{""fdb"": 350, ""neigh"": 8, ""route"": 30, ""underlay"": 13}"
+daemon:no_history,401,382,"{""fdb"": 350, ""neigh"": 8, ""route"": 30, ""underlay"": 13}"
+daemon:no_liveness,401,382,"{""fdb"": 350, ""neigh"": 8, ""route"": 30, ""underlay"": 13}"
+daemon:fast,2490,1986,"{""fdb"": 1573, ""neigh"": 89, ""route"": 698, ""underlay"": 130}"
+daemon:fullread,336,324,"{""fdb"": 315, ""route"": 10, ""underlay"": 11}"
+poll:1,8218,4512,"{""fdb"": 2405, ""neigh"": 275, ""route"": 3792, ""underlay"": 1746}"
+poll2:1,317,306,"{""fdb"": 310, ""route"": 5, ""underlay"": 2}"
+poll:2,4255,2792,"{""fdb"": 1391, ""neigh"": 143, ""route"": 1853, ""underlay"": 868}"
+poll2:2,319,308,"{""fdb"": 310, ""route"": 5, ""underlay"": 4}"
+poll:10,1122,945,"{""fdb"": 522, ""neigh"": 24, ""route"": 417, ""underlay"": 159}"
+poll2:10,300,291,"{""fdb"": 298, ""underlay"": 2}"
+route_check,0,,runs 3301

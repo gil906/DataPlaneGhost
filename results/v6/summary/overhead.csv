@@ -1,0 +1,13 @@
+phase,condition,blocks,bgpd_cpu_pct,detector_cpu_pct,load1,redis_cpu_pct,rss_mib
+churn,full,12,59.4,170.8,3.9,8.1,597.1
+churn,incremental,12,31.5,17.8,2.0,2.2,516.0
+churn,off,12,1.7,,1.6,2.2,
+churn,poll1,12,20.7,49.9,2.0,3.7,585.8
+churn,poll10,12,3.9,5.5,1.7,2.4,535.6
+churn,poll2,12,11.2,24.2,2.0,2.9,580.8
+idle,full,5,9.5,27.4,2.4,1.9,584.5
+idle,incremental,5,0.9,3.1,1.3,1.4,515.5
+idle,off,5,0.6,,1.7,1.3,
+idle,poll1,5,18.7,48.2,1.7,2.8,586.2
+idle,poll10,5,2.1,4.8,2.2,1.3,536.9
+idle,poll2,5,9.6,23.7,1.8,2.2,580.2

@@ -1,1 +1,0 @@
-{"seed": 11, "blocks_per_condition": 10, "events_per_block": 20, "block_order_daemon_on": [true, false, false, true, false, false, false, false, true, false, true, false, true, true, true, true, true, false, false, true], "idle_s": 30.0, "idle_blocks_per_condition": 5, "started_wall": 1798615617.01498}

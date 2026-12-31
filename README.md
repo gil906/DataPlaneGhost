@@ -1,94 +1,84 @@
-# DataPlaneGhost: control-/data-plane consistency checking in EVPN/VXLAN fabrics
+# DataPlaneGhost: event-driven versus periodic control-/data-plane consistency checking
+
+Code, fault-injection harnesses, analysis scripts and raw data for the paper
+*DataPlaneGhost: Event-Driven Versus Periodic Control-/Data-Plane Consistency
+Checking in EVPN/VXLAN Fabrics* (G. De Leon, J. M. R. Peddabavi).
 
 > **Notice:** results published in earlier versions of this repository were not
 > measured as described. They are withdrawn; please do not cite them. Everything
 > here was re-implemented and re-measured, and the limits of the evidence are
-> listed in [`RESULTS.md`](RESULTS.md).
+> stated in the paper.
 
-A per-leaf sidecar daemon compares each VTEP's forwarding state with what its
-BGP speaker says it should be, on a live EVPN/VXLAN Clos (containerlab).
-Claimable numbers, their sources and the limits of the evidence are in
-`RESULTS.md`; `python scripts/analyze.py` regenerates every summary from the raw
-files in `results/`.
+A per-leaf daemon compares each VTEP's forwarding state (Linux kernel tables or
+SONiC `ASIC_DB`) with what its own BGP speaker (`bgpd` Loc-RIB) says it should
+be. The experiments measure it against snapshot polling at 1, 2 and 10 s and
+SONiC's `route_check.py`, on a Containerlab EVPN/VXLAN Clos.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `src/daemon/` | the verifier: `python -m src.daemon` |
-| `benchmarks/v5/` | fault injection, 10 s poller baseline, churn, flap, convergence, scale, B3 harnesses |
-| `benchmarks/sai_wrapper/` | LD_PRELOAD SAI failure injector (inert unless configured) |
-| `topologies/` | containerlab topologies and configs (relative paths) |
-| `scripts/` | fabric control, analysis, environment capture, BMP, FDB and B3 checks |
-| `tests/` | unit tests (`pytest tests`; one test needs root) |
-| `results/` | raw per-trial data (JSONL/JSON) and generated summaries |
+| `src/daemon/` | the checker: `python -m src.daemon` |
+| `benchmarks/v5/` | harnesses: faults, B3 replay, short-lived faults, churn, flap, convergence, scale; pollers |
+| `benchmarks/sai_wrapper/` | `LD_PRELOAD` SAI failure injector (inert unless armed) |
+| `topologies/` | Containerlab topology and node configs |
+| `scripts/` | campaign runner, analysis, number and figure generators, studies |
+| `tests/` | unit tests (`pytest tests`; the netns tests need root) |
+| `results/v6/` | raw data of the paper's campaign (one `.tar.xz` per experiment), with generated summaries in `results/v6/summary/` |
+| `results/v6/churn_prefix.tar.xz` | first churn run, made before the confirm-read fix (kept for comparison) |
+| `results/v6/first_observation.tar.xz` | snapshot of the first observed SONiC route loss |
+| `results/netlink_probe.json`, `results/stale_fdb_*` | side studies used by the paper |
 
-## Daemon
+The result macros used in the paper are generated from these raw files by
+`scripts/macros_v6.py`. Unpack the archives before running the analysis:
 
-* **Expected state** comes only from the leaf's own `bgpd`: Loc-RIB read over its
-  vty socket (`show bgp l2vpn evpn route detail json`, `show bgp ipv4 unicast json`).
-  VRF/VNI facts come from `zebra` at start. BMP messages from the leaf only trigger
-  re-reads (see `scripts/bmp_reliability.py` for why BMP deltas are not used as state).
-* **Observed state**: RTNETLINK inside the leaf netns (FRR leaves) or `ASIC_DB`
-  (SONiC-vs leaves; `syncd` runs in synchronous mode).
-* **Keys**: tenant routes (EVPN type-5 and type-2 host routes, composed with router
-  MAC and FDB), underlay VTEP ECMP sets, type-2 MAC FDB, type-3 flood entries,
-  and (kernel only) router-MAC and ARP-suppression neighbours.
-* **Decision**: alert when the observed value is not among the values expected at any
-  time in the last W = 1.0 s for D = 0.5 s; liveness rule T = 3 s for entries that
-  stay missing while the control plane keeps flapping. Re-read at least every 2 s.
-  Alerts: `<out>/<leaf>.<variant>.alerts.jsonl` (with expected, observed, reason).
-* Variants: `full`, `no_history` (current expectation only), `no_liveness`.
+```sh
+for f in results/v6/*.tar.xz; do tar -xJf "$f" -C results/v6; done
+```
 
-## Known blind spots
+## Checker
 
-* FRR leaves (`kernel.py`): a route in a tenant VRF is examined only if it is a BGP
-  route, leaves through the L3VNI SVI, or is for a prefix BGP expects. A rogue
-  static or blackhole route for a prefix BGP does not know is **invisible**.
-* FDB: the VXLAN device's `self` entry is read without checking the bridge entry.
-  Leftover entries of this kind are reported as orphans; they can drop unicast to a
-  silent host (`RESULTS.md`, section 6).
-* SONiC leaves: neighbour entries and locally learned MACs are not verified.
-* It checks control plane to FIB only: a wrong Loc-RIB is taken as truth.
-* No per-layer localisation, no eBPF, no Merkle reconciliation.
-* Scalability: every change re-reads the full tables of that leaf.
+* **Expected state** comes only from the leaf's `bgpd` (vty reads of the EVPN
+  and IPv4 Loc-RIB; VRF/VNI facts from `zebra` at start). BMP messages only
+  trigger re-reads.
+* **Observed state**: RTNETLINK inside the leaf netns (FRR) or `ASIC_DB`
+  (SONiC-vs, `syncd` synchronous), cached and updated from notifications, with a
+  full re-dump every 30 s and after events that remove entries silently.
+* **Decision**: alert when the observed value is not among the values expected
+  in the last W = 1 s for D = 0.5 s; liveness bound T = 3 s for entries that stay
+  missing while the route flaps.
+* `--mode full` is the earlier design that re-reads everything.
 
 ## Reproduce
 
-Needs Linux, root, Docker, containerlab >= 0.83, Python >= 3.12, and the images
-`quay.io/frrouting/frr:10.7.1`, `docker-sonic-vs:pinned` (tag your SONiC-vs build;
-ours: 202611 build 1291244, ID in `results/environment.json`) and
-`dpg-host:local`. Run from this directory:
+Linux, root, Docker, Containerlab 0.83, Python 3.12+, and the images
+`quay.io/frrouting/frr:10.7.1`, `docker-sonic-vs:pinned` (ours: SONiC 202611
+build 1291244) and `dpg-host:local`.
 
 ```sh
 docker build -t dpg-host:local docker/dpg-host
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 make -C benchmarks/sai_wrapper
-bash scripts/fabric.sh up                # 4 spines, 4 FRR + 4 SONiC-vs leaves, 8 hosts
+bash scripts/fabric.sh up                 # 4 spines, 4 FRR + 4 SONiC-vs leaves, 8 hosts
 .venv/bin/python -m pytest tests -q
-.venv/bin/python scripts/record_env.py results/environment.json
 
-# run the verifier by itself
-.venv/bin/python -m src.daemon --lab dpg5 --all --out runtime/live
+# the paper's campaign (about a day on an i7-7700T); redeploys before each step
+nohup bash scripts/run_campaign.sh faults b3 transient churn flap bmp convergence scale \
+      > runtime/campaign.log 2>&1 &
+.venv/bin/python scripts/boot_study.py --help     # cold-boot route loss
+.venv/bin/python scripts/netlink_probe.py --help  # which removals Netlink announces
 
-# experiments (one at a time; sizes are the ones behind RESULTS.md)
-.venv/bin/python -m benchmarks.v5.run_faults      --out results/faults --trials 20 --seed 1 --daemon-arg=--trace
-.venv/bin/python -m benchmarks.v5.run_churn       --out results/churn --events 900 --seed 3
-.venv/bin/python scripts/check_churn_alerts.py results/churn results/churn/alert_checks.json
-.venv/bin/python scripts/stale_fdb.py cleanup results/churn/cleanup.json   # needed before further trials
-.venv/bin/python -m benchmarks.v5.run_convergence --out results/convergence --blocks 10 --events 20 --idle 30
-.venv/bin/python -m benchmarks.v5.run_flap        --out results/flap --trials 10 --periods 0.4,1.0,3.0
-.venv/bin/python scripts/bmp_reliability.py --cycles 10 --out results/bmp_reliability.json
-.venv/bin/python scripts/repro_stale_fdb.py --reps 5 --out results/stale_fdb_repro.json
-.venv/bin/python -m benchmarks.v5.run_b3          --out results/b3 --trials 20 --seed 2
-.venv/bin/python -m benchmarks.v5.run_scale       --out results/scale --sizes 0,500,2000 --faults 10 --idle 30
-# one-off B3 checks (the second shows what the first left behind; redeploy afterwards)
-.venv/bin/python scripts/check_b3_blast_radius.py results/b3/blast_radius_check.json
-.venv/bin/python scripts/check_b3_residue.py      results/b3/blast_radius_residue.json
-
-.venv/bin/python scripts/analyze.py      # -> results/summary/
-bash scripts/fabric.sh down
+# analysis
+.venv/bin/python scripts/analyze_v6.py --results results/v6
+.venv/bin/python scripts/analyze_transient.py --run results/v6/transient
+.venv/bin/python scripts/sensitivity.py --results results/v6     # W/D/T replay
+.venv/bin/python scripts/macros_v6.py --out results_macros.tex   # numbers used by the paper
+.venv/bin/python scripts/figures_v6.py --results results/v6
 ```
 
-The daemon must not already be running when a harness starts (port 11019).
-After an aborted run, redeploy the fabric.
+## Known limits
+
+Tenant routes with ECMP over several VTEPs are not supported. A non-BGP route
+for a prefix BGP does not know is ignored unless it uses an L3VNI interface.
+SONiC neighbor entries are not checked. Wrong BGP decisions are taken as truth.
+SONiC-vs has no switching ASIC. See the paper's Limitations section.

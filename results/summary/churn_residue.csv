@@ -1,3 +1,0 @@
-bridge_lookup,bgp_still_advertises_mac,cleared_before_check,alerted_keys
-not used (no untagged entry; frame is flooded),False,False,38
-not used (no untagged entry; frame is flooded),False,True,27

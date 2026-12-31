@@ -1,0 +1,9 @@
+campaign,variant,live_alerts,replay_alerts,matched_alerts,trials,same_outcome,same_outcome_and_latency,latency_diff_median_s,latency_diff_min_s,latency_diff_max_s
+faults,full,323,323,323,580,580,580,0.0468,-0.0337,0.1263
+faults,no_history,323,323,323,580,580,580,0.0268,-0.0789,0.0498
+faults,no_liveness,323,323,323,580,580,580,0.0469,-0.0337,0.1263
+faults,fast,324,3150,324,580,435,435,0.0223,-0.1543,0.0741
+flap,full,85,68,65,180,167,162,0.0,-0.6419,3.8341
+flap,no_history,344,524,323,180,176,161,0.0235,-2.5298,3.5057
+flap,no_liveness,26,31,26,180,177,176,0.0574,-4.9215,0.1006
+flap,fast,2406,6391,2378,180,118,105,0.0336,-8.0814,0.047

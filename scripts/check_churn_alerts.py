@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""For every distinct FDB key alerted by the `full` daemon variant during churn, record the
-current kernel / zebra / bgpd view of that MAC on the alerting FRR leaf (read-only).
+"""Ground truth for FDB keys that any detector reported during churn (read-only).
 
+Collects every FRR-leaf FDB key reported by the daemon (all variants, both modes)
+or by any poller, and records the current kernel / zebra / bgpd view of that MAC.
 `bridge_get` is the bridge's own untagged lookup: it shows whether a leftover entry
-would actually be used for forwarding.
+would actually be used for forwarding. Run before the churn hosts are removed.
 
-    python scripts/check_churn_alerts.py results/churn results/churn/alert_checks.json
+    python scripts/check_churn_alerts.py results/v6/churn results/v6/churn/alert_checks.json
 """
 import json
 import subprocess
@@ -19,26 +20,45 @@ def run(*args) -> str:
     return (p.stdout + p.stderr).strip()
 
 
+def lines(path: Path) -> list:
+    out = []
+    for line in path.read_text().splitlines():
+        try:
+            out.append(json.loads(line))
+        except ValueError:
+            pass
+    return out
+
+
+def reported(run_dir: Path) -> dict:
+    """(leaf, key) -> detectors that reported it."""
+    found: dict = {}
+    for sub in ("daemon", "daemon_full"):
+        for f in (run_dir / sub).glob("*.alerts.jsonl"):
+            leaf, variant = f.name.split(".")[:2]
+            for a in lines(f):
+                if a["kind"] == "ALERT" and a["key"][0] == "fdb":
+                    found.setdefault((leaf, json.dumps(a["key"])), set()).add(f"{sub}:{variant}")
+    for d in run_dir.glob("poller_p*"):
+        for f in d.glob("leaf-*.jsonl"):
+            for r in lines(f):
+                for k in r.get("mismatch", []):
+                    if k[0] == "fdb":
+                        found.setdefault((f.stem, json.dumps(k)), set()).add(d.name)
+    return found
+
+
 def main(run_dir: str, out: str) -> None:
-    alerts = []
-    for f in Path(run_dir, "daemon").glob("*.full.alerts.jsonl"):
-        alerts += [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
     checks = []
-    seen = set()
-    for a in sorted(alerts, key=lambda x: x["t_mono"]):
-        key = (a["leaf"], json.dumps(a["key"]))
-        if a["kind"] != "ALERT" or a["key"][0] != "fdb" or not a["leaf"].startswith("leaf-frr") or key in seen:
+    for (leaf_name, key), who in sorted(reported(Path(run_dir)).items()):
+        if not leaf_name.startswith("leaf-frr"):
             continue
-        seen.add(key)
-        leaf, (_kind, vni, mac) = f"clab-dpg5-{a['leaf']}", a["key"]
+        leaf, (_kind, vni, mac) = f"clab-dpg5-{leaf_name}", json.loads(key)
         bridge = f"br{vni - 900}"  # L2VNI 1001 <-> br101
         pid = run("docker", "inspect", "-f", "{{.State.Pid}}", leaf)
         fdb = run("nsenter", "-t", pid, "-n", "bridge", "fdb", "show")
-        later = [c for c in alerts if c["kind"] == "CLEAR" and c["leaf"] == a["leaf"] and c["key"] == a["key"]
-                 and c["t_mono"] > a["t_mono"]]
         checks.append({
-            "leaf": a["leaf"], "key": a["key"], "reason": a["reason"], "expected": a["expected"],
-            "observed": a["observed"], "cleared_before_check": bool(later), "checked_wall": time.time(),
+            "leaf": leaf_name, "key": json.loads(key), "reported_by": sorted(who), "checked_wall": time.time(),
             "fdb_entries": [l for l in fdb.splitlines() if mac in l],
             "bridge_get": run("nsenter", "-t", pid, "-n", "bridge", "fdb", "get", mac, "br", bridge),
             "zebra_mac": [l for l in run("docker", "exec", leaf, "vtysh", "-c",
@@ -46,10 +66,9 @@ def main(run_dir: str, out: str) -> None:
             "bgp_type2_lines": run("docker", "exec", leaf, "vtysh", "-c",
                                    "show bgp l2vpn evpn route type macip").count(mac)})
     Path(out).write_text(json.dumps(checks, indent=1))
-    print(len(checks), "alerted FDB keys checked")
-    for c in checks:
-        print(c["leaf"], c["key"], "cleared=", c["cleared_before_check"], "get=", c["bridge_get"][:50],
-              "bgp=", c["bgp_type2_lines"], "entries=", len(c["fdb_entries"]))
+    print(len(checks), "reported FDB keys checked;",
+          sum(c["bgp_type2_lines"] == 0 and bool(c["fdb_entries"]) for c in checks),
+          "hold entries for a MAC BGP does not advertise")
 
 
 if __name__ == "__main__":

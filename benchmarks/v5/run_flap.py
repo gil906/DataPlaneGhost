@@ -17,9 +17,9 @@ import time
 from pathlib import Path
 
 from .faults_sonic import sai_clear, sai_config, sai_faults
-from .lab import FRR, SONIC, asic_route, dexec, gw_host, leaf, pid, sh, short, vtep, wait_for
+from .lab import FRR, SONIC, asic_route, dexec, gw_host, leaf, pid, sh, short, vtep, wait_for, wait_quiet
 from .nl import RouteEvents
-from .run_faults import Monitors, reset_lab
+from .run_faults import PERIODS, Monitors, reset_lab
 
 DURATION = 10.0
 
@@ -50,7 +50,7 @@ def main() -> None:
     (args.out / "run_meta.json").write_text(json.dumps(
         {"seed": args.seed, "trials": args.trials, "periods": periods, "duration_s": DURATION}))
     reset_lab()
-    mon = Monitors(args.out, 10.0, ["--trace"])
+    mon = Monitors(args.out, PERIODS, ["--trace"])
     refs = {n: RouteEvents(pid(leaf(n))) for n in FRR}
     out = (args.out / "trials.jsonl").open("a", buffering=1)
     try:
@@ -75,6 +75,7 @@ def main() -> None:
             if positive:
                 sai_config(leaf(target), target_api="route", prefix=prefix)
             time.sleep(rng.uniform(0, 10))
+            rec["load_before"] = wait_quiet(120)
             refs[ref].read()
             rec["t0"] = time.monotonic()
             flap(origin, t, prefix, period)

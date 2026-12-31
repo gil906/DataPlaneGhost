@@ -1,4 +1,4 @@
-"""Unit tests for the integrated daemon. Run: .venv/bin/python -m pytest tests -q
+"""Unit tests for the integrated daemon (lab_v5). Run: .venv/bin/python -m pytest tests -q
 The kernel-reader test needs root (creates a temporary network namespace)."""
 import os
 import socket

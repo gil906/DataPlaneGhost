@@ -1,7 +1,0 @@
-extra_prefixes,fib,all_observers_converged,clean_before_idle,keys_per_leaf,mean_eval_ms_idle,max_eval_ms,daemon_cpu_pct_all8_idle,daemon_rss_mib_all8,faults_detected,faults_excluded_unclean_or_unconfirmed,latency_median_s,latency_max_s,converge_wait_s
-0,kernel,True,True,191,124.2,186.9,33.8,545.8,10/10,0,0.77,0.914,0.1
-0,asic,True,True,135,46.0,65.9,33.8,545.8,10/10,0,2.023,2.085,0.1
-500,kernel,True,True,566,261.9,539.6,63.0,629.9,10/10,0,1.005,1.099,3.1
-500,asic,True,True,635,133.1,200.7,63.0,629.9,10/10,0,2.34,2.418,3.1
-2000,kernel,True,True,1691,815.5,1378.7,224.7,832.5,10/10,0,1.76,2.391,3.1
-2000,asic,True,True,2135,449.3,961.4,224.7,832.5,10/10,0,3.774,4.173,3.1

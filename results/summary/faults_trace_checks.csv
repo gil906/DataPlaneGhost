@@ -1,4 +1,0 @@
-trial_kind,trials_with_traces,with_any_expected_or_observed_change
-positive,280,280
-event-driven negative,160,160
-no-op negative,140,0

@@ -23,10 +23,16 @@ from __future__ import annotations
 import json
 import re
 import socket
+import time
 from dataclasses import dataclass, field
 from typing import Dict, FrozenSet, Mapping, Optional, Set, Tuple
 
 from .bmp import Attrs, EvpnKey
+
+try:  # parses the large EVPN tables several times faster than json
+    from orjson import loads as json_loads
+except ImportError:
+    json_loads = json.loads
 
 Key = Tuple
 Value = Tuple
@@ -79,7 +85,7 @@ class Vty:
                 self.sock.settimeout(self.timeout)
                 self.sock.connect(self.path)
                 self._raw("enable")
-            return json.loads(self._raw(command))
+            return json_loads(self._raw(command))
         except Exception:
             self.close()
             raise
@@ -94,9 +100,16 @@ def vty_for(pid: int, daemon: str) -> Vty:
     return Vty(f"/proc/{pid}/root/run/frr/{daemon}.vty")
 
 
-def read_local_config(zebra: Vty) -> LocalConfig:
-    vnis = zebra.json("show evpn vni json")
-    l2 = {int(v["vni"]) for v in vnis.values() if v.get("type") == "L2"}
+def read_local_config(zebra: Vty, timeout: float = 600.0) -> LocalConfig:
+    """Wait for the leaf's EVPN VNIs: after a cold boot they can appear late (or never,
+    in which case only this leaf's sidecar fails)."""
+    end = time.monotonic() + timeout
+    while True:
+        vnis = zebra.json("show evpn vni json")
+        l2 = {int(v["vni"]) for v in vnis.values() if isinstance(v, dict) and v.get("type") == "L2"}
+        if l2 or time.monotonic() > end:
+            break
+        time.sleep(1.0)
     vtep = zebra.json(f"show evpn vni {min(l2)} json")["vtepIp"]
     vrfs = zebra.json("show vrf vni json")["vrfs"]
     return LocalConfig(vtep, {int(v["vni"]): v["vrf"] for v in vrfs if v.get("vni")}, l2)

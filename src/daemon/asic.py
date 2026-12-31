@@ -1,14 +1,15 @@
 """Observed forwarding state of a SONiC leaf, read from ASIC_DB (Redis DB 1).
 
 syncd runs in synchronous mode (`syncd -s`), so ASIC_STATE reflects objects that
-SAI accepted. Keyspace notifications trigger a full re-read of the relevant
-object types (non-atomic pipeline; transient inconsistencies are absorbed by the
-engine's debounce).
+SAI accepted. In full mode, keyspace notifications trigger a full re-read of the
+relevant object types; in incremental mode they name the objects to re-fetch.
+Neither read is atomic; transient inconsistencies are absorbed by the engine's
+debounce.
 """
 from __future__ import annotations
 
 import json
-from typing import Dict, Iterable, List, Set
+from typing import Dict, Iterable, List, Optional, Set
 
 import redis
 
@@ -21,20 +22,73 @@ EVENT_PATTERNS = tuple(f"__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_{t}*" for t i
 
 
 class AsicObserver:
-    def __init__(self, host: str, port: int = 6379) -> None:
+    """full: every read scans and fetches all objects. incremental: cache them and
+    re-fetch only the objects named by keyspace notifications."""
+
+    def __init__(self, host: str, port: int = 6379, incremental: bool = False) -> None:
         self.db = redis.Redis(host=host, port=port, db=1, decode_responses=True, socket_timeout=5)
-        self.pubsub = self.db.pubsub(ignore_subscribe_messages=True)
-        self.pubsub.psubscribe(*EVENT_PATTERNS)
+        self.incremental = incremental
+        self.cache: Optional[Dict[str, Dict[str, Dict[str, str]]]] = None
+        self.need_resync = True
+        self.dirty: Set[str] = set()
         self.overflows = 0
+        self.resyncs = 0
+        self._subscribe()
+
+    def _subscribe(self) -> None:
+        self.pubsub = self.db.pubsub(ignore_subscribe_messages=True)
+        patterns = tuple(f"__keyspace@1__:ASIC_STATE:SAI_OBJECT_TYPE_{t}:*" for t in TYPES) \
+            if self.incremental else EVENT_PATTERNS
+        self.pubsub.psubscribe(*patterns)
+
+    def reconnect(self) -> None:
+        """Redis drops slow subscribers; subscribe again and read everything."""
+        self.overflows += 1
+        self.pubsub.close()
+        self._subscribe()
+        self.need_resync = True
 
     def fileno(self) -> int:
         return self.pubsub.connection._sock.fileno()
 
     def drain(self) -> int:
+        """Consume pending notifications. Returns the number of changed objects
+        (every notification in full mode)."""
         n = 0
+        while (msg := self.pubsub.get_message(timeout=0.0)) is not None:
+            if self.incremental:
+                self.dirty.add(msg["channel"].split("__:", 1)[1])
+            else:
+                n += 1
+        return self.refresh() if self.incremental else n
+
+    def refresh(self) -> int:
+        if not self.dirty or self.cache is None or self.need_resync:
+            return 0
+        keys, self.dirty = sorted(self.dirty), set()
+        pipe = self.db.pipeline(transaction=False)
+        for k in keys:
+            pipe.hgetall(k)
+        changed = 0
+        for k, attrs in zip(keys, pipe.execute()):
+            _, otype, ident = k.split(":", 2)
+            table = self.cache.get(otype.replace("SAI_OBJECT_TYPE_", ""))
+            if table is None or table.get(ident) == (attrs or None):
+                continue
+            changed += 1
+            if attrs:
+                table[ident] = attrs
+            else:
+                table.pop(ident, None)
+        return changed
+
+    def resync(self) -> None:
         while self.pubsub.get_message(timeout=0.0) is not None:
-            n += 1
-        return n
+            pass
+        self.dirty.clear()
+        self.cache = self.snapshot()  # changes during the scan stay queued and are applied next
+        self.need_resync = False
+        self.resyncs += 1
 
     def close(self) -> None:
         self.pubsub.close()
@@ -55,7 +109,13 @@ class AsicObserver:
         return out
 
     def read(self, cfg: LocalConfig, vteps: Set[str], expected_keys: Iterable[tuple]) -> Dict[tuple, tuple]:
-        return map_asic(self.snapshot(), cfg, vteps, set(expected_keys))
+        if not self.incremental:
+            return map_asic(self.snapshot(), cfg, vteps, set(expected_keys))
+        if self.cache is None or self.need_resync:
+            self.resync()
+        else:
+            self.refresh()
+        return map_asic(self.cache, cfg, vteps, set(expected_keys))
 
 
 def map_asic(snap: Dict, cfg: LocalConfig, vteps: Set[str], expected_keys: Set[tuple]) -> Dict[tuple, tuple]:

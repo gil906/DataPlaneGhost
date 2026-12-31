@@ -1,9 +1,0 @@
-event,attempted,with_expected_state_change
-advertise,232,232
-withdraw,192,192
-move,100,100
-mac_add,109,109
-mac_del,94,94
-mac_move,74,74
-session_flap,96,96
-session_restore,96,96

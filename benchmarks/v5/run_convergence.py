@@ -26,7 +26,7 @@ import threading
 import time
 from pathlib import Path
 
-from .lab import FRR, ROOT, SONIC, advertise, asic_db, leaf, pid, sh, short, withdraw
+from .lab import FRR, ROOT, SONIC, advertise, asic_db, leaf, pid, sh, short, wait_quiet, withdraw
 from .nl import RouteEvents
 from .run_faults import reset_lab
 
@@ -94,15 +94,6 @@ class Watch:
         return seen
 
 
-def bgpd_pids() -> list:
-    pids = []
-    for n in FRR + SONIC:
-        top = sh(["docker", "top", leaf(n), "-eo", "pid,comm"]).stdout.split("\n")[1:]
-        pids += [int(line.split()[0]) for line in top if line.split()[1:] == ["bgpd"]]
-    assert len(pids) == len(FRR + SONIC), "bgpd pid discovery failed"
-    return pids
-
-
 def cpu_s(p: int) -> float:
     try:
         f = Path(f"/proc/{p}/stat").read_text().rsplit(")", 1)[1].split()
@@ -121,85 +112,121 @@ def rss_mib(p: int) -> float:
     return 0.0
 
 
+CONDITIONS = ("off", "incremental", "full", "poll1", "poll2", "poll10")
+
+
 class Daemon:
-    def __init__(self, out: Path) -> None:
+    """The detector under test: the daemon in either mode, or per-leaf pollers."""
+
+    def __init__(self, out: Path, condition: str = "incremental") -> None:
         out.mkdir(parents=True, exist_ok=True)
-        self.dir = out / "daemon"
-        self.proc = subprocess.Popen([sys.executable, "-m", "src.daemon", "--lab", "dpg5", "--all",
-                                      "--out", str(self.dir)], cwd=ROOT,
-                                     stdout=(out / "daemon.log").open("a"), stderr=subprocess.STDOUT)
-        t0 = time.monotonic()
-        while time.monotonic() - t0 < 90:
-            files = [self.dir / f"{short(n)}.status.json" for n in FRR + SONIC]
-            if all(f.exists() for f in files):
-                states = [json.loads(f.read_text()) for f in files]
-                if all(s["t_mono"] > t0 and s["ready"] and s["bmp_up"] for s in states):
-                    break
-            time.sleep(0.5)
+        self.condition = condition
+        self.dir = out / f"{condition}_{time.monotonic_ns()}"
+        if condition.startswith("poll"):
+            cmd = ["benchmarks.v5.poller", "--per-leaf", "--out", str(self.dir.resolve()),
+                   "--period", condition[4:]]
         else:
-            self.stop()
-            raise RuntimeError("daemon not ready")
+            cmd = ["src.daemon", "--lab", "dpg5", "--all", "--out", str(self.dir), "--mode", condition]
+        self.dir.mkdir(parents=True, exist_ok=True)
+        self.proc = subprocess.Popen([sys.executable, "-m", *cmd], cwd=ROOT,
+                                     stdout=(out / "detector.log").open("a"), stderr=subprocess.STDOUT)
+        t0 = time.monotonic()
+        while not self.ready(t0):
+            if time.monotonic() - t0 > 180 or self.proc.poll() is not None:
+                self.stop()
+                raise RuntimeError(f"{condition} not ready")
+            time.sleep(0.5)
         time.sleep(3)
-        self.pids = [self.proc.pid, *json.loads((self.dir / "daemon_pids.json").read_text()).values()]
+        children = sh(["pgrep", "-P", str(self.proc.pid)]).stdout.split()
+        self.pids = [self.proc.pid, *map(int, children)]
+        assert len(self.pids) == len(FRR + SONIC) + 1, f"expected 8 per-leaf processes, got {self.pids}"
+
+    def ready(self, t0: float) -> bool:
+        if self.condition.startswith("poll"):
+            return all((f := self.dir / f"{short(n)}.jsonl").exists() and f.stat().st_size > 0
+                       for n in FRR + SONIC)
+        files = [self.dir / f"{short(n)}.status.json" for n in FRR + SONIC]
+        if not all(f.exists() for f in files):
+            return False
+        states = [json.loads(f.read_text()) for f in files]
+        return all(s["t_mono"] > t0 and s["ready"] and s["bmp_up"] for s in states)
 
     def stop(self) -> None:
         self.proc.send_signal(signal.SIGTERM)
         self.proc.wait(timeout=60)
 
 
+def pids_of(comm: str, leaves: list) -> list:
+    pids = []
+    for n in leaves:
+        top = sh(["docker", "top", leaf(n), "-eo", "pid,comm"]).stdout.split("\n")[1:]
+        found = [int(line.split()[0]) for line in top if line.split()[1:] == [comm]]
+        assert len(found) == 1, f"{comm} pid discovery failed on leaf {n}"
+        pids += found
+    return pids
+
+
 class Sampler:
-    def __init__(self, path: Path, bgpd: list) -> None:
-        self.out, self.bgpd = path.open("a", buffering=1), bgpd
+    def __init__(self, path: Path) -> None:
+        self.out = path.open("a", buffering=1)
+        self.groups = {"bgpd": pids_of("bgpd", FRR + SONIC), "redis": pids_of("redis-server", SONIC)}
 
-    def start(self, daemon) -> None:
-        self.daemon = daemon
+    def start(self, detector) -> None:
+        self.detector = detector
         self.t = time.monotonic()
-        self.d0 = sum(cpu_s(p) for p in daemon.pids) if daemon else 0.0
-        self.b0 = sum(cpu_s(p) for p in self.bgpd)
+        self.d0 = sum(cpu_s(p) for p in detector.pids) if detector else 0.0
+        self.g0 = {g: sum(cpu_s(p) for p in pids) for g, pids in self.groups.items()}
 
-    def stop(self, phase: str, block: int) -> None:
+    def stop(self, phase: str, block: int, condition: str) -> None:
         wall = time.monotonic() - self.t
-        rec = {"phase": phase, "block": block, "daemon": self.daemon is not None, "wall_s": round(wall, 3),
-               "bgpd_cpu_s": round(sum(cpu_s(p) for p in self.bgpd) - self.b0, 3)}
-        if self.daemon:
-            rec["daemon_cpu_s"] = round(sum(cpu_s(p) for p in self.daemon.pids) - self.d0, 3)
-            rec["daemon_rss_mib"] = round(sum(rss_mib(p) for p in self.daemon.pids), 1)
+        rec = {"phase": phase, "block": block, "condition": condition, "wall_s": round(wall, 3),
+               "load1": os.getloadavg()[0]}
+        for g, pids in self.groups.items():
+            rec[f"{g}_cpu_s"] = round(sum(cpu_s(p) for p in pids) - self.g0[g], 3)
+        if self.detector:
+            rec["detector_cpu_s"] = round(sum(cpu_s(p) for p in self.detector.pids) - self.d0, 3)
+            rec["detector_rss_mib"] = round(sum(rss_mib(p) for p in self.detector.pids), 1)
         self.out.write(json.dumps(rec) + "\n")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, type=Path)
-    ap.add_argument("--blocks", type=int, default=15, help="blocks per condition")
+    ap.add_argument("--conditions", default=",".join(CONDITIONS))
+    ap.add_argument("--blocks", type=int, default=12, help="blocks per condition")
     ap.add_argument("--events", type=int, default=20, help="advertise+withdraw pairs per block")
     ap.add_argument("--idle", type=float, default=60.0, help="idle seconds per sampled block")
     ap.add_argument("--seed", type=int, default=11)
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    conditions = args.conditions.split(",")
     rng = random.Random(args.seed)
-    order = [True, False] * args.blocks
-    rng.shuffle(order)
+    # Randomised complete blocks: each round runs every condition once, in random order.
+    order = []
+    for _ in range(args.blocks):
+        order += rng.sample(conditions, len(conditions))
     (args.out / "run_meta.json").write_text(json.dumps(
         {"seed": args.seed, "blocks_per_condition": args.blocks, "events_per_block": args.events,
-         "block_order_daemon_on": order, "idle_s": args.idle,
+         "block_order": order, "idle_s": args.idle,
          "idle_blocks_per_condition": IDLE_BLOCKS_PER_CONDITION, "started_wall": time.time()}))
     reset_lab()
     watch = Watch()
     samples = (args.out / "samples.jsonl").open("a", buffering=1)
-    sampler = Sampler(args.out / "resources.jsonl", bgpd_pids())
+    sampler = Sampler(args.out / "resources.jsonl")
     seq = 0
-    idle_done = {True: 0, False: 0}
-    for b, on in enumerate(order):
-        daemon = Daemon(args.out) if on else None
+    idle_done = {c: 0 for c in conditions}
+    for b, condition in enumerate(order):
+        wait_quiet(600)
+        detector = None if condition == "off" else Daemon(args.out, condition)
         try:
-            time.sleep(8)
-            if idle_done[on] < IDLE_BLOCKS_PER_CONDITION:
-                idle_done[on] += 1
-                sampler.start(daemon)
+            time.sleep(8 if detector is None else 35)  # past the first periodic resync
+            if idle_done[condition] < IDLE_BLOCKS_PER_CONDITION:
+                idle_done[condition] += 1
+                sampler.start(detector)
                 time.sleep(args.idle)
-                sampler.stop("idle", b)
+                sampler.stop("idle", b, condition)
             watch.drain()
-            sampler.start(daemon)
+            sampler.start(detector)
             for e in range(args.events):
                 seq += 1
                 origin, t = rng.choice(FRR), rng.randint(1, 4)
@@ -209,7 +236,7 @@ def main() -> None:
                     t_cmd = time.monotonic()
                     action(origin, t, prefix)
                     seen = watch.wait(prefix, kop)
-                    rec = {"block": b, "event": e, "daemon": on, "op": op, "origin": short(origin),
+                    rec = {"block": b, "event": e, "condition": condition, "op": op, "origin": short(origin),
                            "prefix": prefix, "latency_ms": {}, "missing": 0}
                     if origin in seen:
                         rec["latency_ms"] = {short(n): round((seen[n] - seen[origin]) * 1000, 3)
@@ -220,11 +247,11 @@ def main() -> None:
                         rec["missing"] = len(FRR + SONIC)
                     samples.write(json.dumps(rec) + "\n")
                     time.sleep(rng.uniform(0.3, 1.0))
-            sampler.stop("churn", b)
+            sampler.stop("churn", b, condition)
         finally:
-            if daemon:
-                daemon.stop()
-        print(f"block {b + 1}/{len(order)} daemon={'on' if on else 'off'} done", flush=True)
+            if detector:
+                detector.stop()
+        print(f"block {b + 1}/{len(order)} {condition} done", flush=True)
 
 
 if __name__ == "__main__":

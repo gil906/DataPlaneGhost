@@ -14,7 +14,7 @@ class Fault:
     target_kind = "frr"
     description = ""
     has_positive = True
-    obs_s = 12.0
+    obs_s = 22.0  # long enough for two reads of the 10 s poller
 
     def __init__(self, rng: random.Random, seq: int) -> None:
         self.rng, self.seq = rng, seq

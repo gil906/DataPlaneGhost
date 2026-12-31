@@ -1,7 +1,9 @@
-.venv/
 __pycache__/
-.pytest_cache/
 *.pyc
-*.o
-*.so
+.venv/
+clab-*/
 runtime/
+*.o
+src/ebpf/vmlinux.h
+src/ebpf/dpg_ebpf_loader
+benchmarks/sai_wrapper/libsai_fault.so

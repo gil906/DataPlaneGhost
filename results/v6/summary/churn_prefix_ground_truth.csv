@@ -1,0 +1,12 @@
+detector,keys,present_at_end,confirmed_leftover_fdb,other_fdb,non_fdb,transient_only,other_fdb_clear_median_s,other_fdb_short,non_fdb_clear_median_s,non_fdb_short
+daemon:full,382,183,178,157,47,199,40.33,36,0.22,47
+daemon:no_history,382,183,178,157,47,199,41.53,36,0.22,47
+daemon:no_liveness,382,183,178,157,47,199,40.33,36,0.22,47
+daemon:fast,1986,183,178,1062,746,1803,0.29,940,0.17,743
+daemon:fullread,324,183,178,125,21,141,57.75,4,0.32,21
+poll:1,4512,183,178,1775,2559,4329,,,,
+poll2:1,306,183,178,121,7,123,,,,
+poll:2,2792,183,178,1045,1569,2609,,,,
+poll2:2,308,183,178,121,9,125,,,,
+poll:10,945,183,178,317,450,762,,,,
+poll2:10,291,183,178,111,2,108,,,,

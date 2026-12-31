@@ -105,7 +105,7 @@ class SaiNhg(SonicBase):
     description = ("underlay BGP session flap while SAI fails one NHG-member create (orchagent may or may "
                    "not recover; only persistent divergence is scored); negative: same flap with the wrapper "
                    "armed for a route nobody advertises")
-    obs_s = 18.0
+    obs_s = 30.0
 
     def prepare(self):
         self.spine = self.rng.randint(1, 4)

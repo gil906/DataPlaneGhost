@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import time
 from functools import lru_cache
@@ -129,6 +130,18 @@ def bgp_nexthops(container: str, vrf: str, prefix: str) -> list:
     doc = json.loads(out or "{}")
     return [n["ip"] for p in doc.get("paths", []) if p.get("bestpath", {}).get("overall")
             for n in p.get("nexthops", [])]
+
+
+MAX_LOAD = float(os.environ.get("DPG_MAX_LOAD", "8"))
+
+
+def wait_quiet(timeout: float = 120.0) -> float:
+    """Wait until the 1-minute load average is below MAX_LOAD (the host runs other
+    services). Returns the load at which the caller proceeds; it is recorded per trial."""
+    end = time.monotonic() + timeout
+    while os.getloadavg()[0] >= MAX_LOAD and time.monotonic() < end:
+        time.sleep(5)
+    return os.getloadavg()[0]
 
 
 def wait_for(predicate, timeout: float = 20, interval: float = 0.25) -> bool:
