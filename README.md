@@ -2,7 +2,7 @@
 
 Code, fault-injection harnesses, analysis scripts and raw data for the paper
 *DataPlaneGhost: Event-Driven Versus Periodic Control-/Data-Plane Consistency
-Checking in EVPN/VXLAN Fabrics* (G. De Leon, J. M. R. Peddabavi).
+Checking in EVPN/VXLAN Fabrics* (G. De Leon, J. M. R. Peddabavi, L. Nieto).
 
 > **Notice:** results published in earlier versions of this repository were not
 > measured as described. They are withdrawn; please do not cite them. Everything
